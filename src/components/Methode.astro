@@ -1,5 +1,6 @@
 ---
-// Parcours « Comment on travaille ». etapes : 4 étapes {titre, texte} propres à la page (par défaut : création de site).
+// Parcours « Comment on travaille ». etapes : 4 étapes {titre, texte, icone?} propres à la page (par défaut : création de site).
+// icone : tracé SVG (path d) d'une icône pixel 12 × 12 ; sans icone, l'étape garde l'icône par défaut de sa position.
 const { etapes } = Astro.props;
 const liste = etapes ?? [
   { titre: 'Un appel de 20\u00a0min', texte: 'On comprend votre métier, vos clients et ce que le site doit changer.' },
@@ -21,7 +22,7 @@ const icones = ['<svg viewBox="0 0 12 12" width="48" height="48" shape-rendering
         <ol class="path-steps">
           {liste.map((e, i) => (
             <li data-step={i} class={i === 0 ? 'done now' : undefined}>
-              <span class="path-ico" set:html={icones[i]}></span>
+              <span class="path-ico" set:html={e.icone ? `<svg viewBox="0 0 12 12" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="${e.icone}"/></svg>` : icones[i]}></span>
               <span class="path-dot" aria-hidden="true"></span>
               <div class="path-txt"><b><span class="lab">Étape </span>{i + 1}<span class="lab"> sur {liste.length}</span></b><h3>{e.titre}</h3><p>{e.texte}</p></div>
             </li>
