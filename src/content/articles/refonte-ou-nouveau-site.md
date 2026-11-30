@@ -5,6 +5,8 @@ description: "Votre site ne vous ramène plus de clients ? Les signes qui ne t
 extrait: "Votre site a quelques années et il ne vous ramène plus grand-chose. Faut-il le retoucher ou tout reprendre ? Les signes à regarder, et ce qui fait pencher d’un côté ou de l’autre."
 date: 2026-11-30T12:00:00
 categorie: Sites
+couverture: /img/blog/refonte-ou-nouveau-site.webp
+couvertureAlt: "Un bâtiment flottant dans le ciel, à moitié en béton fissuré sous échafaudage, à moitié en verre et métal neufs"
 icone: refresh
 faq:
   - q: "Une refonte fait-elle perdre son référencement ?"
