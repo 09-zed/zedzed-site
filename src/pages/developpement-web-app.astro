@@ -1,0 +1,143 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import EdgeBlur from '../components/EdgeBlur.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import Cursor from '../components/Cursor.astro';
+import { site } from '../data/site';
+
+const faq = [
+  {
+    q: 'Combien coûte une web app ?',
+    r: 'Ça dépend du nombre d’écrans, d’utilisateurs et d’outils à connecter. L’atelier de cadrage sert justement à le chiffrer : vous recevez ensuite un devis détaillé et fixe, découpé par étapes.',
+  },
+  {
+    q: 'Pourquoi pas un logiciel du marché ?',
+    r: 'S’il existe un logiciel qui fait exactement ce qu’il vous faut, on vous le dira. Le sur-mesure vaut le coup quand vous adaptez votre façon de travailler à l’outil, et pas l’inverse, ou quand vous payez trois abonnements pour couvrir un seul besoin.',
+  },
+  {
+    q: 'Est-ce que je vois l’outil avant qu’il soit développé ?',
+    r: 'Oui. Après le cadrage, vous recevez un prototype cliquable : vous naviguez dans les écrans comme dans l’outil final, vous le montrez à votre équipe, et on corrige avant d’écrire une ligne de code.',
+  },
+  {
+    q: 'Et si mon besoin évolue ?',
+    r: 'C’est prévu. L’outil est construit par étapes, en commençant par ce qui vous fait gagner le plus de temps. On ajoute la suite quand la première partie tourne.',
+  },
+  {
+    q: 'Vous travaillez partout en France ?',
+    r: 'Oui. Atelier en visio, prototype partagé en ligne, points d’étape réguliers : où que soit votre équipe, vous suivez le projet comme si on était dans le même bureau.',
+  },
+];
+
+const signes = ['Un Excel partagé que tout le monde modifie', 'Des relances envoyées à la main', 'Les mêmes infos saisies dans trois outils', 'Des clients qui appellent pour savoir où en est leur dossier'];
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: 'Développement de web app sur mesure',
+      serviceType: 'Développement d’application web',
+      provider: { '@id': `${site.url}/#zedzed` },
+      areaServed: { '@type': 'Country', name: 'France' },
+      url: `${site.url}/developpement-web-app/`,
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faq.map(({ q, r }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })),
+    },
+  ],
+};
+const fr = (t) => t.replace(/ ([?:!;])/g, ' $1');
+---
+<Base
+  title="Développement de web app sur mesure | zedzed"
+  description="Espace client, outil interne, tableau de bord : une web app sur mesure qui remplace vos tableurs et vos allers-retours par email. Cadrage, prototype cliquable, développement et maintenance. Partout en France."
+>
+  <Nav />
+  <EdgeBlur />
+  <main id="contenu">
+    <section class="section lp-hero grid-bg" data-reveal>
+      <div class="wrap">
+        <p class="lp-kicker" data-up>Développement de web app</p>
+        <h1><span class="mask"><span>Vos tableurs deviennent un outil.</span></span><span class="mask lp-echo"><span>Taillé pour votre équipe.</span></span></h1>
+        <div class="lp-hero-foot">
+          <p data-up style="--i:1">Espace client, outil interne, tableau de bord&#8239;: on conçoit l’application qui remplace vos fichiers partagés, vos copier-coller et vos allers-retours par email. Vous la voyez fonctionner avant qu’on la code.</p>
+          <div class="lp-ctas" data-up style="--i:2">
+            <a class="btn on-light" href="#reserver"><span class="t"><span>Réserver un appel de 20&nbsp;min</span><span aria-hidden="true">Réserver un appel de 20&nbsp;min</span></span></a>
+            <a class="lp-link" href="#deroule">Voir comment ça se passe</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section lp-needs grid-bg" data-reveal>
+      <div class="wrap">
+        <div class="sec-head"><h2><span class="mask"><span>Ce qu’on construit</span></span></h2></div>
+        <div class="lp-grid">
+          <div data-up style="--i:0">
+            <h3>Espaces clients</h3>
+            <p>Vos clients suivent leur dossier, téléchargent leurs documents et vous envoient ce qu’il manque, sans vous appeler ni vous écrire.</p>
+          </div>
+          <div data-up style="--i:1">
+            <h3>Outils internes</h3>
+            <p>Planning, suivi de chantiers ou de commandes, gestion des demandes&#8239;: un seul endroit à jour, au lieu de fichiers qui se contredisent.</p>
+          </div>
+          <div data-up style="--i:2">
+            <h3>Tableaux de bord</h3>
+            <p>Vos chiffres clés réunis et à jour automatiquement, lisibles en un coup d’œil, sans reconstruire un tableau chaque lundi.</p>
+          </div>
+          <div data-up style="--i:3">
+            <h3>Formulaires et demandes</h3>
+            <p>Devis, réservations, inscriptions&#8239;: des demandes complètes qui arrivent au bon endroit, au lieu de mails à trier.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section lp-who grid-bg grid-dark" data-reveal>
+      <div class="wrap lp-who-grid">
+        <h2><span class="mask"><span>Si ça vous parle, il y a sûrement un outil à faire.</span></span></h2>
+        <div>
+          <p data-up>Ce sont les signes qu’une équipe perd des heures chaque semaine sur des tâches qu’un outil ferait mieux. Petite entreprise ou PME, on part de votre façon de travailler, pas d’un logiciel générique.</p>
+          <ul class="lp-chips" data-up style="--i:1">
+            {signes.map((m) => <li>{m}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section grid-bg" id="deroule" data-reveal>
+      <div class="wrap">
+        <div class="sec-head"><h2><span class="mask"><span>Comment ça se passe</span></span></h2></div>
+        <ol class="lp-steps">
+          <li data-up style="--i:0"><b>Étape 1</b><h3>L’atelier de cadrage</h3><p>On observe comment vous travaillez aujourd’hui et on liste ce que l’outil doit faire en premier. Vous repartez avec un devis par étapes.</p></li>
+          <li data-up style="--i:1"><b>Étape 2</b><h3>Le prototype cliquable</h3><p>Tous les écrans, navigables comme l’outil final. Vous le testez avec votre équipe et on corrige avant le code.</p></li>
+          <li data-up style="--i:2"><b>Étape 3</b><h3>Le développement</h3><p>Par étapes courtes, sur une version de test que vous utilisez au fil de l’eau. Pas d’effet tunnel.</p></li>
+          <li data-up style="--i:3"><b>Étape 4</b><h3>La mise en service</h3><p>Hébergement, accès de votre équipe, prise en main. Puis la maintenance, et les évolutions quand vous en avez besoin.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section grid-bg faq" data-reveal>
+      <div class="wrap faq-grid">
+        <h2><span class="mask"><span>Vos questions</span></span></h2>
+        <div>
+          {faq.map(({ q, r }, i) => (
+            <details class="acc small" name="faq" data-up style={`--i:${i}`}>
+              <summary><span>{fr(q)}</span><i class="plus" aria-hidden="true"></i></summary>
+              <div class="acc-body"><p>{fr(r)}</p></div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <Contact />
+  </main>
+  <Footer />
+  <Cursor />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+  <script src="../scripts/site.js"></script>
+</Base>
