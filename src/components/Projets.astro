@@ -2,16 +2,17 @@
 import { getCollection } from 'astro:content';
 // accueil : section de la page d'accueil (projets marqués accueil: true + lien vers /realisations/).
 // Sans accueil : page /realisations/, tous les projets, titre en h1.
-const { accueil = false } = Astro.props;
+// titre / intro / ancre : surcharges pour une autre page (ex. page service).
+const { accueil = false, titre, intro, ancre = 'travaux' } = Astro.props;
 const tous = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
 const projets = accueil ? tous.filter(p => p.data.accueil) : tous;
 const Titre = accueil ? 'h2' : 'h1';
 ---
-<section class:list={["section grid-bg", { "page-real": !accueil }]} id="travaux" data-reveal>
+<section class:list={["section grid-bg", { "page-real": !accueil }]} id={ancre} data-reveal>
     <div class="wrap">
       <div class="sec-head">
-        <Titre><span class="mask"><span>{accueil ? 'Projets' : 'Réalisations'}</span></span></Titre>
-        <p data-up>Des sites et des outils pour des entreprises de tous métiers, chacun dessiné pour le sien.</p>
+        <Titre><span class="mask"><span>{titre ?? (accueil ? 'Projets' : 'Réalisations')}</span></span></Titre>
+        <p data-up>{intro ?? 'Des sites et des outils pour des entreprises de tous métiers, chacun dessiné pour le sien.'}</p>
       </div>
       <div class="projects" data-reveal>
         {projets.map((p, i) => {
