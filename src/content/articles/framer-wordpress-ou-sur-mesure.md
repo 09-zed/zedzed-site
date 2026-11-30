@@ -8,6 +8,13 @@ categorie: Outils
 couverture: /img/blog/framer-wordpress-ou-sur-mesure.webp
 couvertureAlt: "Les logos de Framer et de WordPress et le symbole du code, en 3D sur fond bleu nuit"
 icone: page-c
+faq:
+  - q: "Peut-on passer de WordPress à Framer sans perdre son référencement ?"
+    r: "Oui, à condition de garder les mêmes adresses de pages ou de rediriger chaque ancienne adresse vers la nouvelle. C’est ce qui préserve l’essentiel du référencement acquis. Les textes et la structure des pages comptent aussi : une refonte est l’occasion de les améliorer, pas de les perdre."
+  - q: "Un site Framer est-il bien référencé sur Google ?"
+    r: "Oui. Framer produit des pages rapides et permet de régler titres, descriptions et adresses page par page. Comme pour tout outil, c’est ensuite le contenu, la structure et les liens qui font la différence."
+  - q: "Qui est propriétaire du site ?"
+    r: "Avec WordPress ou un site codé, vous avez tous les fichiers. Avec Framer, le site peut être placé sur votre propre compte, mais il ne peut pas être hébergé ailleurs que chez Framer."
 ---
 
 C’est la question qu’on nous pose le plus souvent en premier appel. La réponse courte : il n’y a pas de meilleur outil dans l’absolu. Il y a celui qui colle à ce que votre site doit faire, à qui va le modifier, et à ce qu’il va vous coûter dans le temps, pas seulement le jour de la mise en ligne.

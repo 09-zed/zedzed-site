@@ -34,6 +34,7 @@ const articles = defineCollection({
     couverture: z.string().optional(),     // /img/blog/<nom>.webp en 16:10, avec ses versions -640 et -1000.webp
     couvertureAlt: z.string().optional(),
     icone: z.string().optional(),          // icône de la couverture de secours (clé de src/data/icones.ts), si pas d'illustration
+    faq: z.array(z.object({ q: z.string(), r: z.string() })).optional(), // questions affichées en fin d'article
     brouillon: z.boolean().optional(),
   }),
 });

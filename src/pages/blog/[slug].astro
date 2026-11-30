@@ -4,19 +4,26 @@ import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import EdgeBlur from '../../components/EdgeBlur.astro';
 import Couverture from '../../components/Couverture.astro';
-import Contact from '../../components/Contact.astro';
 import Footer from '../../components/Footer.astro';
 import Cursor from '../../components/Cursor.astro';
-import { site } from '../../data/site';
+import { site, auteur } from '../../data/site';
 import { lecture, dateFr } from '../../scripts/articles';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles', ({ data }) => !data.brouillon);
-  return articles.map((a) => ({ params: { slug: a.id }, props: { a } }));
+  return articles.map((a) => ({ params: { slug: a.id }, props: { a, tous: articles } }));
 }
-const { a } = Astro.props;
-const { Content } = await render(a);
+const { a, tous } = Astro.props;
+const { Content, headings } = await render(a);
+const sommaire = headings.filter((h) => h.depth === 2);
+const fr = (t) => t.replace(/ ([?:!;])/g, ' $1');
+// Articles similaires : même catégorie d'abord, puis les plus récents.
+const similaires = tous
+  .filter((x) => x.id !== a.id)
+  .sort((x, y) => (y.data.categorie === a.data.categorie) - (x.data.categorie === a.data.categorie) || y.data.date - x.data.date)
+  .slice(0, 2);
 const url = `${site.url}/blog/${a.id}/`;
+const iso = (d) => d.toISOString().slice(0, 10);
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -28,7 +35,7 @@ const jsonld = {
       dateModified: (a.data.maj ?? a.data.date).toISOString(),
       inLanguage: 'fr-FR',
       mainEntityOfPage: url,
-      author: { '@id': `${site.url}/#zedzed` },
+      author: { '@type': 'Person', name: auteur.nom, jobTitle: auteur.role, worksFor: { '@id': `${site.url}/#zedzed` } },
       publisher: { '@id': `${site.url}/#zedzed` },
       image: a.data.couverture ? `${site.url}${a.data.couverture}` : `${site.url}/og.jpg`,
     },
@@ -40,6 +47,7 @@ const jsonld = {
         { '@type': 'ListItem', position: 3, name: a.data.titre, item: url },
       ],
     },
+    ...(a.data.faq?.length ? [{ '@type': 'FAQPage', mainEntity: a.data.faq.map(({ q, r }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })) }] : []),
   ],
 };
 ---
@@ -50,18 +58,93 @@ const jsonld = {
     <article class="section grid-bg post" data-reveal>
       <div class="wrap">
         <nav class="crumbs" aria-label="Fil d’Ariane" data-up><a href="/blog/">Blog</a> · <span>{a.data.categorie}</span></nav>
-        <h1><span class="mask"><span>{a.data.titre}</span></span></h1>
-        <p class="post-meta" data-up style="--i:1">
-          <time datetime={a.data.date.toISOString().slice(0, 10)}>{dateFr(a.data.date)}</time>{a.data.maj && <span> · mis à jour le <time datetime={a.data.maj.toISOString().slice(0, 10)}>{dateFr(a.data.maj)}</time></span>}<span> · {lecture(a.body)}&nbsp;min de lecture</span>
-        </p>
+        <div class="post-head">
+          <h1><span class="mask"><span>{a.data.titre}</span></span></h1>
+          <dl class="post-infos" data-up style="--i:1">
+            <div><dt>Catégorie</dt><dd>{a.data.categorie}</dd></div>
+            <div><dt>Auteur</dt><dd class="post-author">
+              {auteur.photo ? <img src={auteur.photo} alt="" width="32" height="32" /> : <span class="post-avatar" aria-hidden="true">{auteur.nom[0]}</span>}
+              {auteur.nom}
+            </dd></div>
+            <div><dt>Lecture</dt><dd>{lecture(a.body)}&nbsp;min</dd></div>
+            <div><dt>Date</dt><dd><time datetime={iso(a.data.date)}>{dateFr(a.data.date)}</time>{a.data.maj && <> · mis à jour le <time datetime={iso(a.data.maj)}>{dateFr(a.data.maj)}</time></>}</dd></div>
+          </dl>
+        </div>
         <div class="post-cover" data-up style="--i:2"><Couverture a={a} grand eager /></div>
-        <div class="prose" data-up style="--i:3"><Content /></div>
+
+        <div class:list={['post-body', { 'has-toc': sommaire.length > 2 }]}>
+          {sommaire.length > 2 && (
+            <nav class="toc" aria-label="Sommaire">
+              <p>Sommaire</p>
+              <ol>{sommaire.map((h) => <li><a href={`#${h.slug}`}>{fr(h.text)}</a></li>)}</ol>
+            </nav>
+          )}
+          <div class="post-main">
+            <div class="prose"><Content /></div>
+
+            <aside class="post-cta" aria-label="Contact">
+              <div>
+                <p class="post-cta-k">Un projet de site ou d’outil&#8239;?</p>
+                <p>Un appel de 20&nbsp;minutes, sans engagement. Vous repartez avec un avis clair sur ce dont vous avez besoin.</p>
+              </div>
+              <a class="btn" href="#reserver"><span class="t"><span>Réserver un appel</span><span aria-hidden="true">Réserver un appel</span></span></a>
+            </aside>
+
+            {a.data.faq?.length && (
+              <section class="post-faq" aria-labelledby="faq-titre">
+                <h2 id="faq-titre">Questions fréquentes</h2>
+                <div>
+                  {a.data.faq.map(({ q, r }) => (
+                    <details class="acc small" name="faq">
+                      <summary><span>{fr(q)}</span><i class="plus" aria-hidden="true"></i></summary>
+                      <div class="acc-body"><p>{fr(r)}</p></div>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            <div class="post-sign">
+              {auteur.photo ? <img src={auteur.photo} alt="" width="56" height="56" /> : <span class="post-avatar big" aria-hidden="true">{auteur.nom[0]}</span>}
+              <p><b>{auteur.nom}</b><br />{auteur.role}. Je dessine et je code des sites et des outils pour des entreprises partout en France.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </article>
-    <Contact />
+
+    {similaires.length > 0 && (
+      <section class="section grid-bg post-more" data-reveal>
+        <div class="wrap">
+          <div class="sec-head"><h2><span class="mask"><span>À lire aussi</span></span></h2><a class="lp-link" href="/blog/">Tous les articles</a></div>
+          <div class="post-grid two">
+            {similaires.map((s, i) => (
+              <a class="post-card" href={`/blog/${s.id}/`} data-up style={`--i:${i}`}>
+                <div data-cursor="Lire"><Couverture a={s} /></div>
+                <p class="post-meta"><span class="post-cat">{s.data.categorie}</span> · <time datetime={iso(s.data.date)}>{dateFr(s.data.date)}</time> · {lecture(s.body)}&nbsp;min</p>
+                <h2>{s.data.titre}</h2>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
   </main>
   <Footer />
   <Cursor />
   <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
   <script src="../../scripts/site.js"></script>
+  <script>
+    // Sommaire : surligne la partie en cours de lecture.
+    const liens = [...document.querySelectorAll('.toc a')];
+    if (liens.length) {
+      const titres = liens.map((l) => document.getElementById(decodeURIComponent(l.hash.slice(1)))).filter(Boolean);
+      const maj = () => {
+        let i = 0;
+        titres.forEach((t, k) => { if (t.getBoundingClientRect().top < innerHeight * 0.35) i = k; });
+        liens.forEach((l, k) => l.classList.toggle('on', k === i));
+      };
+      addEventListener('scroll', maj, { passive: true }); maj();
+    }
+  </script>
 </Base>
