@@ -1,5 +1,5 @@
 // Auteur des articles du blog. photo : chemin dans public/ (carré, 160 px minimum) ; vide = initiale.
-export const auteur = { nom: 'Eren', role: 'Fondateur de zedzed', photo: '' };
+export const auteur = { nom: 'Eren', role: 'Fondateur de zedzed', photo: '/img/eren.webp' };
 
 export const site = {
   nom: 'zedzed',
