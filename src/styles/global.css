@@ -435,3 +435,30 @@ body:not(.has-cursor) .cur{display:none}
   .lp-grid{grid-template-columns:minmax(0,1fr)}
   .lp-grid>div,.lp-grid>div:nth-child(odd),.lp-grid>div:nth-child(even){padding:28px 0;border-right:0}
 }
+
+/* ---------- Blog ---------- */
+.blog-list,.post{padding-top:clamp(140px,16vw,200px)}
+.posts{list-style:none;margin:0;padding:0;border-top:1px solid var(--filet)}
+.posts li{border-bottom:1px solid var(--filet)}
+.posts a{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);column-gap:40px;padding:40px 0;text-decoration:none;color:var(--encre)}
+.posts .post-meta{grid-row:span 2;margin:6px 0 0}
+.posts h2{margin:0 0 12px;font-weight:600;font-size:clamp(26px,2.8vw,40px);line-height:1.05;letter-spacing:-.03em;max-width:24ch;transition:color 200ms ease}
+.post-ext{margin:0;font-size:17px;line-height:1.55;color:var(--encre-douce);max-width:62ch}
+.post-meta{font-size:15px;color:var(--encre-douce)}
+@media (hover:hover) and (pointer:fine){.posts a:hover h2{color:var(--cobalt)}}
+.crumbs{margin:0 0 20px;font-size:16px;font-weight:600}
+.crumbs a{color:var(--cobalt);text-underline-offset:4px}
+.post h1{margin:0;font-weight:700;font-size:clamp(38px,5.4vw,80px);line-height:.98;letter-spacing:-.04em;max-width:20ch}
+.post>.wrap>.post-meta{margin:28px 0 0}
+.prose{max-width:68ch;margin-top:clamp(40px,5vw,64px);font-size:19px;line-height:1.65;color:var(--encre)}
+.prose>*{margin:0 0 1.1em}
+.prose h2{margin:2.2em 0 .6em;font-weight:600;font-size:clamp(26px,2.6vw,34px);line-height:1.1;letter-spacing:-.025em}
+.prose p,.prose li{color:#262c63}
+.prose strong{font-weight:650;color:var(--encre)}
+.prose a{color:var(--cobalt);text-underline-offset:4px;text-decoration-thickness:1.5px}
+.prose ul,.prose ol{padding-left:1.2em}
+.prose table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45;display:block;overflow-x:auto;margin:1.6em 0 2em}
+.prose th,.prose td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--filet);min-width:140px}
+.prose thead th{font-weight:650;background:var(--lait)}
+.prose tbody th,.prose td:first-child{font-weight:600}
+@media (max-width:820px){.posts a{grid-template-columns:minmax(0,1fr)}.posts .post-meta{grid-row:auto;margin:0 0 10px}.prose{font-size:18px}}

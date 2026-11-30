@@ -20,4 +20,18 @@ const projets = defineCollection({
   }),
 });
 
-export const collections = { projets };
+// Un article = un fichier .md dans src/content/articles/ ; le nom du fichier donne l'adresse (/blog/<nom>/).
+const articles = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
+  schema: z.object({
+    titre: z.string(),               // titre affiché (h1)
+    seo: z.string().optional(),      // balise <title> si différente du titre (50–60 caractères)
+    description: z.string(),         // meta description (140–160 caractères)
+    extrait: z.string(),             // résumé affiché dans la liste du blog
+    date: z.coerce.date(),
+    maj: z.coerce.date().optional(), // date de mise à jour
+    brouillon: z.boolean().optional(),
+  }),
+});
+
+export const collections = { projets, articles };
