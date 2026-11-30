@@ -1,0 +1,13 @@
+---
+// Pilule auteur : photo, nom, liens LinkedIn et X.
+import { auteur } from '../data/site';
+const { petit = false } = Astro.props;
+---
+<div class:list={['auteur', { petit }]}>
+  <img src={auteur.photo} alt="" width="48" height="48" />
+  <span class="auteur-nom">par {auteur.nom}</span>
+  <span class="auteur-liens">
+    <a href={auteur.x} target="_blank" rel="noopener me" aria-label={`${auteur.nom} sur X`}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.71 7.67L22 21h-6.18l-4.84-6.33L5.44 21H2.37l7.18-8.2L2 3h6.34l4.37 5.78L17.75 3Zm-1.08 16.18h1.7L7.4 4.73H5.58l11.09 14.45Z"/></svg></a>
+    <a href={auteur.linkedin} target="_blank" rel="noopener me" aria-label={`${auteur.nom} sur LinkedIn`}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 3.5A1.5 1.5 0 0 1 4.5 2h15A1.5 1.5 0 0 1 21 3.5v17a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20.5v-17ZM8.1 9.5H5.6V18h2.5V9.5ZM6.85 5.6a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9ZM18.4 13.3c0-2.5-1.3-4-3.4-4-1.1 0-1.9.6-2.3 1.2V9.5h-2.4V18h2.5v-4.4c0-1.1.4-2 1.5-2s1.6.9 1.6 2V18h2.5v-4.7Z"/></svg></a>
+  </span>
+</div>

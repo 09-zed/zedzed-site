@@ -509,9 +509,21 @@ body:not(.has-cursor) .cur{display:none}
 .post-cta .post-cta-k{margin-bottom:6px;font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--lait)}
 .post-faq h2{margin:0 0 16px;font-weight:600;font-size:clamp(26px,2.6vw,34px);letter-spacing:-.025em}
 .post-faq>div{border-top:1px solid var(--filet)}
-.post-sign{display:flex;align-items:center;gap:16px;margin-top:56px;padding-top:32px;border-top:1px solid var(--filet)}
+.post-sign{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:56px;padding-top:32px;border-top:1px solid var(--filet)}
 .post-sign p{margin:0;font-size:16px;line-height:1.5;color:var(--encre-douce)}
 .post-sign b{color:var(--encre)}
 .post-more{background:var(--lait)}
 .post-grid.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
 @media (max-width:900px){.post-head,.post-body.has-toc{grid-template-columns:minmax(0,1fr)}.toc{position:static;border:1px solid var(--filet);border-radius:14px;padding:20px}.post-grid.two{grid-template-columns:minmax(0,1fr)}}
+.auteur{display:inline-flex;align-items:center;gap:14px;padding:8px 20px 8px 8px;border-radius:999px;background:var(--lait);color:var(--encre)}
+.auteur img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}
+.auteur-nom{font-weight:700;font-size:19px;letter-spacing:-.01em}
+.auteur-liens{display:inline-flex;gap:4px;margin-left:8px}
+.auteur-liens a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--encre);transition:background-color 150ms ease,color 150ms ease}
+@media (hover:hover) and (pointer:fine){.auteur-liens a:hover{background:var(--cobalt);color:var(--lait)}}
+.auteur.petit{gap:10px;padding:6px 12px 6px 6px}
+.auteur.petit img{width:36px;height:36px}
+.auteur.petit .auteur-nom{font-size:16px}
+.auteur.petit .auteur-liens{margin-left:2px}
+.auteur.petit .auteur-liens a{width:36px;height:36px}
+.post-by{margin-top:20px}
