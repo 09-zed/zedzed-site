@@ -1,0 +1,141 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import EdgeBlur from '../components/EdgeBlur.astro';
+import Methode from '../components/Methode.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import Cursor from '../components/Cursor.astro';
+import { site } from '../data/site';
+
+const faq = [
+  {
+    q: 'Combien coûte une mission de référencement local ?',
+    r: 'Le prix dépend de votre point de départ (site existant ou non, fiche Google déjà créée) et du nombre de services et de villes à couvrir. Après l’appel de 20 minutes, vous recevez un devis fixe, sans abonnement.',
+  },
+  {
+    q: 'En combien de temps je remonte sur Google ?',
+    r: 'En général entre 2 et 6 mois, selon la concurrence dans votre métier et votre ville. Personne ne peut garantir une position : méfiez-vous de ceux qui le promettent. On vous montre où vous en êtes au départ pour mesurer le chemin parcouru.',
+  },
+  {
+    q: 'Je n’ai pas de site, c’est utile quand même ?',
+    r: 'Oui, une fiche Google bien remplie fait déjà la différence. Mais une fiche qui renvoie vers un site clair, avec une page par service, se classe mieux et convertit plus. On peut faire les deux ensemble.',
+  },
+  {
+    q: 'Qu’est-ce que je dois faire après la mission ?',
+    r: 'Trois choses simples : demander un avis à chaque client satisfait, ajouter une photo de temps en temps sur votre fiche, et publier vos nouvelles réalisations. On vous laisse tout ce qu’il faut pour le faire en quelques minutes.',
+  },
+  {
+    q: 'Vous faites un suivi dans le temps ?',
+    r: 'La mission est ponctuelle : on met tout en place et on vous rend la main. Si vous le souhaitez, un point à 60 jours permet de mesurer vos positions et d’ajuster.',
+  },
+];
+
+const metiers = ['Artisans et bâtiment', 'Commerces', 'Restaurants', 'Cabinets et professions libérales', 'Garages', 'Services à domicile'];
+
+const etapes = [
+  { titre: 'L’audit de départ', texte: 'Votre présence actuelle, vos concurrents sur Google Maps, ce qui vous fait perdre des clients.' },
+  { titre: 'Mots-clés et pages', texte: 'Ce que vos clients tapent vraiment, et une page claire pour chaque service et chaque zone.' },
+  { titre: 'Fiche Google et annuaires', texte: 'Fiche complète, et les mêmes informations partout où Google vérifie qui vous êtes.' },
+  { titre: 'Le kit avis', texte: 'Lien direct, QR code et messages types, pour que les avis arrivent sans y penser.' },
+];
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: 'Référencement local',
+      serviceType: 'Référencement local (SEO local)',
+      provider: { '@id': `${site.url}/#zedzed` },
+      areaServed: { '@type': 'Country', name: 'France' },
+      url: `${site.url}/referencement-local/`,
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faq.map(({ q, r }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })),
+    },
+  ],
+};
+const fr = (t) => t.replace(/ ([?:!;])/g, ' $1');
+---
+<Base
+  title="Référencement local : être trouvé sur Google Maps | zedzed"
+  description="Fiche Google complète, pages par service et par ville, avis clients, annuaires : une mission de référencement local pour être trouvé quand on cherche votre métier près de chez soi. Partout en France."
+>
+  <Nav />
+  <EdgeBlur />
+  <main id="contenu">
+    <section class="section lp-hero grid-bg" data-reveal>
+      <div class="wrap">
+        <p class="lp-kicker" data-up>Référencement local</p>
+        <h1><span class="mask"><span>Quand on cherche votre métier près de chez soi.</span></span><span class="mask lp-echo"><span>C’est vous qu’on trouve.</span></span></h1>
+        <div class="lp-hero-foot">
+          <p data-up style="--i:1">Sur sa carte, Google n’affiche d’abord que trois entreprises par recherche. On travaille votre fiche Google, votre site et vos avis pour que votre entreprise en fasse partie dans votre ville.</p>
+          <div class="lp-ctas" data-up style="--i:2">
+            <a class="btn on-light" href="#reserver"><span class="t"><span>Réserver un appel de 20&nbsp;min</span><span aria-hidden="true">Réserver un appel de 20&nbsp;min</span></span></a>
+            <a class="lp-link" href="#methode">Voir comment ça se passe</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section lp-needs grid-bg" data-reveal>
+      <div class="wrap">
+        <div class="sec-head"><h2><span class="mask"><span>Ce qu’on travaille</span></span></h2></div>
+        <div class="lp-grid">
+          <div data-up style="--i:0">
+            <h3>Votre fiche Google</h3>
+            <p>Bonne catégorie, services détaillés, zone desservie, photos réelles, questions fréquentes&#8239;: la fiche qui vous fait apparaître sur Maps, remplie jusqu’au bout.</p>
+          </div>
+          <div data-up style="--i:1">
+            <h3>Un site qui parle de vos services</h3>
+            <p>Une page par service et par zone, avec vos réalisations et la ville où elles ont été faites. C’est ce qui dit à Google ce que vous faites, et où.</p>
+          </div>
+          <div data-up style="--i:2">
+            <h3>Des avis qui arrivent tout seuls</h3>
+            <p>Le premier critère sur Maps. On installe une routine simple pour que chaque client satisfait laisse un avis, et des modèles pour y répondre.</p>
+          </div>
+          <div data-up style="--i:3">
+            <h3>Les mêmes informations partout</h3>
+            <p>Nom, adresse et téléphone identiques sur votre site, votre fiche et les annuaires qui comptent. Google fait confiance à ce qui concorde.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section lp-who grid-bg grid-dark" data-reveal>
+      <div class="wrap lp-who-grid">
+        <h2><span class="mask"><span>Pour les entreprises dont les clients sont à côté.</span></span></h2>
+        <div>
+          <p data-up>Si vos clients vous cherchent avec le nom d’une ville ou «&nbsp;près de moi&nbsp;», c’est là que tout se joue. On le fait à distance, pour des entreprises partout en France.</p>
+          <ul class="lp-chips" data-up style="--i:1">
+            {metiers.map((m) => <li>{m}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <Methode etapes={etapes} />
+
+    <section class="section grid-bg faq" data-reveal>
+      <div class="wrap faq-grid">
+        <h2><span class="mask"><span>Vos questions</span></span></h2>
+        <div>
+          {faq.map(({ q, r }, i) => (
+            <details class="acc small" name="faq" data-up style={`--i:${i}`}>
+              <summary><span>{fr(q)}</span><i class="plus" aria-hidden="true"></i></summary>
+              <div class="acc-body"><p>{fr(r)}</p></div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <Contact />
+  </main>
+  <Footer />
+  <Cursor />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+  <script src="../scripts/site.js"></script>
+</Base>
