@@ -24,8 +24,8 @@ const [dernier, ...autres] = articles;
           <p data-up>Les questions qu’on nous pose avant de lancer ou refaire un site, avec des réponses franches. Prix, outils, référencement.</p>
         </div>
         {dernier && (
-          <a class="post-feat" href={`/blog/${dernier.id}/`} data-cursor="Lire" data-up>
-            <Couverture a={dernier} grand eager />
+          <a class="post-feat" href={`/blog/${dernier.id}/`} data-up>
+            <div data-cursor="Lire"><Couverture a={dernier} grand eager /></div>
             <div class="post-feat-txt">
               <p class="post-meta"><span class="post-new">Dernier article</span>{dernier.data.categorie} · {lecture(dernier.body)}&nbsp;min de lecture</p>
               <h2>{dernier.data.titre}</h2>
@@ -38,8 +38,8 @@ const [dernier, ...autres] = articles;
         {autres.length > 0 && (
           <div class="post-grid">
             {autres.map((a, i) => (
-              <a class="post-card" href={`/blog/${a.id}/`} data-cursor="Lire" data-up style={`--i:${i}`}>
-                <Couverture a={a} />
+              <a class="post-card" href={`/blog/${a.id}/`} data-up style={`--i:${i}`}>
+                <div data-cursor="Lire"><Couverture a={a} /></div>
                 <p class="post-meta"><span class="post-cat">{a.data.categorie}</span> · <time datetime={a.data.date.toISOString().slice(0, 10)}>{dateFr(a.data.date)}</time> · {lecture(a.body)}&nbsp;min</p>
                 <h2>{a.data.titre}</h2>
               </a>
