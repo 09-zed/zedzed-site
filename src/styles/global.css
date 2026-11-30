@@ -435,11 +435,3 @@ body:not(.has-cursor) .cur{display:none}
   .lp-grid{grid-template-columns:minmax(0,1fr)}
   .lp-grid>div,.lp-grid>div:nth-child(odd),.lp-grid>div:nth-child(even){padding:28px 0;border-right:0}
 }
-.lp-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
-.lp-steps li{border-top:2px solid var(--filet);padding-top:24px}
-.lp-steps li:first-child{border-top-color:var(--cobalt)}
-.lp-steps b{display:block;margin-bottom:16px;font-size:15px;font-weight:600;color:var(--cobalt)}
-.lp-steps h3{margin:0 0 10px;font-weight:600;font-size:clamp(22px,1.9vw,26px);letter-spacing:-.02em}
-.lp-steps p{margin:0;font-size:16px;line-height:1.55;color:var(--encre-douce)}
-@media (max-width:1000px){.lp-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.lp-steps{grid-template-columns:minmax(0,1fr)}}

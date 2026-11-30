@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import EdgeBlur from '../components/EdgeBlur.astro';
+import Methode from '../components/Methode.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 import Cursor from '../components/Cursor.astro';
@@ -31,6 +32,13 @@ const faq = [
 ];
 
 const signes = ['Un Excel partagé que tout le monde modifie', 'Des relances envoyées à la main', 'Les mêmes infos saisies dans trois outils', 'Des clients qui appellent pour savoir où en est leur dossier'];
+
+const etapes = [
+  { titre: 'L’atelier de cadrage', texte: 'On observe comment vous travaillez et on liste ce que l’outil doit faire en premier. Devis par étapes.' },
+  { titre: 'Le prototype cliquable', texte: 'Tous les écrans, navigables comme l’outil final. Vous testez avec votre équipe avant le code.' },
+  { titre: 'Le développement', texte: 'Par étapes courtes, sur une version de test que vous utilisez au fil de l’eau.' },
+  { titre: 'La mise en service', texte: 'Hébergement, accès de votre équipe, prise en main. Puis maintenance et évolutions.' },
+];
 
 const jsonld = {
   '@context': 'https://schema.org',
@@ -108,17 +116,7 @@ const fr = (t) => t.replace(/ ([?:!;])/g, ' $1');
       </div>
     </section>
 
-    <section class="section grid-bg" id="deroule" data-reveal>
-      <div class="wrap">
-        <div class="sec-head"><h2><span class="mask"><span>Comment ça se passe</span></span></h2></div>
-        <ol class="lp-steps">
-          <li data-up style="--i:0"><b>Étape 1</b><h3>L’atelier de cadrage</h3><p>On observe comment vous travaillez aujourd’hui et on liste ce que l’outil doit faire en premier. Vous repartez avec un devis par étapes.</p></li>
-          <li data-up style="--i:1"><b>Étape 2</b><h3>Le prototype cliquable</h3><p>Tous les écrans, navigables comme l’outil final. Vous le testez avec votre équipe et on corrige avant le code.</p></li>
-          <li data-up style="--i:2"><b>Étape 3</b><h3>Le développement</h3><p>Par étapes courtes, sur une version de test que vous utilisez au fil de l’eau. Pas d’effet tunnel.</p></li>
-          <li data-up style="--i:3"><b>Étape 4</b><h3>La mise en service</h3><p>Hébergement, accès de votre équipe, prise en main. Puis la maintenance, et les évolutions quand vous en avez besoin.</p></li>
-        </ol>
-      </div>
-    </section>
+    <div id="deroule"><Methode etapes={etapes} /></div>
 
     <section class="section grid-bg faq" data-reveal>
       <div class="wrap faq-grid">
