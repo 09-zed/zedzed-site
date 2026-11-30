@@ -2,10 +2,11 @@
 import '../styles/global.css';
 import Analytics from '@vercel/analytics/astro';
 import { site } from '../data/site';
-interface Props { title?: string; description?: string; noindex?: boolean }
-const { title = 'zedzed — Studio de design et de développement web', description = site.description, noindex = false } = Astro.props;
+// image : image de partage propre à la page (chemin absolu, 1200 × 630) ; article : page d'article de blog.
+interface Props { title?: string; description?: string; noindex?: boolean; image?: string; article?: boolean }
+const { title = 'zedzed — Studio de design et de développement web', description = site.description, noindex = false, image, article = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
-const ogImage = new URL('/og.jpg', site.url).href;
+const ogImage = new URL(image ?? '/og.jpg', site.url).href;
 const noms = ['zed zed', 'zed-zed', 'zedzed studio', 'studio zedzed'];
 const jsonld = {
   '@context': 'https://schema.org',
@@ -50,7 +51,7 @@ const jsonld = {
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-  <meta property="og:type" content="website">
+  <meta property="og:type" content={article ? 'article' : 'website'}>
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="zedzed">
   <meta name="application-name" content="zedzed">
@@ -59,6 +60,7 @@ const jsonld = {
   <meta property="og:description" content={description}>
   <meta property="og:url" content={canonical}>
   <meta property="og:image" content={ogImage}>
+  {image && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
   <meta name="twitter:card" content="summary_large_image">
   <script is:inline>document.documentElement.classList.add('js')</script>
   <Analytics />

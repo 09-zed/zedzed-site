@@ -38,7 +38,7 @@ const jsonld = {
       mainEntityOfPage: url,
       author: { '@type': 'Person', name: auteur.nom, jobTitle: auteur.role, url: auteur.linkedin, sameAs: [auteur.linkedin], image: `${site.url}${auteur.photo}`, worksFor: { '@id': `${site.url}/#zedzed` } },
       publisher: { '@id': `${site.url}/#zedzed` },
-      image: a.data.couverture ? `${site.url}${a.data.couverture}` : `${site.url}/og.jpg`,
+      image: a.data.couverture ? `${site.url}/og/${a.id}.jpg` : `${site.url}/og.jpg`,
     },
     {
       '@type': 'BreadcrumbList',
@@ -52,7 +52,7 @@ const jsonld = {
   ],
 };
 ---
-<Base title={`${a.data.seo ?? a.data.titre} | zedzed`} description={a.data.description}>
+<Base title={`${a.data.seo ?? a.data.titre} | zedzed`} description={a.data.description} image={a.data.couverture ? `/og/${a.id}.jpg` : undefined} article>
   <Nav />
   <EdgeBlur />
   <main id="contenu">
