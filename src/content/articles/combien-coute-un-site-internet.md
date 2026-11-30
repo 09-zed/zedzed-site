@@ -5,6 +5,8 @@ description: "Prix réels d’un site vitrine en France, ce qui fait varier le b
 extrait: "C’est la première question qu’on nous pose, et celle à laquelle on trouve les réponses les plus floues en ligne. Voici les vrais chiffres du marché, et ce qui fait monter ou baisser la facture."
 date: 2026-11-30T15:00:00
 categorie: Sites
+couverture: /img/blog/combien-coute-un-site-internet.webp
+couvertureAlt: "Une étiquette de prix en cristal ambré marquée du symbole euro, suspendue dans la lumière"
 icone: euro
 faq:
   - q: "Pourquoi les prix varient-ils autant d’un prestataire à l’autre ?"
