@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import EdgeBlur from '../components/EdgeBlur.astro';
+import Methode from '../components/Methode.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import Cursor from '../components/Cursor.astro';
+import { site } from '../data/site';
+
+const faq = [
+  {
+    q: 'Combien coûte le site d’un cabinet d’avocats ?',
+    r: 'Ça dépend surtout du nombre de domaines d’intervention à présenter et des fonctions voulues (prise de rendez-vous, espace documents). Après un appel de 20 minutes, vous recevez un devis fixe et détaillé, sans engagement.',
+  },
+  {
+    q: 'Le site respecte-t-il les règles de communication des avocats ?',
+    r: 'Oui. Nom de domaine, mentions, présentation des spécialisations, absence de noms de clients : la structure et les textes sont pensés dès la maquette pour respecter le RIN. Vous gardez la main sur la validation, et on vous prépare les éléments à transmettre à votre Ordre.',
+  },
+  {
+    q: 'Je peux modifier mes textes moi-même ?',
+    r: 'Oui. Un nouvel associé, un domaine en plus, un article : vous le changez vous-même, sans toucher au code. Une heure de formation est incluse.',
+  },
+  {
+    q: 'Vous travaillez avec des cabinets partout en France ?',
+    r: 'Oui. Appels en visio, maquettes partagées en ligne, validations au fil de l’eau : où que soit votre barreau, vous suivez le projet comme si on était dans le même bureau.',
+  },
+];
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: 'Création de site internet pour cabinet d’avocats',
+      serviceType: 'Création de site internet',
+      provider: { '@id': `${site.url}/#zedzed` },
+      areaServed: { '@type': 'Country', name: 'France' },
+      audience: { '@type': 'Audience', audienceType: 'Avocats et cabinets d’avocats' },
+      url: `${site.url}/site-internet-avocat/`,
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faq.map(({ q, r }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })),
+    },
+  ],
+};
+---
+<Base
+  title="Création de site internet pour avocat et cabinet d’avocats | zedzed"
+  description="Un site sur mesure pour votre cabinet : vos domaines d’intervention bien présentés, une prise de contact simple et des règles de communication de la profession respectées. Partout en France."
+>
+  <Nav />
+  <EdgeBlur />
+  <main id="contenu">
+    <section class="section lp-hero grid-bg" data-reveal>
+      <div class="wrap">
+        <p class="lp-kicker" data-up>Sites pour avocats</p>
+        <h1><span class="mask"><span>Le site de votre cabinet, pensé pour qu’on vous choisisse.</span></span></h1>
+        <div class="lp-hero-foot">
+          <p data-up style="--i:1">Vos domaines d’intervention présentés clairement, un premier contact sans friction, et les règles de communication de la profession respectées dès la maquette.</p>
+          <div class="lp-ctas" data-up style="--i:2">
+            <a class="btn on-light" href="#reserver"><span class="t"><span>Réserver un appel</span><span aria-hidden="true">Réserver un appel</span></span></a>
+            <a class="lp-link" href="/realisations/">Voir les réalisations</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section lp-needs grid-bg" data-reveal>
+      <div class="wrap">
+        <div class="sec-head"><h2><span class="mask"><span>Ce que votre site doit faire</span></span></h2></div>
+        <ol class="lp-grid">
+          <li data-up style="--i:0">
+            <h3>Être trouvé sur vos domaines</h3>
+            <p>Une page par domaine d’intervention, écrite pour les questions que se posent vos futurs clients. C’est ce qu’ils tapent dans Google, pas le nom de votre cabinet.</p>
+          </li>
+          <li data-up style="--i:1">
+            <h3>Rassurer avant le premier appel</h3>
+            <p>Parcours, barreau, façon de travailler, fonctionnement des honoraires. Un client qui hésite entre deux cabinets choisit celui qu’il a l’impression de déjà connaître.</p>
+          </li>
+          <li data-up style="--i:2">
+            <h3>Rendre le contact facile</h3>
+            <p>Prise de rendez-vous en ligne ou formulaire de premier contact qui pose les bonnes questions. Vous recevez des demandes qualifiées, pas des messages vagues.</p>
+          </li>
+          <li data-up style="--i:3">
+            <h3>Rester simple à faire vivre</h3>
+            <p>Un nouvel associé, un domaine en plus, une actualité : vous les ajoutez vous-même, sans dépendre d’un prestataire.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section lp-rules" data-reveal>
+      <div class="wrap lp-rules-grid">
+        <div>
+          <h2><span class="mask"><span>La déontologie, prévue dès la maquette</span></span></h2>
+          <p class="lp-lead" data-up>La communication des avocats est encadrée par l’article 10 du Règlement intérieur national. On construit le site en conséquence, pour que vous n’ayez pas à y penser.</p>
+        </div>
+        <ul class="lp-checks">
+          <li data-up style="--i:0"><b>Un nom de domaine conforme</b><span>Il comporte votre nom ou celui du cabinet, éventuellement avec le mot « avocat ». Pas de nom générique ni de domaine du droit.</span></li>
+          <li data-up style="--i:1"><b>Les spécialisations au bon endroit</b><span>Distinction claire entre spécialisations certifiées et domaines d’activité, comme le prévoit le RIN.</span></li>
+          <li data-up style="--i:2"><b>Aucun nom de client</b><span>Vos dossiers sont présentés par type d’affaire, jamais par client.</span></li>
+          <li data-up style="--i:3"><b>La déclaration à l’Ordre prête</b><span>Le site et ses noms de domaine doivent être communiqués à votre Ordre. On vous prépare les éléments à transmettre.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <Methode />
+
+    <section class="section grid-bg faq" data-reveal>
+      <div class="wrap faq-grid">
+        <h2><span class="mask"><span>Vos questions</span></span></h2>
+        <div>
+          {faq.map(({ q, r }, i) => (
+            <details class="acc small" name="faq" data-up style={`--i:${i}`}>
+              <summary><span>{q}</span><i class="plus" aria-hidden="true"></i></summary>
+              <div class="acc-body"><p>{r}</p></div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <Contact />
+  </main>
+  <Footer />
+  <Cursor />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+  <script src="../scripts/site.js"></script>
+</Base>
