@@ -6,7 +6,7 @@ extrait: "C’est la première question qu’on nous pose, et celle à laquelle 
 date: 2026-11-30T15:00:00
 categorie: Sites
 couverture: /img/blog/combien-coute-un-site-internet.webp
-couvertureAlt: "Une étiquette de prix en cristal ambré marquée du symbole euro, suspendue dans la lumière"
+couvertureAlt: "Une étiquette de prix en cristal bleu cobalt marquée du symbole euro, suspendue dans la lumière"
 icone: euro
 faq:
   - q: "Pourquoi les prix varient-ils autant d’un prestataire à l’autre ?"
