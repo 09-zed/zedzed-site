@@ -4,6 +4,10 @@ seo: "Framer, WordPress ou sur-mesure : quel outil choisir ?"
 description: "Framer, WordPress ou site codé sur mesure : avantages, limites, coûts et maintenance de chaque option, et comment choisir selon votre projet."
 extrait: "C’est la question qu’on nous pose le plus souvent. Il n’y a pas de meilleur outil dans l’absolu, seulement un outil adapté à ce que votre site doit faire et à qui va le faire vivre."
 date: 2026-11-30
+categorie: Outils
+couverture: /img/blog/framer-wordpress-ou-sur-mesure.webp
+couvertureAlt: "Les logos de Framer et de WordPress et le symbole du code, en 3D sur fond bleu nuit"
+icone: page-c
 ---
 
 C’est la question qu’on nous pose le plus souvent en premier appel. La réponse courte : il n’y a pas de meilleur outil dans l’absolu. Il y a celui qui colle à ce que votre site doit faire, à qui va le modifier, et à ce qu’il va vous coûter dans le temps, pas seulement le jour de la mise en ligne.

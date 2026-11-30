@@ -30,6 +30,10 @@ const articles = defineCollection({
     extrait: z.string(),             // résumé affiché dans la liste du blog
     date: z.coerce.date(),
     maj: z.coerce.date().optional(), // date de mise à jour
+    categorie: z.enum(['Sites', 'Référencement', 'Web apps', 'Outils']),
+    couverture: z.string().optional(),     // /img/blog/<nom>.webp en 16:10, avec ses versions -640 et -1000.webp
+    couvertureAlt: z.string().optional(),
+    icone: z.string().optional(),          // icône de la couverture de secours (clé de src/data/icones.ts), si pas d'illustration
     brouillon: z.boolean().optional(),
   }),
 });

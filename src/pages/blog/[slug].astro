@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import EdgeBlur from '../../components/EdgeBlur.astro';
+import Couverture from '../../components/Couverture.astro';
 import Contact from '../../components/Contact.astro';
 import Footer from '../../components/Footer.astro';
 import Cursor from '../../components/Cursor.astro';
@@ -29,7 +30,7 @@ const jsonld = {
       mainEntityOfPage: url,
       author: { '@id': `${site.url}/#zedzed` },
       publisher: { '@id': `${site.url}/#zedzed` },
-      image: `${site.url}/og.jpg`,
+      image: a.data.couverture ? `${site.url}${a.data.couverture}` : `${site.url}/og.jpg`,
     },
     {
       '@type': 'BreadcrumbList',
@@ -48,12 +49,13 @@ const jsonld = {
   <main id="contenu">
     <article class="section grid-bg post" data-reveal>
       <div class="wrap">
-        <nav class="crumbs" aria-label="Fil d’Ariane" data-up><a href="/blog/">Blog</a></nav>
+        <nav class="crumbs" aria-label="Fil d’Ariane" data-up><a href="/blog/">Blog</a> · <span>{a.data.categorie}</span></nav>
         <h1><span class="mask"><span>{a.data.titre}</span></span></h1>
         <p class="post-meta" data-up style="--i:1">
           <time datetime={a.data.date.toISOString().slice(0, 10)}>{dateFr(a.data.date)}</time>{a.data.maj && <span> · mis à jour le <time datetime={a.data.maj.toISOString().slice(0, 10)}>{dateFr(a.data.maj)}</time></span>}<span> · {lecture(a.body)}&nbsp;min de lecture</span>
         </p>
-        <div class="prose" data-up style="--i:2"><Content /></div>
+        <div class="post-cover" data-up style="--i:2"><Couverture a={a} grand eager /></div>
+        <div class="prose" data-up style="--i:3"><Content /></div>
       </div>
     </article>
     <Contact />

@@ -1,0 +1,27 @@
+---
+// Couverture d'article : l'illustration si elle existe, sinon une couverture de secours
+// (fond de marque, catégorie, icône pixel avec son écho).
+import { icones } from '../data/icones';
+const { a, grand = false, eager = false } = Astro.props;
+const d = a.data;
+const themes = {
+  Sites: ['#141B6E', '#F3F2FF', '#2836D9', 'rgba(243,242,255,.08)'],
+  Référencement: ['#2836D9', '#F3F2FF', '#141B6E', 'rgba(243,242,255,.10)'],
+  'Web apps': ['#F3F2FF', '#2836D9', '#C9CCFF', 'rgba(13,18,64,.07)'],
+  Outils: ['#2836D9', '#F3F2FF', '#141B6E', 'rgba(243,242,255,.10)'],
+};
+const [bg, fg, echo, gl] = themes[d.categorie] ?? themes.Outils;
+const tracé = icones[d.icone ?? 'page-b'] ?? icones['page-b'];
+const src = (w) => d.couverture.replace('.webp', `-${w}.webp`);
+---
+{d.couverture ? (
+  <img class="cover" src={src(1000)} srcset={`${src(640)} 640w, ${src(1000)} 1000w, ${d.couverture} 1448w`}
+    sizes={grand ? '(max-width: 900px) calc(100vw - 40px), 58vw' : '(max-width: 600px) calc(100vw - 40px), (max-width: 900px) 46vw, 31vw'}
+    alt={d.couvertureAlt ?? ''} width="1448" height="905" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
+) : (
+  <div class:list={['cover cover-fb', { grand }]} style={`--bg:${bg};--fg:${fg};--echo:${echo};--gl:${gl}`} aria-hidden="true">
+    <span class="cfb-cat">{d.categorie}</span><span class="cfb-zz">zz</span>
+    <svg class="cfb-echo" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d={tracé} /></svg>
+    <svg class="cfb-ico" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d={tracé} /></svg>
+  </div>
+)}
