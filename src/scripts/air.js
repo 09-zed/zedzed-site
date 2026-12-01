@@ -18,8 +18,10 @@ const sky = initSky({ reduce });
 /* Navigation : verre dès qu'on quitte le haut, masquée en descendant, revient en remontant */
 const nav = $('[data-nav]');
 let lastY = 0;
+const hero = $('[data-hero]');
 const onNavScroll = (y) => {
   nav.classList.toggle('is-solid', y > 40);
+  nav.classList.toggle('on-light', !!hero && y < hero.offsetHeight * .3);
   nav.classList.toggle('is-hidden', y > 400 && y > lastY && !nav.contains(document.activeElement));
   lastY = y;
 };
@@ -56,17 +58,24 @@ if (!reduce) {
   }));
 
   document.fonts.ready.then(() => {
-    /* 1. Hero : les mots montent depuis leur ligne, puis tout s'éloigne au défilement */
-    const splits = $$('[data-split]').map((el) => SplitText.create(el, { type: 'chars,words', wordsClass: 'w', mask: 'chars' }));
+    /* 1. Hero : les mots montent depuis leur ligne, la photo se pose, les projets s'ouvrent en éventail */
+    const splits = $$('[data-split]').map((el) => SplitText.create(el, { type: 'words', wordsClass: 'w', mask: 'words' }));
+    const fan = $$('.a-fan-c');
     const intro = gsap.timeline({ defaults: { ease: EASE } });
     intro
-      .from('[data-hero-k]', { y: 16, autoAlpha: 0, duration: 1 }, .2)
-      .from(splits[0].chars, { yPercent: 110, duration: 1.3, stagger: .035 }, .25)
-      .from(splits[1].chars, { yPercent: 110, duration: 1.3, stagger: .035 }, .45)
-      .from('[data-hero-duo]', { y: 24, autoAlpha: 0, duration: 1.1 }, .9)
-      .from('[data-hero-foot]', { y: 24, autoAlpha: 0, duration: 1.1 }, 1.05);
+      .from('[data-hero-k]', { y: 16, autoAlpha: 0, duration: 1 }, .1)
+      .from(splits[0].words, { yPercent: 110, duration: 1.2, stagger: .07 }, .2)
+      .from(splits[1].words, { yPercent: 110, duration: 1.2, stagger: .07 }, .45)
+      .from('[data-chip]', { scale: .4, rotate: -30, autoAlpha: 0, duration: 1.1, ease: 'back.out(1.8)' }, .75)
+      .from('[data-hero-p]', { y: 20, autoAlpha: 0, duration: 1 }, .85)
+      .from('[data-hero-acts]', { y: 20, autoAlpha: 0, duration: 1 }, .95)
+      .from(fan, { y: 260, duration: 1.6, stagger: .1, ease: 'expo.out' }, .7);
 
-    gsap.to('.a-hero-in', { yPercent: -12, autoAlpha: .2, ease: 'none', scrollTrigger: { trigger: '[data-hero]', start: 'center center', end: 'bottom top', scrub: true } });
+    // Au défilement, l'éventail s'ouvre et remonte, le titre s'éloigne
+    gsap.to(fan[0], { rotate: -16, xPercent: -150, yPercent: -18, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to(fan[2], { rotate: 16, xPercent: 50, yPercent: -18, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to(fan[1], { yPercent: -40, scale: 1.08, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('.a-hero-in', { yPercent: -18, autoAlpha: 0, ease: 'none', scrollTrigger: { trigger: hero, start: '15% top', end: '70% top', scrub: true } });
 
     /* 2. Manifeste : les mots s'allument un à un au fil du défilement */
     const words = SplitText.create('[data-words]', { type: 'words', wordsClass: 'w' });
