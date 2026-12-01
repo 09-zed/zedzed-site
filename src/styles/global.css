@@ -246,7 +246,7 @@ html:not(.js) .grid-bg>.pin{position:relative;height:auto;padding:120px 0}
 .ft-top{padding-top:clamp(56px,7vw,96px)}
 .ft-main{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:start;padding:clamp(48px,6vw,88px) 0}
 .ft-side{grid-column:6/13;display:flex;flex-direction:column;gap:clamp(48px,6vw,88px)}
-.ft-big{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);row-gap:.12em;font-size:clamp(44px,5.6vw,88px)}
+.ft-big{display:grid;grid-template-rows:repeat(3,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);row-gap:.12em;font-size:clamp(44px,5.6vw,88px)}
 .ft-big a{color:var(--lait);text-decoration:none;font-weight:800;font-variation-settings:"opsz" 96;line-height:1;letter-spacing:-.045em;width:fit-content;transition:opacity 250ms var(--ease)}
 @media (hover:hover) and (pointer:fine){.ft-big:hover a{opacity:.4}.ft-big a:hover{opacity:1}}
 .ft-big a:focus-visible,.ft-row a:focus-visible{outline:2px solid var(--lait);outline-offset:4px;border-radius:2px}
@@ -527,3 +527,12 @@ body:not(.has-cursor) .cur{display:none}
 .auteur.petit .auteur-liens{margin-left:2px}
 .auteur.petit .auteur-liens a{width:36px;height:36px}
 .post-by{margin-top:20px}
+
+/* Mobile : FAQ sur une colonne, cibles tactiles du pied de page et du fil d'Ariane */
+@media (max-width:820px){.faq-grid{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media (pointer:coarse){
+  .ft-row a,.ft-legal a,.crumbs a{display:inline-flex;align-items:center;min-height:44px}
+  .ft-row a{min-width:44px}
+  .ft-row p{align-items:center;row-gap:0}
+  .ft-row p>span{display:inline-flex;align-items:center;min-height:44px}
+}
