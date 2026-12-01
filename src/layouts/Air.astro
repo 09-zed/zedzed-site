@@ -1,5 +1,5 @@
 ---
-// Mise en page de la refonte (style « Air » : fond noir, images plein écran, GSAP + ScrollTrigger).
+// Mise en page de la refonte (style « Air » : ciel animé en WebGL derrière toute la page, GSAP + ScrollTrigger).
 import '../styles/air.css';
 import Seo from '../components/Seo.astro';
 const props = Astro.props;
@@ -7,11 +7,12 @@ const props = Astro.props;
 <!DOCTYPE html>
 <html lang="fr" class="air">
 <head>
-  <Seo {...props} themeColor="#000000" />
+  <Seo {...props} themeColor="#03051a" />
   <link rel="preload" href="/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
+  <canvas class="a-sky" aria-hidden="true" data-sky></canvas>
   <slot />
 </body>
 </html>

@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
+import { initSky } from './sky.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -11,7 +12,10 @@ const EASE = 'expo.out';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-/* Navigation : fond noir dès qu'on quitte le haut, masquée en descendant, revient en remontant */
+/* Ciel animé derrière la page */
+const sky = initSky({ reduce });
+
+/* Navigation : verre dès qu'on quitte le haut, masquée en descendant, revient en remontant */
 const nav = $('[data-nav]');
 let lastY = 0;
 const onNavScroll = (y) => {
@@ -52,18 +56,16 @@ if (!reduce) {
   }));
 
   document.fonts.ready.then(() => {
-    /* 1. Hero : les mots montent depuis leur ligne, l'image se pose, puis tout s'éloigne au défilement */
+    /* 1. Hero : les mots montent depuis leur ligne, puis tout s'éloigne au défilement */
     const splits = $$('[data-split]').map((el) => SplitText.create(el, { type: 'chars,words', wordsClass: 'w', mask: 'chars' }));
     const intro = gsap.timeline({ defaults: { ease: EASE } });
     intro
-      .from('[data-hero-img]', { scale: 1.25, duration: 2.4, ease: 'power3.out' }, 0)
       .from('[data-hero-k]', { y: 16, autoAlpha: 0, duration: 1 }, .2)
       .from(splits[0].chars, { yPercent: 110, duration: 1.3, stagger: .035 }, .25)
       .from(splits[1].chars, { yPercent: 110, duration: 1.3, stagger: .035 }, .45)
       .from('[data-hero-duo]', { y: 24, autoAlpha: 0, duration: 1.1 }, .9)
       .from('[data-hero-foot]', { y: 24, autoAlpha: 0, duration: 1.1 }, 1.05);
 
-    gsap.to('[data-hero-img]', { yPercent: 18, scale: 1.08, ease: 'none', scrollTrigger: { trigger: '[data-hero]', start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to('.a-hero-in', { yPercent: -12, autoAlpha: .2, ease: 'none', scrollTrigger: { trigger: '[data-hero]', start: 'center center', end: 'bottom top', scrub: true } });
 
     /* 2. Manifeste : les mots s'allument un à un au fil du défilement */
@@ -82,9 +84,8 @@ if (!reduce) {
       $$('.a-proj').forEach((p) => gsap.from(p, { y: 48, autoAlpha: 0, duration: 1, ease: EASE, scrollTrigger: { trigger: p, start: 'top 88%' } }));
     });
 
-    /* 4. Affiche : le texte géant traverse l'écran, le ciel recule */
+    /* 4. Affiche : le texte géant traverse l'écran, le ciel s'éclaircit derrière */
     gsap.fromTo('[data-poster-t]', { xPercent: 30 }, { xPercent: -55, ease: 'none', scrollTrigger: { trigger: '[data-poster]', start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.fromTo('[data-poster-img]', { scale: 1.25 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '[data-poster]', start: 'top bottom', end: 'bottom top', scrub: true } });
 
     /* 5. Cartes, articles, questions : montée douce en cascade */
     ScrollTrigger.batch('[data-rise]', { start: 'top 88%', once: true, onEnter: (els) => gsap.from(els, { y: 40, autoAlpha: 0, duration: 1, stagger: .08, ease: EASE }) });
@@ -96,6 +97,7 @@ if (!reduce) {
     /* 7. Grand mot du pied de page */
     gsap.from('[data-foot-word]', { yPercent: 40, ease: 'none', scrollTrigger: { trigger: '[data-foot-word]', start: 'top bottom', end: 'bottom bottom', scrub: true } });
 
+    ScrollTrigger.addEventListener('refresh', () => sky?.measure());
     ScrollTrigger.refresh();
   });
 }

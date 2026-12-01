@@ -31,17 +31,11 @@ const faq = [
   { q: 'Vous travaillez avec des entreprises partout en France ?', r: 'Oui. Tout se fait à distance : les appels en visio, les maquettes partagées en ligne, les validations au fil de l’eau. Où que vous soyez, vous suivez le projet comme si on était dans le même bureau.' },
 ];
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(({ q, r }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })) };
-// Images d'ambiance provisoires, en attendant les visuels définitifs.
-const ciel = '/img/blog/framer-wordpress-ou-sur-mesure';
-const ciel2 = '/img/blog/refonte-ou-nouveau-site';
 ---
 <Air>
   <Nav />
 
-  <header class="a-hero" id="top" data-hero>
-    <div class="a-bg" aria-hidden="true">
-      <img src={`${ciel}.webp`} srcset={`${ciel}-1000.webp 1000w, ${ciel}.webp 1448w`} sizes="100vw" alt="" width="1448" height="905" fetchpriority="high" data-hero-img />
-    </div>
+  <header class="a-hero" id="top" data-hero data-mood="nuit">
     <div class="a-hero-in">
       <p class="a-kicker" data-hero-k>Studio de design et de développement web · Partout en France</p>
       <h1 class="a-hero-h">
@@ -62,11 +56,11 @@ const ciel2 = '/img/blog/refonte-ou-nouveau-site';
   </header>
 
   <main id="contenu">
-    <section class="a-statement" aria-label="Notre façon de travailler">
+    <section class="a-statement" aria-label="Notre façon de travailler" data-mood="aube">
       <p class="a-big" data-words>Chaque site existe deux fois. D’abord en <em>dessin</em>, pour qu’on soit d’accord. Puis en code, pour qu’il <em>marche</em>.</p>
     </section>
 
-    <section class="a-work" id="projets" aria-labelledby="work-t" data-work>
+    <section class="a-work" id="projets" aria-labelledby="work-t" data-work data-mood="jour">
       <div class="a-work-head">
         <h2 id="work-t" class="a-h2">Des projets, <em>dessinés</em> pour chacun.</h2>
         <a class="a-link" href="/realisations/">Toutes les réalisations</a>
@@ -86,12 +80,11 @@ const ciel2 = '/img/blog/refonte-ou-nouveau-site';
       </div>
     </section>
 
-    <section class="a-poster" aria-hidden="true" data-poster>
-      <div class="a-bg"><img src={`${ciel2}-1000.webp`} srcset={`${ciel2}-1000.webp 1000w, ${ciel2}.webp 1448w`} sizes="100vw" alt="" width="1448" height="905" loading="lazy" data-poster-img /></div>
+    <section class="a-poster" aria-hidden="true" data-poster data-mood="plein">
       <p class="a-poster-t" data-poster-t>Dessiné. Puis codé.</p>
     </section>
 
-    <section class="a-section" id="studio" aria-labelledby="studio-t">
+    <section class="a-section" id="studio" aria-labelledby="studio-t" data-mood="jour">
       <div class="a-wrap">
         <div class="a-sec-head">
           <p class="a-sub">Le studio</p>
@@ -103,14 +96,14 @@ const ciel2 = '/img/blog/refonte-ou-nouveau-site';
               <h3>{s.titre}</h3>
               <p>{s.texte}</p>
               <ul>{s.points.map((pt) => <li>{pt}</li>)}</ul>
-              {s.href ? <a class="a-btn a-btn-ink" href={s.href}>Découvrir</a> : <a class="a-btn a-btn-ink" href="#reserver">En parler</a>}
+              {s.href ? <a class="a-btn a-btn-ghost" href={s.href}>Découvrir</a> : <a class="a-btn a-btn-ghost" href="#reserver">En parler</a>}
             </article>
           ))}
         </div>
       </div>
     </section>
 
-    <section class="a-section a-method" id="methode" aria-labelledby="method-t" data-method>
+    <section class="a-section a-method" id="methode" aria-labelledby="method-t" data-method data-mood="apresmidi">
       <div class="a-wrap a-method-in">
         <div class="a-method-side">
           <p class="a-sub">La méthode</p>
@@ -130,7 +123,7 @@ const ciel2 = '/img/blog/refonte-ou-nouveau-site';
     </section>
 
     {articles.length > 0 && (
-      <section class="a-section" aria-labelledby="blog-t">
+      <section class="a-section" aria-labelledby="blog-t" data-mood="crepuscule">
         <div class="a-wrap">
           <div class="a-sec-head a-sec-row">
             <div><p class="a-sub">Le blog</p><h2 id="blog-t" class="a-h2">Des réponses <em>franches</em>.</h2></div>
@@ -149,7 +142,7 @@ const ciel2 = '/img/blog/refonte-ou-nouveau-site';
       </section>
     )}
 
-    <section class="a-section" aria-labelledby="faq-t">
+    <section class="a-section" aria-labelledby="faq-t" data-mood="crepuscule">
       <div class="a-wrap a-faq">
         <h2 id="faq-t" class="a-h2">Vos <em>questions</em>.</h2>
         <div class="a-faq-list">
@@ -164,8 +157,7 @@ const ciel2 = '/img/blog/refonte-ou-nouveau-site';
     </section>
   </main>
 
-  <footer class="a-foot" id="reserver">
-    <div class="a-bg" aria-hidden="true"><img src={`${ciel}-1000.webp`} srcset={`${ciel}-1000.webp 1000w, ${ciel}.webp 1448w`} sizes="100vw" alt="" width="1448" height="905" loading="lazy" /></div>
+  <footer class="a-foot" id="reserver" data-mood="soir">
     <div class="a-wrap a-foot-in">
       <div class="a-foot-cta">
         <p class="a-sub">Contact</p>
