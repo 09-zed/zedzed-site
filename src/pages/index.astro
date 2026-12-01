@@ -1,30 +1,195 @@
 ---
-import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.astro';
-import EdgeBlur from '../components/EdgeBlur.astro';
-import Hero from '../components/Hero.astro';
-import Projets from '../components/Projets.astro';
-import Studio from '../components/Studio.astro';
-import Methode from '../components/Methode.astro';
-import Avis from '../components/Avis.astro';
-import Faq from '../components/Faq.astro';
-import Contact from '../components/Contact.astro';
-import Footer from '../components/Footer.astro';
-import Cursor from '../components/Cursor.astro';
+import { getCollection } from 'astro:content';
+import Air from '../layouts/Air.astro';
+import Nav from '../components/air/Nav.astro';
+import Bee from '../components/air/Bee.astro';
+import Couverture from '../components/Couverture.astro';
+import { site } from '../data/site';
+import { lecture, dateFr } from '../scripts/articles';
+
+const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
+const articles = (await getCollection('articles', ({ data }) => !data.brouillon))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+const src = (img, w) => img.replace('.webp', `-${w}.webp`);
+
+const services = [
+  { titre: 'Sites vitrines', href: '/creation-site-vitrine/', texte: 'Un site sur mesure, dessiné pour votre métier, que vous modifiez vous-même.', points: ['Maquette de chaque page', 'Développement sur Framer', 'Référencement de base', 'Une heure de formation'] },
+  { titre: 'Web apps', href: '/developpement-web-app/', texte: 'Espaces clients, outils internes, tableaux de bord : l’outil qui remplace vos tableurs et vos allers-retours par email.', points: ['Atelier de cadrage', 'Prototype cliquable', 'Développement et hébergement', 'Maintenance'] },
+  { titre: 'Automatisations', href: null, texte: 'Devis, relances, factures, CRM : vos outils connectés pour que les tâches répétitives se fassent toutes seules.', points: ['Audit de vos tâches', 'Workflows sur mesure', 'Documentation', 'Suivi mensuel'] },
+  { titre: 'Référencement local', href: '/referencement-local/', texte: 'Être trouvé quand quelqu’un cherche votre métier dans votre ville.', points: ['Fiche Google complète', 'Pages par ville et par service', 'Routine d’avis clients', 'Suivi mensuel en option'] },
+];
+const etapes = [
+  { titre: 'Un appel de 20 min', texte: 'On comprend votre métier, vos clients et ce que le site doit changer.' },
+  { titre: 'La maquette', texte: 'Chaque page dessinée avec vos vrais textes. Vous validez avant le code.' },
+  { titre: 'Le développement', texte: 'Framer ou code sur mesure, avec une page de test à suivre en direct.' },
+  { titre: 'La mise en ligne', texte: 'Nom de domaine, référencement, formation. Et on reste joignables.' },
+];
+const faq = [
+  { q: 'Combien coûte un site ?', r: 'Chaque projet est chiffré sur mesure, selon le nombre de pages et les fonctions dont vous avez besoin. Après l’appel de 20 minutes, vous recevez un devis détaillé et fixe, sans engagement.' },
+  { q: 'En combien de temps mon site est-il en ligne ?', r: 'Ça dépend de la taille du projet, et surtout du temps qu’il faut pour réunir vos textes et vos photos. Vous recevez un planning précis avec le devis, étape par étape, et on s’y tient.' },
+  { q: 'Est-ce que je peux modifier mon site moi-même ?', r: 'Oui. Les sites sont faits sur Framer : vous changez un texte, une photo ou un horaire comme dans un traitement de texte. Une heure de formation est incluse.' },
+  { q: 'Vous travaillez avec des entreprises partout en France ?', r: 'Oui. Tout se fait à distance : les appels en visio, les maquettes partagées en ligne, les validations au fil de l’eau. Où que vous soyez, vous suivez le projet comme si on était dans le même bureau.' },
+];
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(({ q, r }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })) };
+// Images d'ambiance provisoires, en attendant les visuels définitifs.
+const ciel = '/img/blog/framer-wordpress-ou-sur-mesure';
+const ciel2 = '/img/blog/refonte-ou-nouveau-site';
 ---
-<Base>
+<Air>
   <Nav />
-  <EdgeBlur />
-  <Hero />
+
+  <header class="a-hero" id="top" data-hero>
+    <div class="a-bg" aria-hidden="true">
+      <img src={`${ciel}.webp`} srcset={`${ciel}-1000.webp 1000w, ${ciel}.webp 1448w`} sizes="100vw" alt="" width="1448" height="905" fetchpriority="high" data-hero-img />
+    </div>
+    <div class="a-hero-in">
+      <p class="a-kicker" data-hero-k>Studio de design et de développement web · Partout en France</p>
+      <h1 class="a-hero-h">
+        <span class="sr-only">zedzed, studio de création de sites web et d’applications. On dessine. On code. Vous lancez.</span>
+        <span class="a-display" aria-hidden="true" data-split>On dessine.</span>
+        <span class="a-display" aria-hidden="true" data-split>On code.</span>
+        <span class="a-duo" aria-hidden="true" data-hero-duo>Vous <em>lancez</em>.</span>
+      </h1>
+      <div class="a-hero-foot" data-hero-foot>
+        <p>Sites vitrines, web apps et automatisations, dessinés à la main et codés jusqu’au dernier détail.</p>
+        <div class="a-acts">
+          <a class="a-btn a-btn-haze" href="#reserver">Réserver un appel de 20&nbsp;min</a>
+          <a class="a-btn a-btn-ghost" href="/realisations/">Voir les réalisations</a>
+        </div>
+      </div>
+    </div>
+    <span class="a-scroll" aria-hidden="true">Défiler</span>
+  </header>
+
   <main id="contenu">
-    <Projets accueil />
-    <Studio />
-    <Methode />
-    <Avis />
-    <Faq />
-    <Contact />
+    <section class="a-statement" aria-label="Notre façon de travailler">
+      <p class="a-big" data-words>Chaque site existe deux fois. D’abord en <em>dessin</em>, pour qu’on soit d’accord. Puis en code, pour qu’il <em>marche</em>.</p>
+    </section>
+
+    <section class="a-work" id="projets" aria-labelledby="work-t" data-work>
+      <div class="a-work-head">
+        <h2 id="work-t" class="a-h2">Des projets, <em>dessinés</em> pour chacun.</h2>
+        <a class="a-link" href="/realisations/">Toutes les réalisations</a>
+      </div>
+      <div class="a-track" data-track>
+        {projets.map((p, i) => (
+          <article class="a-proj">
+            <div class="a-proj-img">
+              <img src={src(p.data.image, 1000)} srcset={`${src(p.data.image, 640)} 640w, ${src(p.data.image, 1000)} 1000w, ${src(p.data.image, 1400)} 1400w`} sizes="(max-width: 820px) 88vw, 46vw" alt={p.data.alt} width={p.data.largeur} height={p.data.hauteur} loading="lazy" decoding="async" data-par />
+            </div>
+            <div class="a-proj-meta">
+              <h3>{p.data.lien ? <a href={p.data.lien} target="_blank" rel="noopener">{p.data.nom}</a> : p.data.nom}</h3>
+              <span>{p.data.etiquette ?? (p.data.concept ? 'Concept' : 'Client')} · {p.data.secteur}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="a-poster" aria-hidden="true" data-poster>
+      <div class="a-bg"><img src={`${ciel2}-1000.webp`} srcset={`${ciel2}-1000.webp 1000w, ${ciel2}.webp 1448w`} sizes="100vw" alt="" width="1448" height="905" loading="lazy" data-poster-img /></div>
+      <p class="a-poster-t" data-poster-t>Dessiné. Puis codé.</p>
+    </section>
+
+    <section class="a-section" id="studio" aria-labelledby="studio-t">
+      <div class="a-wrap">
+        <div class="a-sec-head">
+          <p class="a-sub">Le studio</p>
+          <h2 id="studio-t" class="a-h2">Ce qu’on <em>fait</em> pour vous.</h2>
+        </div>
+        <div class="a-cards">
+          {services.map((s) => (
+            <article class="a-card" data-rise>
+              <h3>{s.titre}</h3>
+              <p>{s.texte}</p>
+              <ul>{s.points.map((pt) => <li>{pt}</li>)}</ul>
+              {s.href ? <a class="a-btn a-btn-ink" href={s.href}>Découvrir</a> : <a class="a-btn a-btn-ink" href="#reserver">En parler</a>}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="a-section a-method" id="methode" aria-labelledby="method-t" data-method>
+      <div class="a-wrap a-method-in">
+        <div class="a-method-side">
+          <p class="a-sub">La méthode</p>
+          <h2 id="method-t" class="a-h2">Comment on <em>travaille</em>.</h2>
+          <div class="a-meter" aria-hidden="true"><span data-meter></span></div>
+        </div>
+        <ol class="a-steps">
+          {etapes.map((e, i) => (
+            <li data-step>
+              <span class="a-step-n">0{i + 1}</span>
+              <h3>{e.titre}</h3>
+              <p>{e.texte}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    {articles.length > 0 && (
+      <section class="a-section" aria-labelledby="blog-t">
+        <div class="a-wrap">
+          <div class="a-sec-head a-sec-row">
+            <div><p class="a-sub">Le blog</p><h2 id="blog-t" class="a-h2">Des réponses <em>franches</em>.</h2></div>
+            <a class="a-link" href="/blog/">Tous les articles</a>
+          </div>
+          <div class="a-posts">
+            {articles.map((a) => (
+              <a class="a-post" href={`/blog/${a.id}/`} data-rise>
+                <Couverture a={a} />
+                <p class="a-post-m">{a.data.categorie} · {dateFr(a.data.date)} · {lecture(a.body)}&nbsp;min</p>
+                <h3>{a.data.titre}</h3>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="a-section" aria-labelledby="faq-t">
+      <div class="a-wrap a-faq">
+        <h2 id="faq-t" class="a-h2">Vos <em>questions</em>.</h2>
+        <div class="a-faq-list">
+          {faq.map(({ q, r }) => (
+            <details name="faq" data-rise>
+              <summary><span>{q}</span><i aria-hidden="true"></i></summary>
+              <p>{r}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
   </main>
-  <Footer />
-  <Cursor />
-  <script src="../scripts/site.js"></script>
-</Base>
+
+  <footer class="a-foot" id="reserver">
+    <div class="a-bg" aria-hidden="true"><img src={`${ciel}-1000.webp`} srcset={`${ciel}-1000.webp 1000w, ${ciel}.webp 1448w`} sizes="100vw" alt="" width="1448" height="905" loading="lazy" /></div>
+    <div class="a-wrap a-foot-in">
+      <div class="a-foot-cta">
+        <p class="a-sub">Contact</p>
+        <h2 class="a-h2 a-h2-xl">Parlons de votre <em>projet</em>.</h2>
+        <p class="a-foot-p">Un appel de 20&nbsp;minutes, sans engagement. Vous repartez avec un avis clair sur ce dont vous avez besoin, même si ce n’est pas nous.</p>
+        <a class="a-link" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+      <div class="a-book">
+        <div class="a-book-head"><div><h3>Appel découverte</h3><p>20&nbsp;min · en visio · sans engagement</p></div><Bee size={36} /></div>
+        <div class="a-book-cal" id="cal-zedzed" data-cal={site.cal}>
+          <a class="a-btn a-btn-solid" href={`https://cal.com/${site.cal}`} target="_blank" rel="noopener">Voir les créneaux</a>
+        </div>
+      </div>
+    </div>
+    <div class="a-wrap a-foot-bar">
+      <nav aria-label="Pied de page">
+        <a href="/realisations/">Projets</a><a href="/#studio">Studio</a><a href="/#methode">Méthode</a><a href="/blog/">Blog</a>
+        <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a><a href={site.x} target="_blank" rel="noopener">X</a>
+      </nav>
+      <p>© {new Date().getFullYear()} zedzed · <a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a></p>
+    </div>
+    <p class="a-foot-word" aria-hidden="true" data-foot-word>zedzed</p>
+  </footer>
+
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <script src="../scripts/air.js"></script>
+</Air>

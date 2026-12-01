@@ -1,0 +1,17 @@
+---
+// Mise en page de la refonte (style « Air » : fond noir, images plein écran, GSAP + ScrollTrigger).
+import '../styles/air.css';
+import Seo from '../components/Seo.astro';
+const props = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="fr" class="air">
+<head>
+  <Seo {...props} themeColor="#000000" />
+  <link rel="preload" href="/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+  <slot />
+</body>
+</html>
