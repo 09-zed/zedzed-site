@@ -45,7 +45,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
       </h1>
       <p class="a-hero-p" data-hero-p>Sites vitrines, web apps et automatisations, dessinés à la main et codés jusqu’au dernier détail.</p>
       <div class="a-acts" data-hero-acts>
-        <a class="a-btn a-btn-dark" href="#reserver">Réserver un appel de 20&nbsp;min</a>
+        <a class="a-btn a-btn-fill" href="#reserver">Réserver un appel de 20&nbsp;min</a>
         <a class="a-btn a-btn-line" href="/realisations/">Voir les réalisations</a>
       </div>
     </div>
@@ -97,7 +97,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
               <h3>{s.titre}</h3>
               <p>{s.texte}</p>
               <ul>{s.points.map((pt) => <li>{pt}</li>)}</ul>
-              {s.href ? <a class="a-btn a-btn-ghost" href={s.href}>Découvrir</a> : <a class="a-btn a-btn-ghost" href="#reserver">En parler</a>}
+              {s.href ? <a class="a-btn a-btn-line" href={s.href}>Découvrir</a> : <a class="a-btn a-btn-line" href="#reserver">En parler</a>}
             </article>
           ))}
         </div>
@@ -162,14 +162,14 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
     <div class="a-wrap a-foot-in">
       <div class="a-foot-cta">
         <p class="a-sub">Contact</p>
-        <h2 class="a-h2 a-h2-xl">Parlons de votre <em>projet</em>.</h2>
+        <h2 class="a-h2">Parlons de votre <em>projet</em>.</h2>
         <p class="a-foot-p">Un appel de 20&nbsp;minutes, sans engagement. Vous repartez avec un avis clair sur ce dont vous avez besoin, même si ce n’est pas nous.</p>
         <a class="a-link" href={`mailto:${site.email}`}>{site.email}</a>
       </div>
       <div class="a-book">
         <div class="a-book-head"><div><h3>Appel découverte</h3><p>20&nbsp;min · en visio · sans engagement</p></div><Bee size={36} /></div>
         <div class="a-book-cal" id="cal-zedzed" data-cal={site.cal}>
-          <a class="a-btn a-btn-solid" href={`https://cal.com/${site.cal}`} target="_blank" rel="noopener">Voir les créneaux</a>
+          <a class="a-btn a-btn-fill a-btn-full" href={`https://cal.com/${site.cal}`} target="_blank" rel="noopener">Voir les créneaux</a>
         </div>
       </div>
     </div>

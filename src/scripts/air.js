@@ -34,7 +34,7 @@ const loadCal = () => {
   new MutationObserver((m, o) => { if (calBox.querySelector('iframe')) { calBox.classList.add('live'); o.disconnect(); } }).observe(calBox, { childList: true, subtree: true });
   Cal.ns.zedzed('inline', { elementOrSelector: '#cal-zedzed', calLink: calBox.dataset.cal, layout: 'month_view', config: { theme: 'light' } });
   Cal.ns.zedzed('ui', { theme: 'light', layout: 'month_view', hideEventTypeDetails: true,
-    cssVarsPerTheme: { light: { 'cal-brand': '#1b1b1b', 'cal-brand-emphasis': '#2836D9', 'cal-brand-text': '#f5f5f5', 'cal-bg': '#f5f5f5', 'cal-bg-muted': '#ffffff', 'cal-text': '#1b1b1b', 'cal-text-subtle': '#555555' } } });
+    cssVarsPerTheme: { light: { 'cal-brand': '#1b1b1b', 'cal-brand-emphasis': '#2836D9', 'cal-brand-text': '#f5f5f5', 'cal-bg': '#f5f5f5', 'cal-bg-muted': '#ffffff', 'cal-text': '#1b1b1b', 'cal-text-subtle': '#5f5f5f' } } });
 };
 if (calBox) {
   const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); loadCal(); } }, { rootMargin: '800px 0px' });
