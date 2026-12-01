@@ -280,6 +280,7 @@ html:not(.js) .grid-bg>.pin{position:relative;height:auto;padding:120px 0}
 @media (hover:hover) and (pointer:fine){.book-go:hover{background:var(--cobalt)}}
 .ft-legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px;padding-bottom:18px;font-size:14px;color:var(--brume)}
 .ft-legal a{color:var(--brume)}
+.ft-legal-links{display:inline-flex;flex-wrap:wrap;gap:0 24px}
 .ft-logo{position:relative;height:calc(var(--lf) * .58);overflow:hidden;--lf:clamp(96px,26.5vw,900px)}
 .ft-logo span{display:block;white-space:nowrap;font-weight:800;font-variation-settings:"opsz" 96;font-size:var(--lf);line-height:.78;letter-spacing:-.065em;text-align:center;color:var(--lait);transform:translate3d(0,var(--ly,18%),0);user-select:none}
 .ft-logo span i{font-style:normal;color:var(--cobalt)}

@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import EdgeBlur from '../components/EdgeBlur.astro';
+import Cursor from '../components/Cursor.astro';
+import { site } from '../data/site';
+const maj = '1er décembre 2026';
+---
+<Base title="Politique de confidentialité — zedzed" description="Quelles données personnelles zedzed collecte, pourquoi, combien de temps, et comment exercer vos droits.">
+  <Nav />
+  <EdgeBlur />
+  <main class="legal grid-bg" id="contenu">
+    <div class="wrap legal-in">
+      <h1>Politique de confidentialité</h1>
+      <p>Dernière mise à jour&#8239;: {maj}. Cette page explique, en langage clair, quelles données personnelles nous traitons, pourquoi, pendant combien de temps, et comment exercer vos droits.</p>
+
+      <h2>Qui est responsable de vos données</h2>
+      <p>Eren ZEREN, entrepreneur individuel exerçant sous le nom zedzed, 98 rue d’Épinal, 88100 Saint-Dié-des-Vosges, France. Pour toute question&#8239;: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+      <h2>Ce que nous collectons, et pourquoi</h2>
+      <p><b>Statistiques de visite.</b> Nous mesurons la fréquentation du site (pages vues, pays, type d’appareil, site d’où vous venez) avec Vercel Web Analytics. Cet outil ne dépose aucun cookie et ne permet pas de vous identifier personnellement. Base légale&#8239;: notre intérêt légitime à comprendre comment le site est utilisé.</p>
+      <p><b>Prise de rendez-vous.</b> Quand vous réservez un appel, Cal.com collecte votre nom, votre adresse e-mail et les informations que vous choisissez d’ajouter, pour organiser l’appel et vous envoyer la confirmation. Base légale&#8239;: les démarches que vous nous demandez avant un éventuel contrat.</p>
+      <p><b>Échanges par e-mail.</b> Quand vous nous écrivez, nous utilisons votre message et vos coordonnées uniquement pour vous répondre et suivre votre demande. Base légale&#8239;: notre intérêt légitime à répondre à vos demandes, puis l’exécution du contrat si nous travaillons ensemble.</p>
+      <p><b>Prospection.</b> Il nous arrive de contacter des entreprises par e-mail ou sur LinkedIn pour leur présenter nos services. Nous utilisons alors des coordonnées professionnelles rendues publiques par l’entreprise ou la personne (site internet, annuaire professionnel, profil LinkedIn)&#8239;: nom, fonction, entreprise, adresse e-mail professionnelle. Base légale&#8239;: notre intérêt légitime à faire connaître notre activité à des professionnels concernés. Chaque message permet de refuser simplement tout nouveau contact.</p>
+      <p><b>Clients.</b> Si nous travaillons ensemble, nous conservons les informations nécessaires au projet, à la facturation et à nos obligations comptables.</p>
+      <p>Nous ne vendons ni ne louons vos données, et nous ne les utilisons pas pour de la publicité.</p>
+
+      <h2>Combien de temps nous les gardons</h2>
+      <p>Demandes et rendez-vous sans suite&#8239;: 3 ans après notre dernier échange. Données de prospection&#8239;: 3 ans après notre dernier contact, ou jusqu’à ce que vous nous demandiez d’arrêter. Données clients&#8239;: le temps du projet, puis 10 ans pour les factures et pièces comptables, comme l’exige la loi. Statistiques de visite&#8239;: conservées sous forme agrégée par Vercel.</p>
+
+      <h2>Qui y a accès</h2>
+      <p>Seul Eren ZEREN a accès à vos données. Elles sont hébergées ou traitées par nos prestataires techniques, uniquement pour faire fonctionner nos services&#8239;:</p>
+      <ul>
+        <li>Vercel Inc. (États-Unis)&#8239;: hébergement du site et statistiques de visite&#8239;;</li>
+        <li>Cal.com (États-Unis)&#8239;: prise de rendez-vous. Le module de réservation se charge depuis Cal.com en bas de page et peut utiliser des cookies techniques nécessaires à son fonctionnement&#8239;;</li>
+        <li>Infomaniak (Suisse)&#8239;: messagerie e-mail.</li>
+      </ul>
+      <p>Quand des données sont traitées hors de l’Union européenne, ces prestataires s’engagent à les protéger selon les garanties prévues par le RGPD. La Suisse est reconnue par l’Union européenne comme offrant un niveau de protection adéquat.</p>
+
+      <h2>Vos droits</h2>
+      <p>Vous pouvez à tout moment demander à accéder à vos données, les corriger, les supprimer, en limiter l’utilisation, vous opposer à leur utilisation (notamment à la prospection) ou les récupérer dans un format lisible. Écrivez à <a href={`mailto:${site.email}`}>{site.email}</a>&#8239;: nous répondons dans un délai d’un mois maximum.</p>
+      <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>).</p>
+
+      <h2>Cookies</h2>
+      <p>Le site zed-zed.com ne dépose aucun cookie de mesure d’audience ni de publicité, c’est pourquoi aucune bannière de consentement ne s’affiche. Seul le module de réservation Cal.com peut utiliser des cookies techniques, indispensables à la prise de rendez-vous.</p>
+    </div>
+  </main>
+  <Footer />
+  <Cursor />
+  <script src="../scripts/site.js"></script>
+</Base>
+<style>
+  .legal{padding:clamp(140px,16vw,200px) 0 clamp(80px,10vw,140px)}
+  .legal-in{max-width:760px}
+  .legal h1{margin:0 0 48px;font-weight:700;font-size:clamp(44px,6vw,96px);line-height:.95;letter-spacing:-.04em}
+  .legal h2{margin:40px 0 12px;font-size:22px;font-weight:700;letter-spacing:-.02em}
+  .legal p{margin:0 0 12px;font-size:17px;line-height:1.6;color:var(--encre-douce)}
+  .legal a{color:var(--cobalt)}
+  .legal ul{margin:0 0 12px;padding-left:1.2em;font-size:17px;line-height:1.6;color:var(--encre-douce)}
+  .legal li{margin-bottom:6px}
+  .legal b{color:var(--encre);font-weight:650}
+</style>
