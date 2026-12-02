@@ -109,8 +109,16 @@ if (!reduce) {
     /* 5. Cartes, articles, questions : montée douce en cascade */
     ScrollTrigger.batch('[data-rise]', { start: 'top 88%', once: true, onEnter: (els) => gsap.from(els, { y: 40, autoAlpha: 0, duration: 1, stagger: .08, ease: EASE }) });
 
-    /* 6. Bento : les petites animations ne tournent que quand la grille est à l'écran */
-    ScrollTrigger.create({ trigger: '[data-bento]', start: 'top 75%', end: 'bottom 25%', onToggle: (st) => $('[data-bento]').classList.toggle('is-play', st.isActive), onEnter: () => $('[data-bento]').classList.add('is-in') });
+    /* 6. Bento : chaque carte raconte son histoire une fois à son arrivée, et la rejoue au survol */
+    const bento = $('[data-bento]');
+    if (bento) {
+      bento.classList.add('is-armed');
+      const run = (card) => { if (card._busy) return; card._busy = true; card.classList.remove('is-run'); void card.offsetWidth; card.classList.add('is-run'); setTimeout(() => { card._busy = false; }, 3200); };
+      $$('.b-card', bento).forEach((card) => {
+        ScrollTrigger.create({ trigger: card, start: 'top 80%', once: true, onEnter: () => setTimeout(() => run(card), 250) });
+        card.addEventListener('pointerenter', () => { if (card.classList.contains('is-run')) run(card); });
+      });
+    }
 
     ScrollTrigger.refresh();
   });

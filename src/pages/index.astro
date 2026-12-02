@@ -96,31 +96,31 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
               <div class="b-mock">
                 <div class="m-bar"><i></i><i></i><i></i><span>votre-site.fr</span></div>
                 <div class="m-page">
-                  <div class="m-nav"><i class="m-sk m-logo" style="--i:0"></i><i class="m-sk m-link" style="--i:1"></i><i class="m-sk m-link" style="--i:1"></i><i class="m-sk m-link" style="--i:1"></i><i class="m-sk m-cta" style="--i:2"></i></div>
+                  <div class="m-nav m-in" style="--i:0"><strong>Votre entreprise</strong><span>Services</span><span>Réalisations</span><b>Devis</b></div>
                   <div class="m-hero">
-                    <div class="m-copy">
-                      <i class="m-sk m-h" style="--i:3"></i><i class="m-sk m-h m-h2" style="--i:4"></i>
-                      <i class="m-sk m-t" style="--i:5"></i><i class="m-sk m-t m-t2" style="--i:5"></i>
-                      <b class="m-sk m-btn" style="--i:6"><span>Demander un devis</span></b>
+                    <div>
+                      <h4 class="m-in" style="--i:1">Couvreur à<br />Saint-Dié</h4>
+                      <p class="m-in" style="--i:2">Toiture, zinguerie, isolation. Devis sous 48&nbsp;h.</p>
+                      <span class="m-btn m-in" style="--i:3">Demander un devis</span>
                     </div>
-                    <div class="m-sk m-img" style="--i:4"><i></i></div>
+                    <div class="m-img m-in" style="--i:2"><svg viewBox="0 0 120 80" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 44 60 14l46 30"/><path d="M24 38v30h72V38"/><path d="M52 68V50h16v18"/><path d="M80 24v-8h8v13"/></svg></div>
                   </div>
-                  <div class="m-row"><i class="m-sk" style="--i:7"></i><i class="m-sk" style="--i:8"></i><i class="m-sk" style="--i:9"></i></div>
+                  <div class="m-row"><span class="m-in" style="--i:4">Toiture</span><span class="m-in" style="--i:5">Zinguerie</span><span class="m-in" style="--i:6">Isolation</span></div>
                 </div>
-                <svg class="m-cursor" viewBox="0 0 16 20" width="16" height="20"><path d="M1 1v15l4-3.5 3 6 2.5-1-3-6H13z" fill="#fff" stroke="#1b1b1b" stroke-width="1.2" stroke-linejoin="round"/></svg>
               </div>
-              <ul class="b-ui b-check">{services[0].points.map((pt) => <li><b></b>{pt}</li>)}</ul>
+              <ul class="b-ui b-check">{services[0].points.map((pt, i) => <li><b style={`--i:${i}`}></b>{pt}</li>)}</ul>
             </div>
           </article>
           <article class="b-card b-5" data-rise style="--d:-1.6s">
             <h3><a href={services[1].href}>{services[1].titre}</a></h3>
             <p>{services[1].texte}</p>
             <div class="b-vis b-kanban" aria-hidden="true">
-              <div class="b-col"><span>À faire</span></div>
-              <div class="b-col"><span>En cours</span></div>
-              <div class="b-col"><span>Fait</span></div>
-              <div class="b-ui k-card k-todo">{services[1].points[3]}</div>
-              <div class="b-ui k-card k-doing">Développement</div>
+              <div class="b-col">À faire</div>
+              <div class="b-col">En cours</div>
+              <div class="b-col">Fait</div>
+              <div class="k-slot"></div>
+              <div class="b-ui k-card k-maint">{services[1].points[3]}</div>
+              <div class="b-ui k-card k-done k-dev">Développement</div>
               <div class="b-ui k-card k-done k-d1">{services[1].points[0]}</div>
               <div class="b-ui k-card k-done k-d2">{services[1].points[1]}</div>
             </div>
@@ -129,22 +129,21 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
             <h3><a href="#reserver">{services[2].titre}</a></h3>
             <p>{services[2].texte}</p>
             <ol class="b-vis b-flow" aria-hidden="true">
-              <li><b></b>Devis signé</li>
-              <li><b></b>Facture envoyée</li>
-              <li><b></b>Relance à J+7</li>
-              <li><b></b>CRM à jour</li>
-              <span class="f-pulse"></span>
+              <li style="--i:0"><b></b>Devis signé</li>
+              <li style="--i:1"><b></b>Facture envoyée</li>
+              <li style="--i:2"><b></b>Relance à J+7</li>
+              <li style="--i:3"><b></b>CRM à jour</li>
             </ol>
           </article>
           <article class="b-card b-7" data-rise style="--d:-4.4s">
             <h3><a href={services[3].href}>{services[3].titre}</a></h3>
             <p>{services[3].texte}</p>
             <div class="b-vis b-search" aria-hidden="true">
-              <div class="b-ui b-q"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="q-text">couvreur Saint-Dié-des-Vosges</span><i class="b-caret"></i></div>
+              <div class="b-ui b-q"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="q-text">couvreur Saint-Dié-des-Vosges</span></div>
               <div class="s-list">
-                <div class="b-ui b-res r-a"><em><span>1</span><span>2</span></em><div><i></i><i></i></div></div>
-                <div class="b-ui b-res r-b"><em><span>2</span><span>3</span></em><div><i></i><i></i></div></div>
-                <div class="b-ui b-res r-me"><em><span>3</span><span>1</span></em><div><strong>Votre entreprise</strong><small>Couvreur · Ouvert · Itinéraire</small></div></div>
+                <div class="b-ui b-res r-me" style="--i:2"><em><span class="old">3</span><span class="new">1</span></em><div><strong>Votre entreprise</strong><small>Couvreur · Ouvert · Itinéraire</small></div></div>
+                <div class="b-ui b-res r-other" style="--i:0"><em><span class="old">1</span><span class="new">2</span></em><div><strong>Autre couvreur</strong><small>Couvreur · 6 km</small></div></div>
+                <div class="b-ui b-res r-other" style="--i:1"><em><span class="old">2</span><span class="new">3</span></em><div><strong>Autre couvreur</strong><small>Couvreur · 9 km</small></div></div>
               </div>
             </div>
           </article>
@@ -153,23 +152,22 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
             <p>Un texte, une photo, un horaire : vous les changez vous-même. Une heure de formation est incluse.</p>
             <div class="b-vis s-edit" aria-hidden="true">
               <small>Horaires</small>
-              <div class="b-ui e-field"><span class="e-old">Lun–Ven · 8h–18h</span><span class="e-new">Lun–Sam · 8h–19h</span><i class="b-caret"></i></div>
-              <span class="e-toast">Publié</span>
+              <div class="e-row"><div class="b-ui e-field"><span class="e-old">Lun–Ven · 8h–18h</span><span class="e-new">Lun–Sam · 8h–19h</span></div><span class="e-toast">Publié</span></div>
             </div>
           </article>
           <article class="b-card b-4" data-rise style="--d:-.8s">
             <h3>Partout en France</h3>
             <p>Appels en visio, maquettes partagées en ligne, validations au fil de l’eau.</p>
             <div class="b-vis s-call" aria-hidden="true">
-              <div class="b-ui c-tile"><b>E</b><span class="c-wave"><i></i><i></i><i></i><i></i></span></div>
-              <div class="b-ui c-tile"><b>V</b><span class="c-wave c-w2"><i></i><i></i><i></i><i></i></span></div>
+              <div class="b-ui c-tile" style="--i:0"><b>E</b>Eren</div>
+              <div class="b-ui c-tile" style="--i:1"><b>V</b>Vous</div>
             </div>
           </article>
           <article class="b-card b-4" data-rise style="--d:-3.8s">
             <h3>Un devis fixe</h3>
             <p>Après l’appel de 20 minutes, un devis détaillé et un planning précis, sans engagement.</p>
             <div class="b-vis s-quote" aria-hidden="true">
-              <div class="b-ui q-sheet"><i></i><i></i><i></i><i class="q-total"></i><span class="q-stamp">Signé</span></div>
+              <div class="b-ui q-sheet"><ul><li><span>Maquette</span><span>inclus</span></li><li><span>Développement</span><span>inclus</span></li><li><span>Mise en ligne</span><span>inclus</span></li><li><span>Prix</span><span>fixe</span></li></ul><span class="q-stamp">Signé</span></div>
             </div>
           </article>
         </div>
