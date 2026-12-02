@@ -81,7 +81,7 @@ em{font-style:normal}
 .a-nav-cta{grid-column:3;justify-self:end}
 .a-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--muted);text-decoration:none;font-size:var(--t-ui);transition:color 200ms var(--ease)}
 @media (hover:hover) and (pointer:fine){.a-links a:hover{color:var(--whiteout)}}
-@media (max-width:820px){.a-links{display:none}}
+@media (max-width:820px){.a-links{display:none}.a-brand{grid-column:1;justify-self:start;margin-left:-10px}}
 
 
 /* Hero : ciel du matin, clair, titre centré, rayons de lumière derrière (dans le ciel) */
