@@ -44,6 +44,21 @@ $$('[data-book]').forEach((a) => {
   });
 });
 
+/* Pied de page : l'abeille en verre (Three.js), chargée seulement à l'approche du bas de page */
+const beeHost = $('[data-bee3d]');
+if (beeHost) {
+  const io3d = new IntersectionObserver(async (es) => {
+    if (!es.some((e) => e.isIntersecting)) return;
+    io3d.disconnect();
+    try {
+      const img = new Image(); img.src = '/img/footer-lac.webp'; await img.decode();
+      const { initBee3D } = await import('./bee3d.js');
+      beeHost._bee = initBee3D({ host: beeHost, image: img, reduce });
+    } catch (err) { /* sans WebGL, l'image seule reste affichée */ }
+  }, { rootMargin: '1200px 0px' });
+  io3d.observe(beeHost);
+}
+
 /* Bento : la lumière suit le curseur dans chaque carte */
 $$('.b-card').forEach((c) => c.addEventListener('pointermove', (e) => {
   const r = c.getBoundingClientRect();
