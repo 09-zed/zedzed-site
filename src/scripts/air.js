@@ -87,7 +87,6 @@ if (!reduce) {
     const fan = $$('.a-fan-c');
     const intro = gsap.timeline({ defaults: { ease: EASE } });
     intro
-      .from('[data-hero-k]', { y: 16, autoAlpha: 0, duration: 1 }, .1)
       .from(splits[0].words, { yPercent: 110, duration: 1.2, stagger: .07 }, .2)
       .from(splits[1].words, { yPercent: 110, duration: 1.2, stagger: .07 }, .45)
       .from('[data-hero-p]', { y: 20, autoAlpha: 0, duration: 1 }, .85)
