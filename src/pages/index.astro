@@ -93,9 +93,21 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
             <h3><a href={services[0].href}>{services[0].titre}</a></h3>
             <p>{services[0].texte}</p>
             <div class="b-vis b-site" aria-hidden="true">
-              <div class="b-browser">
-                <div class="b-bar"><i></i><i></i><i></i><span>votre-site.fr</span></div>
-                <img src="/img/proj-courbe-v2-640.webp" alt="" width="640" height="400" loading="lazy" />
+              <div class="b-mock">
+                <div class="m-bar"><i></i><i></i><i></i><span>votre-site.fr</span></div>
+                <div class="m-page">
+                  <div class="m-nav"><i class="m-sk m-logo" style="--i:0"></i><i class="m-sk m-link" style="--i:1"></i><i class="m-sk m-link" style="--i:1"></i><i class="m-sk m-link" style="--i:1"></i><i class="m-sk m-cta" style="--i:2"></i></div>
+                  <div class="m-hero">
+                    <div class="m-copy">
+                      <i class="m-sk m-h" style="--i:3"></i><i class="m-sk m-h m-h2" style="--i:4"></i>
+                      <i class="m-sk m-t" style="--i:5"></i><i class="m-sk m-t m-t2" style="--i:5"></i>
+                      <b class="m-sk m-btn" style="--i:6"><span>Demander un devis</span></b>
+                    </div>
+                    <div class="m-sk m-img" style="--i:4"><i></i></div>
+                  </div>
+                  <div class="m-row"><i class="m-sk" style="--i:7"></i><i class="m-sk" style="--i:8"></i><i class="m-sk" style="--i:9"></i></div>
+                </div>
+                <svg class="m-cursor" viewBox="0 0 16 20" width="16" height="20"><path d="M1 1v15l4-3.5 3 6 2.5-1-3-6H13z" fill="#fff" stroke="#1b1b1b" stroke-width="1.2" stroke-linejoin="round"/></svg>
               </div>
               <ul class="b-ui b-check">{services[0].points.map((pt) => <li><b></b>{pt}</li>)}</ul>
             </div>
@@ -104,9 +116,13 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
             <h3><a href={services[1].href}>{services[1].titre}</a></h3>
             <p>{services[1].texte}</p>
             <div class="b-vis b-kanban" aria-hidden="true">
-              <div class="b-col"><span>À faire</span><div class="b-ui">{services[1].points[3]}</div></div>
-              <div class="b-col"><span>En cours</span><div class="b-ui b-moving">{services[1].points[2]}</div></div>
-              <div class="b-col"><span>Fait</span><div class="b-ui is-done">{services[1].points[0]}</div><div class="b-ui is-done">{services[1].points[1]}</div></div>
+              <div class="b-col"><span>À faire</span></div>
+              <div class="b-col"><span>En cours</span></div>
+              <div class="b-col"><span>Fait</span></div>
+              <div class="b-ui k-card k-todo">{services[1].points[3]}</div>
+              <div class="b-ui k-card k-doing">Développement</div>
+              <div class="b-ui k-card k-done k-d1">{services[1].points[0]}</div>
+              <div class="b-ui k-card k-done k-d2">{services[1].points[1]}</div>
             </div>
           </article>
           <article class="b-card b-5" data-rise style="--d:-3.1s">
@@ -117,29 +133,44 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
               <li><b></b>Facture envoyée</li>
               <li><b></b>Relance à J+7</li>
               <li><b></b>CRM à jour</li>
+              <span class="f-pulse"></span>
             </ol>
           </article>
           <article class="b-card b-7" data-rise style="--d:-4.4s">
             <h3><a href={services[3].href}>{services[3].titre}</a></h3>
             <p>{services[3].texte}</p>
             <div class="b-vis b-search" aria-hidden="true">
-              <div class="b-ui b-q" data-type="couvreur Saint-Dié-des-Vosges"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-typed>couvreur Saint-Dié-des-Vosges</span><i class="b-caret"></i></div>
-              <div class="b-ui b-res is-top"><em>1</em><div><strong>Votre entreprise</strong><small>Couvreur · Ouvert · Itinéraire</small></div></div>
-              <div class="b-ui b-res"><em>2</em><div><i></i><i></i></div></div>
-              <div class="b-ui b-res"><em>3</em><div><i></i><i></i></div></div>
+              <div class="b-ui b-q"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="q-text">couvreur Saint-Dié-des-Vosges</span><i class="b-caret"></i></div>
+              <div class="s-list">
+                <div class="b-ui b-res r-a"><em><span>1</span><span>2</span></em><div><i></i><i></i></div></div>
+                <div class="b-ui b-res r-b"><em><span>2</span><span>3</span></em><div><i></i><i></i></div></div>
+                <div class="b-ui b-res r-me"><em><span>3</span><span>1</span></em><div><strong>Votre entreprise</strong><small>Couvreur · Ouvert · Itinéraire</small></div></div>
+              </div>
             </div>
           </article>
           <article class="b-card b-4" data-rise style="--d:-2.2s">
             <h3>Vous gardez la main</h3>
             <p>Un texte, une photo, un horaire : vous les changez vous-même. Une heure de formation est incluse.</p>
+            <div class="b-vis s-edit" aria-hidden="true">
+              <small>Horaires</small>
+              <div class="b-ui e-field"><span class="e-old">Lun–Ven · 8h–18h</span><span class="e-new">Lun–Sam · 8h–19h</span><i class="b-caret"></i></div>
+              <span class="e-toast">Publié</span>
+            </div>
           </article>
           <article class="b-card b-4" data-rise style="--d:-.8s">
             <h3>Partout en France</h3>
             <p>Appels en visio, maquettes partagées en ligne, validations au fil de l’eau.</p>
+            <div class="b-vis s-call" aria-hidden="true">
+              <div class="b-ui c-tile"><b>E</b><span class="c-wave"><i></i><i></i><i></i><i></i></span></div>
+              <div class="b-ui c-tile"><b>V</b><span class="c-wave c-w2"><i></i><i></i><i></i><i></i></span></div>
+            </div>
           </article>
           <article class="b-card b-4" data-rise style="--d:-3.8s">
             <h3>Un devis fixe</h3>
             <p>Après l’appel de 20 minutes, un devis détaillé et un planning précis, sans engagement.</p>
+            <div class="b-vis s-quote" aria-hidden="true">
+              <div class="b-ui q-sheet"><i></i><i></i><i></i><i class="q-total"></i><span class="q-stamp">Signé</span></div>
+            </div>
           </article>
         </div>
       </div>

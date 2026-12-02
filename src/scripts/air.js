@@ -109,12 +109,8 @@ if (!reduce) {
     /* 5. Cartes, articles, questions : montée douce en cascade */
     ScrollTrigger.batch('[data-rise]', { start: 'top 88%', once: true, onEnter: (els) => gsap.from(els, { y: 40, autoAlpha: 0, duration: 1, stagger: .08, ease: EASE }) });
 
-    /* 6. Bento : à l'arrivée, la liste se coche ligne par ligne et la recherche se tape toute seule */
-    ScrollTrigger.create({ trigger: '[data-bento]', start: 'top 70%', once: true, onEnter: () => {
-      $('[data-bento]').classList.add('is-in');
-      const typed = $('[data-typed]'), full = typed?.textContent || '';
-      if (typed) { typed.textContent = ''; let i = 0; const tick = () => { typed.textContent = full.slice(0, ++i); if (i < full.length) setTimeout(tick, 45 + Math.random() * 50); }; setTimeout(tick, 600); }
-    } });
+    /* 6. Bento : les petites animations ne tournent que quand la grille est à l'écran */
+    ScrollTrigger.create({ trigger: '[data-bento]', start: 'top 75%', end: 'bottom 25%', onToggle: (st) => $('[data-bento]').classList.toggle('is-play', st.isActive), onEnter: () => $('[data-bento]').classList.add('is-in') });
 
     ScrollTrigger.refresh();
   });
