@@ -109,7 +109,22 @@ export function initBee3D({ host, image, reduce }) {
   scene.environmentIntensity = 1.5;
 
   // Le paysage, au fond, cadré comme l'image (calé en bas, recadré sur les côtés)
-  const tex = new THREE.Texture(image); tex.colorSpace = THREE.SRGBColorSpace; tex.needsUpdate = true;
+  // Le haut de l'image est retravaillé : un fondu au noir plus long et plus doux (courbe en S), avec un grain
+  // très léger pour éviter les marches visibles dans le dégradé.
+  const src = document.createElement('canvas');
+  src.width = image.naturalWidth; src.height = image.naturalHeight;
+  const g = src.getContext('2d');
+  g.drawImage(image, 0, 0);
+  const fade = g.createLinearGradient(0, 0, 0, src.height * .4);
+  for (let i = 0; i <= 12; i++) {
+    const y = i / 12, s = 1 - (y * y * (3 - 2 * y));
+    fade.addColorStop(y, `rgba(0,0,0,${(s * .8).toFixed(3)})`);
+  }
+  g.fillStyle = fade; g.fillRect(0, 0, src.width, src.height * .4);
+  const band = g.getImageData(0, 0, src.width, Math.round(src.height * .55)), px = band.data;
+  for (let i = 0; i < px.length; i += 4) { const n = (Math.random() - .5) * 3; px[i] += n; px[i + 1] += n; px[i + 2] += n; }
+  g.putImageData(band, 0, 0);
+  const tex = new THREE.CanvasTexture(src); tex.colorSpace = THREE.SRGBColorSpace;
   const bg = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, depthWrite: false }));
   bg.position.z = -220; scene.add(bg);
 
