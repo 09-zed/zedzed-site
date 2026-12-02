@@ -120,8 +120,6 @@ if (!reduce) {
     intro
       .from(splits[0].words, { yPercent: 110, duration: 1.2, stagger: .07 }, .2)
       .from(splits[1].words, { yPercent: 110, duration: 1.2, stagger: .07 }, .45)
-      .from('[data-hero-p]', { y: 20, autoAlpha: 0, duration: 1 }, .85)
-      .from('[data-hero-acts]', { y: 20, autoAlpha: 0, duration: 1 }, .95)
       .from(fan, { y: 260, duration: 1.6, stagger: .1, ease: 'expo.out' }, .7);
 
     // Au défilement, l'éventail s'ouvre et remonte, le titre s'éloigne
