@@ -2,7 +2,8 @@
 import { getCollection } from 'astro:content';
 import Air from '../layouts/Air.astro';
 import Nav from '../components/air/Nav.astro';
-import Bee from '../components/air/Bee.astro';
+import PixelBee from '../components/air/PixelBee.astro';
+import BeeTirage from '../components/air/BeeTirage.astro';
 import Couverture from '../components/Couverture.astro';
 import { site } from '../data/site';
 import { lecture, dateFr } from '../scripts/articles';
@@ -31,6 +32,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
 
   <header class="a-hero" id="top" data-hero data-theme="light">
     <div class="a-hero-in">
+      <div class="a-bee-spot" data-bee-spot><div class="a-bee-fly" data-bee-fly><BeeTirage cls="a-bee-t" /></div></div>
       <h1 class="a-hero-h">
         <span class="sr-only">zedzed, studio de création de sites web et d’applications. On dessine, on code. Vous lancez.</span>
         <span class="a-hl" aria-hidden="true" data-split>On <span class="a-nw"><span class="a-hl-c">dessine</span>,</span> on code.</span>
@@ -224,7 +226,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
     </div>
     <div class="a-wrap f-main">
       <div class="f-brand">
-        <a class="f-logo" href="/" aria-label="zedzed, accueil"><Bee size={22} /><span>zedzed</span></a>
+        <a class="f-logo" href="/" aria-label="zedzed, accueil"><PixelBee size={22} /><span>zedzed</span></a>
         <a class="f-mail" href={`mailto:${site.email}`}>{site.email}</a>
       </div>
       <nav class="f-col" aria-label="Navigation">

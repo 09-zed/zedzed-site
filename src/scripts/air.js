@@ -59,6 +59,37 @@ if (beeHost) {
   io3d.observe(beeHost);
 }
 
+/* Hero : la grande abeille tramée s'imprime, puis rejoint le logo au centre de la barre quand on défile */
+const beeSpot = $('[data-bee-spot]'), beeFly = $('[data-bee-fly]'), navLogo = $('[data-nav-logo]');
+if (beeSpot && beeFly && navLogo && !reduce) {
+  beeFly.classList.add('is-printing');
+  navLogo.style.opacity = '0';
+  document.body.appendChild(beeFly);
+  beeFly.classList.add('is-fixed');
+  const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  let queued = false;
+  const place = () => {
+    queued = false;
+    const p = Math.min(1, Math.max(0, scrollY / (innerHeight * .55))), e = ease(p);
+    const a = beeSpot.getBoundingClientRect(), b = navLogo.querySelector('svg').getBoundingClientRect();
+    const size = lerp(a.width, b.width, e);
+    beeFly.style.width = beeFly.style.height = `${a.width}px`;
+    // l'abeille ne remonte jamais au-dessus de la barre : elle s'y accroche et rétrécit jusqu'à devenir le logo
+    const top = Math.max(a.top, b.top);
+    beeFly.style.transform = `translate3d(${lerp(a.left, b.left, e)}px, ${lerp(top, b.top, e)}px, 0) scale(${size / a.width})`;
+    const swap = Math.min(1, Math.max(0, (p - .82) / .18));
+    beeFly.style.opacity = String(1 - swap);
+    beeFly.style.visibility = swap >= 1 ? 'hidden' : 'visible';
+    navLogo.style.opacity = String(swap);
+  };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(place); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  place();
+  document.fonts?.ready.then(place);
+}
+
 /* Bento et projets : le halo suit le curseur dans chaque carte */
 $$('.b-card, .a-proj').forEach((c) => c.addEventListener('pointermove', (e) => {
   const r = c.getBoundingClientRect();

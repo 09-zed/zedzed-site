@@ -1,0 +1,8 @@
+---
+// Logo zedzed : l'abeille pixel (src/assets/abeille-zedzed.svg), en couleur du texte.
+import svg from '../../assets/abeille-zedzed.svg?raw';
+interface Props { size?: number; cls?: string }
+const { size = 24, cls = '' } = Astro.props;
+const d = svg.match(/\sd="([^"]+)"/)?.[1] ?? '';
+---
+<svg class={cls} width={size} height={size} viewBox="2 2 12 12" aria-hidden="true" focusable="false"><path fill="currentColor" shape-rendering="crispEdges" d={d} /></svg>

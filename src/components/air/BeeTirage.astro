@@ -1,0 +1,27 @@
+---
+// L'abeille « tirage » : chaque pixel du logo est rempli d'une trame de points cobalt (tramage ordonné),
+// plus dense en bas à droite, comme une sérigraphie. Calculée une fois, au moment de la construction du site,
+// et rendue en un seul tracé SVG (léger et net à toutes les tailles).
+import svg from '../../assets/abeille-zedzed.svg?raw';
+interface Props { cls?: string }
+const { cls = '' } = Astro.props;
+const d0 = svg.match(/\sd="([^"]+)"/)?.[1] ?? '';
+const cells: [number, number][] = [];
+for (const m of d0.matchAll(/M(\d+) (\d+)h(\d+)v(\d+)/g)) {
+  const [x, y, w, h] = m.slice(1).map(Number);
+  for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) cells.push([x + i, y + j]);
+}
+const K = 6, s = 1 / K, dot = s * .72, D = String(+dot.toFixed(2)).replace(/^0/, '');
+const bayer = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
+let d = '';
+for (const [x, y] of cells) {
+  for (let i = 0; i < K; i++) for (let j = 0; j < K; j++) {
+    const u = x + (i + .5) * s, v = y + (j + .5) * s;
+    // éclairage venant d'en haut à gauche : plus clair en haut, plus dense en bas
+    const shade = .36 + .5 * Math.min(1, Math.max(0, ((u - 2) + (v - 2) * 1.4) / 26));
+    const gx = x * K + i, gy = y * K + j;
+    if (shade > (bayer[gy % 4][gx % 4] + .5) / 16) d += `M${+(u - dot / 2).toFixed(2)} ${+(v - dot / 2).toFixed(2)}h${D}v${D}h-${D}z`;
+  }
+}
+---
+<svg class={cls} viewBox="2 2 12 12" aria-hidden="true" focusable="false"><path fill="#2836D9" d={d} /></svg>
