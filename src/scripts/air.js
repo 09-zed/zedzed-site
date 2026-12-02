@@ -6,6 +6,8 @@ import Lenis from 'lenis';
 import { initBeeTirage } from './beeTirage.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
+// Sur iPhone, la barre d'adresse qui se replie change la hauteur de l'écran : on ne recalcule pas tout pour ça.
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EASE = 'expo.out';
@@ -68,21 +70,29 @@ if (beeSpot && beeFly && navLogo && !reduce) {
   document.body.appendChild(beeFly);
   beeFly.classList.add('is-fixed');
   const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  // la course de l'abeille : toute la hauteur de l'intro, moins un écran
-  const introEl = $('[data-intro]');
-  const progress = () => Math.min(1, Math.max(0, scrollY / Math.max(1, (introEl ? introEl.offsetHeight : innerHeight * 1.9) - innerHeight)));
-  const hint = $('[data-intro-hint]');
   const lerp = (a, b, t) => a + (b - a) * t;
+  const introEl = $('[data-intro]'), pinEl = $('.a-intro-pin'), hint = $('[data-intro-hint]');
+  // Mesures prises une fois (et à chaque vrai changement de largeur), jamais pendant le défilement :
+  // la hauteur de l'épinglage est en « svh », stable même quand la barre d'adresse de l'iPhone se replie.
+  const M = { run: 1, ax: 0, ay: 0, aw: 1, bx: 0, by: 0, bw: 1, lastW: 0 };
+  const measure = () => {
+    M.lastW = innerWidth;
+    M.run = Math.max(1, (introEl ? introEl.offsetHeight : 0) - (pinEl ? pinEl.offsetHeight : innerHeight));
+    const pr = pinEl.getBoundingClientRect();
+    M.ax = pr.left + beeSpot.offsetLeft; M.ay = beeSpot.offsetTop; M.aw = beeSpot.offsetWidth; // repère : le haut de l'écran pendant l'intro
+    const b = navLogo.querySelector('svg').getBoundingClientRect();
+    M.bx = b.left; M.by = b.top; M.bw = b.width;
+    beeFly.style.width = beeFly.style.height = `${M.aw}px`;
+  };
+  const progress = () => Math.min(1, Math.max(0, scrollY / M.run));
   let queued = false;
   const place = () => {
     queued = false;
     const p = progress(), e = ease(p);
-    const a = beeSpot.getBoundingClientRect(), b = navLogo.querySelector('svg').getBoundingClientRect();
-    const size = lerp(a.width, b.width, e);
-    beeFly.style.width = beeFly.style.height = `${a.width}px`;
+    const size = lerp(M.aw, M.bw, e);
     // l'abeille ne remonte jamais au-dessus de la barre : elle s'y accroche et rétrécit jusqu'à devenir le logo
-    const top = Math.max(a.top, b.top);
-    beeFly.style.transform = `translate3d(${lerp(a.left, b.left, e)}px, ${lerp(top, b.top, e)}px, 0) scale(${size / a.width})`;
+    const top = Math.max(M.ay, M.by);
+    beeFly.style.transform = `translate3d(${lerp(M.ax, M.bx, e).toFixed(1)}px, ${lerp(top, M.by, e).toFixed(1)}px, 0) scale(${(size / M.aw).toFixed(4)})`;
     const swap = Math.min(1, Math.max(0, (p - .82) / .18));
     beeFly.style.opacity = String(1 - swap);
     beeFly.style.visibility = swap >= 1 ? 'hidden' : 'visible';
@@ -91,9 +101,9 @@ if (beeSpot && beeFly && navLogo && !reduce) {
   };
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(place); } };
   addEventListener('scroll', ask, { passive: true });
-  addEventListener('resize', ask);
-  place();
-  document.fonts?.ready.then(place);
+  addEventListener('resize', () => { if (innerWidth !== M.lastW) { measure(); ask(); } });
+  measure(); place();
+  document.fonts?.ready.then(() => { measure(); place(); });
 
   // Le volume : l'abeille tramée pivote doucement et suit la souris, puis se remet de face en rejoignant la barre
   const tir = initBeeTirage(beeFly);
@@ -103,7 +113,7 @@ if (beeSpot && beeFly && navLogo && !reduce) {
     const t0 = performance.now();
     const spin = (now) => {
       const p = progress();
-      if (p < 1) {
+      if (p < 1 && !document.hidden) {
         // au repos : un léger balancement qui suit la souris ; au défilement : un tour complet, pour arriver de face
         const t = (now - t0) / 1000, e = ease(p), k = 1 - e;
         m.x += (m.tx - m.x) * .06; m.y += (m.ty - m.y) * .06;

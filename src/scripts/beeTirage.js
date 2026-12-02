@@ -29,8 +29,11 @@ float bayer8(vec2 a){ return bayer2(.25 * a) * .0625 + bayer2(.5 * a) * .25 + ba
 void main(){
   vec2 uv = (gl_FragCoord.xy - uRes * .5) / (uRes.y * .5);
   vec3 ro = vec3(0., 0., 24.), rd = normalize(vec3(uv * .3, -1.));
-  float t = 14., hit = 0.; vec3 p;
-  for (int i = 0; i < 64; i++) { p = ro + rd * t; float s = map(p); if (s < .004) { hit = 1.; break; } t += s; if (t > 34.) break; }
+  // on ne calcule que les pixels dont le rayon traverse la sphère qui englobe l'abeille
+  float bb = dot(ro, rd), cc = dot(ro, ro) - 64.; float disc = bb * bb - cc;
+  if (disc < 0.) { gl_FragColor = vec4(0.); return; }
+  float t = -bb - sqrt(disc), hit = 0.; vec3 p;
+  for (int i = 0; i < 48; i++) { p = ro + rd * t; float s = map(p); if (s < .006) { hit = 1.; break; } t += s; if (t > 34.) break; }
   if (hit < .5) { gl_FragColor = vec4(0.); return; }
   vec3 n = nrm(p); vec3 l = normalize(vec3(-.7, .6, .45));
   float lum = .1 + .78 * max(dot(n, l), 0.) + .12 * pow(1. - max(dot(n, -rd), 0.), 2.);
@@ -48,7 +51,7 @@ const boxes = () => {
   return out;
 };
 
-export function initBeeTirage(host, { DOT = 2 } = {}) {
+export function initBeeTirage(host, { DOT = innerWidth < 820 ? 3 : 2 } = {}) {
   const canvas = document.createElement('canvas');
   const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: false, antialias: false });
   if (!gl) return null;
@@ -70,15 +73,18 @@ export function initBeeTirage(host, { DOT = 2 } = {}) {
   host.appendChild(canvas);
   host.classList.add('is-3d');
 
+  let last = [9, 9];
   const size = () => {
     const css = host.clientWidth || 200;
     const n = Math.max(40, Math.round(css / DOT));
-    if (canvas.width !== n) { canvas.width = canvas.height = n; gl.viewport(0, 0, n, n); }
+    if (canvas.width !== n) { canvas.width = canvas.height = n; gl.viewport(0, 0, n, n); last = [9, 9]; }
   };
   size();
   new ResizeObserver(size).observe(host);
 
   const draw = (yaw, pitch) => {
+    if (Math.abs(yaw - last[0]) < .0015 && Math.abs(pitch - last[1]) < .0015) return;
+    last = [yaw, pitch];
     gl.uniform2f(uRes, canvas.width, canvas.height);
     gl.uniform2f(uRot, yaw, pitch);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
