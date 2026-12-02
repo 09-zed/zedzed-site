@@ -3,7 +3,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
-import { initSky } from './sky.js';
+import { initSky } from './tirage.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -21,7 +21,8 @@ let lastY = 0;
 const hero = $('[data-hero]');
 const onNavScroll = (y) => {
   nav.classList.toggle('is-solid', y > 40);
-  nav.classList.toggle('on-light', !!hero && y < hero.offsetHeight * .3);
+  const ft = document.querySelector('.a-foot');
+  nav.classList.toggle('on-light', !ft || ft.getBoundingClientRect().top > 72);
   nav.classList.toggle('is-hidden', y > 400 && y > lastY && !nav.contains(document.activeElement));
   lastY = y;
 };

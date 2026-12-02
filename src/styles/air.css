@@ -270,3 +270,44 @@ em{font-style:normal}
   .a-meter span{transform:none}
   *{scroll-behavior:auto!important}
 }
+
+/* ===== Variante « Le tirage » : page papier, sculpture tramée en cobalt derrière, pied de page cobalt ===== */
+html.tirage{background:#f5f5f5;color:var(--ink);color-scheme:light}
+html.tirage .a-sky{image-rendering:pixelated;image-rendering:crisp-edges}
+html.tirage .a-fan{visibility:hidden}
+html.tirage main,html.tirage main [data-mood]{color:var(--ink);--muted:var(--muted-ink);--line:var(--line-ink)}
+html.tirage main [data-mood] *,html.tirage main [data-mood]{text-shadow:none!important}
+html.tirage main :focus-visible{outline-color:var(--ink)}
+html.tirage main .a-link{color:var(--ink);text-decoration-color:var(--cobalt)}
+@media (hover:hover) and (pointer:fine){html.tirage main .a-link:hover{text-decoration-color:var(--ink)}}
+html.tirage main .a-btn-ghost{border-color:var(--ink);color:var(--ink)}
+html.tirage .a-proj{background:var(--whiteout);border:1px solid var(--line-ink)}
+html.tirage .a-proj-img{background:var(--haze)}
+/* Bento sur papier : verre clair, la lumière qui fait le tour devient cobalt */
+html.tirage .b-card{background:rgba(255,255,255,.62);border-color:var(--line-ink);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){html.tirage .b-card:hover{background:rgba(255,255,255,.8)}}
+html.tirage .b-card::before{background:conic-gradient(from var(--beam),transparent 0deg 270deg,rgba(40,54,217,.15) 300deg,var(--cobalt) 345deg,transparent 360deg)}
+html.tirage .b-card:has(h3 a):focus-within{outline-color:var(--ink)}
+html.tirage .b-ui{background:rgba(255,255,255,.7);border-color:var(--line-ink)}
+html.tirage .b-browser{background:var(--whiteout);border-color:var(--line-ink)}
+html.tirage .b-bar i{background:rgba(27,27,27,.25)}
+html.tirage .b-bar span{color:var(--muted-ink)}
+html.tirage .b-check{background:rgba(255,255,255,.92)}
+html.tirage .b-col .is-done{text-decoration-color:rgba(27,27,27,.4)}
+html.tirage .b-moving{animation-name:b-pulse-ink}
+@keyframes b-pulse-ink{0%,100%{background:rgba(255,255,255,.7)}50%{background:rgba(40,54,217,.12)}}
+html.tirage .b-flow li+li::before{background:var(--line-ink)}
+html.tirage .b-flow b{animation-name:b-tick-ink}
+@keyframes b-tick-ink{0%,8%{background-color:transparent;background-image:none;border-color:rgba(27,27,27,.35)}14%,80%{background-color:var(--cobalt);border-color:var(--cobalt);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 8.5 2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}100%{background-color:transparent;border-color:rgba(27,27,27,.35)}}
+html.tirage .b-res em{background:rgba(27,27,27,.08)}
+html.tirage .b-res.is-top{background:rgba(40,54,217,.08);border-color:rgba(40,54,217,.4)}
+html.tirage .b-res.is-top em{color:var(--whiteout)}
+html.tirage .b-res i{background:rgba(27,27,27,.1)}
+html.tirage .a-meter span{background:var(--cobalt)}
+html.tirage .a-post{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){html.tirage .a-post:hover h3{text-decoration-color:var(--ink)}}
+html.tirage .a-faq summary i::before,html.tirage .a-faq summary i::after{background:var(--ink)}
+html.tirage .a-poster-t{color:var(--ink)}
+/* Le pied de page reste blanc sur la feuille cobalt */
+html.tirage .a-foot{color:var(--whiteout)}
+html.tirage .a-foot-word{opacity:.14}
