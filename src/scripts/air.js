@@ -115,6 +115,28 @@ if (beeSpot && beeFly && navLogo && !reduce) {
   }
 }
 
+/* Menu mobile : s'ouvre en plein écran, se ferme au clic sur un lien, sur la croix ou avec Échap */
+const burger = $('[data-burger]'), menu = $('[data-menu]');
+if (burger && menu) {
+  const setMenu = (open) => {
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    document.documentElement.classList.toggle('menu-open', open);
+    if (open) {
+      menu.hidden = false; requestAnimationFrame(() => menu.classList.add('is-open'));
+      window.zzLenis?.stop(); document.documentElement.style.overflow = 'hidden';
+      menu.querySelector('a')?.focus({ preventScroll: true });
+    } else {
+      menu.classList.remove('is-open'); setTimeout(() => { if (burger.getAttribute('aria-expanded') === 'false') menu.hidden = true; }, 300);
+      window.zzLenis?.start(); document.documentElement.style.overflow = '';
+    }
+  };
+  burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') { setMenu(false); burger.focus(); } });
+  matchMedia('(min-width: 821px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+}
+
 /* Bento et projets : le halo suit le curseur dans chaque carte */
 $$('.b-card, .a-proj').forEach((c) => c.addEventListener('pointermove', (e) => {
   const r = c.getBoundingClientRect();
@@ -127,6 +149,7 @@ onNavScroll(scrollY);
 if (!reduce) {
   /* Défilement doux, synchronisé avec ScrollTrigger */
   const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+  window.zzLenis = lenis;
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);

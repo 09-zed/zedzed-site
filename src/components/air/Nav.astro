@@ -11,6 +11,21 @@ import PixelBee from './PixelBee.astro';
       <a href="/#questions">Questions</a>
     </nav>
     <a class="a-brand" href="/" aria-label="zedzed, accueil" data-nav-logo><PixelBee size={30} /></a>
-    <a class="a-btn a-btn-ghost a-nav-cta" href="https://cal.com/zedzed/20min" data-book>Réserver un appel</a>
+    <div class="a-nav-end">
+      <a class="a-btn a-btn-ghost a-nav-cta" href="https://cal.com/zedzed/20min" data-book>Réserver un appel</a>
+      <button class="a-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu" data-burger><i></i><i></i></button>
+    </div>
   </div>
 </header>
+<div class="a-menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" data-menu hidden data-lenis-prevent>
+  <nav class="a-menu-in" aria-label="Menu principal">
+    <a href="/realisations/">Projets</a>
+    <a href="/#studio">Studio</a>
+    <a href="/blog/">Blog</a>
+    <a href="/#questions">Questions</a>
+  </nav>
+  <div class="a-menu-foot">
+    <a class="a-btn a-btn-fill a-btn-full" href="https://cal.com/zedzed/20min" data-book>Réserver un appel de 20&nbsp;min</a>
+    <a class="a-menu-mail" href="mailto:contact@zed-zed.com">contact@zed-zed.com</a>
+  </div>
+</div>
