@@ -113,14 +113,12 @@ if (!reduce) {
       gsap.from('[data-scene-in] > *', { y: 30, autoAlpha: 0, duration: 1, stagger: .08, ease: EASE, scrollTrigger: { trigger: '[data-scene]', start: 'top 60%' } });
     }
 
-    /* 6. Bento : chaque carte raconte son histoire une fois à son arrivée, et la rejoue au survol */
+    /* 6. Bento : chaque carte raconte son histoire une seule fois, à son arrivée à l'écran */
     const bento = $('[data-bento]');
     if (bento) {
       bento.classList.add('is-armed');
-      const run = (card) => { if (card._busy) return; card._busy = true; card.classList.remove('is-run'); void card.offsetWidth; card.classList.add('is-run'); setTimeout(() => { card._busy = false; }, 3200); };
       $$('.b-card', bento).forEach((card) => {
-        ScrollTrigger.create({ trigger: card, start: 'top 80%', once: true, onEnter: () => setTimeout(() => run(card), 250) });
-        card.addEventListener('pointerenter', () => { if (card.classList.contains('is-run')) run(card); });
+        ScrollTrigger.create({ trigger: card, start: 'top 80%', once: true, onEnter: () => setTimeout(() => card.classList.add('is-run'), 250) });
       });
     }
 

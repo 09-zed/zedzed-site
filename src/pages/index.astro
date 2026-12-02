@@ -205,9 +205,9 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
     </section>
   </main>
 
-  <footer class="a-foot" id="reserver" data-theme="ink">
-    <div class="f-scene" data-scene>
-      <!-- Image provisoire : à remplacer par le visuel final (abeille en verre dans un paysage de nuit) -->
+  <footer class="a-foot" id="reserver">
+    <div class="f-scene" data-scene data-theme="light">
+      <!-- Image provisoire : à remplacer par le visuel final (abeille en verre ; ciel clair en haut, sombre en bas) -->
       <img class="f-img" src="/img/blog/refonte-ou-nouveau-site.webp" alt="" width="1448" height="905" loading="lazy" data-scene-img />
       <div class="f-scene-in" data-scene-in>
         <p class="a-sub">Contact</p>
@@ -219,6 +219,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
         </div>
       </div>
     </div>
+    <div class="f-bottom" data-theme="ink">
     <div class="a-wrap f-main">
       <div class="f-brand">
         <a class="f-logo" href="/" aria-label="zedzed, accueil"><Bee size={34} /><span>zedzed</span></a>
@@ -239,6 +240,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
       </div>
     </div>
     <div class="a-wrap f-bar"><p>© {new Date().getFullYear()} zedzed</p><p><a href="#top">Haut de page</a></p></div>
+    </div>
   </footer>
 
   <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
