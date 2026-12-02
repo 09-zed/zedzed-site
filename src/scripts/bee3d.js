@@ -116,21 +116,17 @@ export function initBee3D({ host, image, reduce }) {
   // L'abeille
   const cells = readCells(svgSource);
   const shapes = components(cells).flatMap((g) => outline(g, 8, 8));
-  const geo = new THREE.ExtrudeGeometry(shapes, { depth: 1.5, bevelEnabled: true, bevelThickness: .14, bevelSize: .07, bevelSegments: 1, curveSegments: 1 });
+  const geo = new THREE.ExtrudeGeometry(shapes, { depth: 1.5, bevelEnabled: true, bevelThickness: .16, bevelSize: .09, bevelSegments: 3, curveSegments: 1 });
   geo.translate(0, 0, -.75);
   geo.computeVertexNormals();
   const glass = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color('#dfe3ff'), metalness: 0, roughness: .04,
-    transmission: 1, thickness: 1.4, ior: 1.52,
-    attenuationColor: new THREE.Color('#2836D9'), attenuationDistance: 1.3,
-    emissive: new THREE.Color('#2836D9'), emissiveIntensity: .12,
-    clearcoat: 1, clearcoatRoughness: .03, specularIntensity: 1, envMapIntensity: 1.4,
+    color: new THREE.Color('#f2f4ff'), metalness: 0, roughness: .02,
+    transmission: 1, thickness: 2.2, ior: 1.5, dispersion: .6,
+    attenuationColor: new THREE.Color('#5a68ff'), attenuationDistance: 3.2,
+    clearcoat: 1, clearcoatRoughness: .02, specularIntensity: 1, envMapIntensity: 1.6,
   });
   const bee = new THREE.Group();
   bee.add(new THREE.Mesh(geo, glass));
-  // Arêtes lumineuses : un liseré très fin sur les arêtes vives
-  const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), new THREE.LineBasicMaterial({ color: '#cfd5ff', transparent: true, opacity: .5, blending: THREE.AdditiveBlending, depthWrite: false }));
-  bee.add(edges);
   scene.add(bee);
 
   // Mise en place : taille et hauteur de l'abeille selon l'écran, plan du paysage en « cover »
@@ -142,9 +138,9 @@ export function initBee3D({ host, image, reduce }) {
     const vh = visH(0);
     const mob = w < 820;
     // comme la référence : l'abeille flotte au-dessus du lac, centrée un peu au-dessus de l'horizon
-    const px = mob ? Math.min(w * .52, 220) : h * .42; // hauteur voulue de l'abeille, en pixels
+    const px = mob ? Math.min(w * .52, 220) : h * .4; // hauteur voulue de l'abeille, en pixels
     bee.scale.setScalar((px / h) * vh / 12);
-    bee.position.y = (.5 - (mob ? .5 : .44)) * vh;
+    bee.position.y = (.5 - (mob ? .4 : .38)) * vh;
     const bh = visH(bg.position.z), bw = bh * camera.aspect;
     bg.scale.set(bw, bh, 1);
     const ia = image.naturalWidth / image.naturalHeight, va = bw / bh;
