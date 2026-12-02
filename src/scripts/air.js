@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
+import { initBeeTirage } from './beeTirage.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -88,6 +89,24 @@ if (beeSpot && beeFly && navLogo && !reduce) {
   addEventListener('resize', ask);
   place();
   document.fonts?.ready.then(place);
+
+  // Le volume : l'abeille tramée pivote doucement et suit la souris, puis se remet de face en rejoignant la barre
+  const tir = initBeeTirage(beeFly);
+  if (tir) {
+    const m = { x: 0, y: 0, tx: 0, ty: 0 };
+    addEventListener('pointermove', (ev) => { m.tx = ev.clientX / innerWidth - .5; m.ty = ev.clientY / innerHeight - .5; }, { passive: true });
+    const t0 = performance.now();
+    const spin = (now) => {
+      const p = Math.min(1, Math.max(0, scrollY / (innerHeight * .55)));
+      if (p < 1) {
+        const t = (now - t0) / 1000, k = 1 - ease(p);
+        m.x += (m.tx - m.x) * .06; m.y += (m.ty - m.y) * .06;
+        tir.draw((.55 * Math.sin(t * .55) + m.x * .6) * k, (-.2 + .1 * Math.sin(t * .4) + m.y * .3) * k);
+      }
+      requestAnimationFrame(spin);
+    };
+    requestAnimationFrame(spin);
+  }
 }
 
 /* Bento et projets : le halo suit le curseur dans chaque carte */

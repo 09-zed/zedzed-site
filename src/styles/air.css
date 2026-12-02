@@ -407,7 +407,9 @@ em{font-style:normal}
 .a-bee-fly{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
 .a-bee-fly.is-fixed{position:fixed;inset:auto;top:0;left:0;z-index:60;pointer-events:none}
 .a-bee-t{display:block;width:100%;height:100%}
-.is-printing .a-bee-t{animation:bee-print 1.4s steps(12,end) .15s both}
+.is-printing .a-bee-t,.is-printing .a-bee-c{animation:bee-print 1.4s steps(12,end) .15s both}
+.a-bee-c{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.a-bee-fly.is-3d .a-bee-t{display:none}
 @keyframes bee-print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
 [data-nav-logo]{transition:opacity 200ms linear}
 @media (prefers-reduced-motion:reduce){.is-printing .a-bee-t{animation:none}}
