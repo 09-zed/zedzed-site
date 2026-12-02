@@ -3,7 +3,6 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
-import { initSky } from './sky.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -12,16 +11,17 @@ const EASE = 'expo.out';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-/* Ciel animé derrière la page */
-const sky = initSky({ reduce });
 
 /* Navigation : verre dès qu'on quitte le haut, masquée en descendant, revient en remontant */
 const nav = $('[data-nav]');
 let lastY = 0;
 const hero = $('[data-hero]');
+const themed = $$('[data-theme]');
 const onNavScroll = (y) => {
   nav.classList.toggle('is-solid', y > 40);
-  nav.classList.toggle('on-light', !!hero && y < hero.offsetHeight * .3);
+  // la barre prend la couleur de la section qui passe dessous
+  const under = themed.find((el) => { const r = el.getBoundingClientRect(); return r.top <= 36 && r.bottom > 36; });
+  nav.classList.toggle('on-light', !under || under.dataset.theme === 'light');
   nav.classList.toggle('is-hidden', y > 400 && y > lastY && !nav.contains(document.activeElement));
   lastY = y;
 };
@@ -106,7 +106,6 @@ if (!reduce) {
     /* 7. Grand mot du pied de page */
     gsap.from('[data-foot-word]', { yPercent: 40, ease: 'none', scrollTrigger: { trigger: '[data-foot-word]', start: 'top bottom', end: 'bottom bottom', scrub: true } });
 
-    ScrollTrigger.addEventListener('refresh', () => sky?.measure());
     ScrollTrigger.refresh();
   });
 }
