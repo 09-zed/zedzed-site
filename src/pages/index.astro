@@ -18,12 +18,6 @@ const services = [
   { titre: 'Automatisations', href: null, texte: 'Devis, relances, factures, CRM : vos outils connectés pour que les tâches répétitives se fassent toutes seules.', points: ['Audit de vos tâches', 'Workflows sur mesure', 'Documentation', 'Suivi mensuel'] },
   { titre: 'Référencement local', href: '/referencement-local/', texte: 'Être trouvé quand quelqu’un cherche votre métier dans votre ville.', points: ['Fiche Google complète', 'Pages par ville et par service', 'Routine d’avis clients', 'Suivi mensuel en option'] },
 ];
-const etapes = [
-  { titre: 'Un appel de 20 min', texte: 'On comprend votre métier, vos clients et ce que le site doit changer.' },
-  { titre: 'La maquette', texte: 'Chaque page dessinée avec vos vrais textes. Vous validez avant le code.' },
-  { titre: 'Le développement', texte: 'Framer ou code sur mesure, avec une page de test à suivre en direct.' },
-  { titre: 'La mise en ligne', texte: 'Nom de domaine, référencement, formation. Et on reste joignables.' },
-];
 const faq = [
   { q: 'Combien coûte un site ?', r: 'Chaque projet est chiffré sur mesure, selon le nombre de pages et les fonctions dont vous avez besoin. Après l’appel de 20 minutes, vous recevez un devis détaillé et fixe, sans engagement.' },
   { q: 'En combien de temps mon site est-il en ligne ?', r: 'Ça dépend de la taille du projet, et surtout du temps qu’il faut pour réunir vos textes et vos photos. Vous recevez un planning précis avec le devis, étape par étape, et on s’y tient.' },
@@ -45,7 +39,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
       </h1>
       <p class="a-hero-p" data-hero-p>Sites vitrines, web apps et automatisations, dessinés à la main et codés jusqu’au dernier détail.</p>
       <div class="a-acts" data-hero-acts>
-        <a class="a-btn a-btn-fill" href="#reserver">Réserver un appel de 20&nbsp;min</a>
+        <a class="a-btn a-btn-fill" href={`https://cal.com/${site.cal}`} data-book>Réserver un appel de 20&nbsp;min</a>
         <a class="a-btn a-btn-line" href="/realisations/">Voir les réalisations</a>
       </div>
     </div>
@@ -85,13 +79,16 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
       <p class="a-poster-t" data-poster-t>Dessiné. Puis codé.</p>
     </section>
 
-    <section class="a-section" id="studio" aria-labelledby="studio-t" data-theme="light">
+    <section class="a-section" id="studio" aria-labelledby="studio-t" data-theme="ink">
       <div class="a-wrap">
-        <div class="a-sec-head">
-          <p class="a-sub">Le studio</p>
-          <h2 id="studio-t" class="a-h2">Ce qu’on <em>fait</em> pour vous.</h2>
+        <div class="a-sec-head a-studio-head">
+          <div>
+            <p class="a-sub">Le studio</p>
+            <h2 id="studio-t" class="a-h2">Ce qu’on <em>fait</em> pour vous.</h2>
+          </div>
+          <p class="a-studio-p">Quatre métiers, un seul interlocuteur : de la maquette à la mise en ligne, puis au suivi.</p>
         </div>
-        <div class="a-bento">
+        <div class="a-bento" data-bento>
           <article class="b-card b-7" data-rise style="--d:0s">
             <h3><a href={services[0].href}>{services[0].titre}</a></h3>
             <p>{services[0].texte}</p>
@@ -126,7 +123,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
             <h3><a href={services[3].href}>{services[3].titre}</a></h3>
             <p>{services[3].texte}</p>
             <div class="b-vis b-search" aria-hidden="true">
-              <div class="b-ui b-q"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>couvreur Saint-Dié-des-Vosges</div>
+              <div class="b-ui b-q" data-type="couvreur Saint-Dié-des-Vosges"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-typed>couvreur Saint-Dié-des-Vosges</span><i class="b-caret"></i></div>
               <div class="b-ui b-res is-top"><em>1</em><div><strong>Votre entreprise</strong><small>Couvreur · Ouvert · Itinéraire</small></div></div>
               <div class="b-ui b-res"><em>2</em><div><i></i><i></i></div></div>
               <div class="b-ui b-res"><em>3</em><div><i></i><i></i></div></div>
@@ -148,27 +145,9 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
       </div>
     </section>
 
-    <section class="a-section a-method" id="methode" aria-labelledby="method-t" data-method data-theme="light">
-      <div class="a-wrap a-method-in">
-        <div class="a-method-side">
-          <p class="a-sub">La méthode</p>
-          <h2 id="method-t" class="a-h2">Comment on <em>travaille</em>.</h2>
-          <div class="a-meter" aria-hidden="true"><span data-meter></span></div>
-        </div>
-        <ol class="a-steps">
-          {etapes.map((e, i) => (
-            <li data-step>
-              <span class="a-step-n">0{i + 1}</span>
-              <h3>{e.titre}</h3>
-              <p>{e.texte}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
 
     {articles.length > 0 && (
-      <section class="a-section" aria-labelledby="blog-t" data-theme="ink">
+      <section class="a-section" aria-labelledby="blog-t" data-theme="light">
         <div class="a-wrap">
           <div class="a-sec-head a-sec-row">
             <div><p class="a-sub">Le blog</p><h2 id="blog-t" class="a-h2">Des réponses <em>franches</em>.</h2></div>
@@ -187,7 +166,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
       </section>
     )}
 
-    <section class="a-section" aria-labelledby="faq-t" data-theme="ink">
+    <section class="a-section" id="questions" aria-labelledby="faq-t" data-theme="light">
       <div class="a-wrap a-faq">
         <h2 id="faq-t" class="a-h2">Vos <em>questions</em>.</h2>
         <div class="a-faq-list">
@@ -202,29 +181,44 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
     </section>
   </main>
 
-  <footer class="a-foot" id="reserver" data-theme="cobalt">
-    <div class="a-wrap a-foot-in">
-      <div class="a-foot-cta">
-        <p class="a-sub">Contact</p>
-        <h2 class="a-h2">Parlons de votre <em>projet</em>.</h2>
-        <p class="a-foot-p">Un appel de 20&nbsp;minutes, sans engagement. Vous repartez avec un avis clair sur ce dont vous avez besoin, même si ce n’est pas nous.</p>
-        <a class="a-link" href={`mailto:${site.email}`}>{site.email}</a>
-      </div>
-      <div class="a-book">
-        <div class="a-book-head"><div><h3>Appel découverte</h3><p>20&nbsp;min · en visio · sans engagement</p></div><Bee size={36} /></div>
-        <div class="a-book-cal" id="cal-zedzed" data-cal={site.cal}>
-          <a class="a-btn a-btn-fill a-btn-full" href={`https://cal.com/${site.cal}`} target="_blank" rel="noopener">Voir les créneaux</a>
+  <footer class="a-foot" id="reserver" data-theme="ink">
+    <div class="a-wrap">
+      <div class="f-cta">
+        <div>
+          <p class="a-sub">Contact</p>
+          <h2 class="a-h2">Parlons de votre <em>projet</em>.</h2>
+        </div>
+        <div class="f-cta-r">
+          <p>Un appel de 20&nbsp;minutes, sans engagement. Vous repartez avec un avis clair sur ce dont vous avez besoin, même si ce n’est pas nous.</p>
+          <div class="a-acts">
+            <a class="a-btn a-btn-fill" href={`https://cal.com/${site.cal}`} data-book>Réserver un appel de 20&nbsp;min</a>
+            <a class="a-btn a-btn-ghost" href={`mailto:${site.email}`}>Écrire un email</a>
+          </div>
         </div>
       </div>
+      <div class="f-grid">
+        <div class="f-brand">
+          <a class="a-brand" href="/" aria-label="zedzed, accueil"><Bee size={24} /><span>zedzed</span></a>
+          <p>Studio de design et de développement web. Partout en France, en visio.</p>
+        </div>
+        <nav class="f-col" aria-label="Studio">
+          <p>Studio</p>
+          <a href="/realisations/">Projets</a><a href="/#studio">Services</a><a href="/blog/">Blog</a><a href="/#questions">Questions</a>
+        </nav>
+        <nav class="f-col" aria-label="Services">
+          <p>Services</p>
+          <a href="/creation-site-vitrine/">Sites vitrines</a><a href="/developpement-web-app/">Web apps</a><a href="/referencement-local/">Référencement local</a>
+        </nav>
+        <div class="f-col">
+          <p>Contact</p>
+          <a href={`mailto:${site.email}`}>{site.email}</a><a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a><a href={site.x} target="_blank" rel="noopener">X</a>
+        </div>
+      </div>
+      <div class="f-bar">
+        <p>© {new Date().getFullYear()} zedzed</p>
+        <p><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a><a href="#top">Haut de page</a></p>
+      </div>
     </div>
-    <div class="a-wrap a-foot-bar">
-      <nav aria-label="Pied de page">
-        <a href="/realisations/">Projets</a><a href="/#studio">Studio</a><a href="/#methode">Méthode</a><a href="/blog/">Blog</a>
-        <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a><a href={site.x} target="_blank" rel="noopener">X</a>
-      </nav>
-      <p>© {new Date().getFullYear()} zedzed · <a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a></p>
-    </div>
-    <p class="a-foot-word" aria-hidden="true" data-foot-word>zedzed</p>
   </footer>
 
   <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />

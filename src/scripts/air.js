@@ -26,20 +26,30 @@ const onNavScroll = (y) => {
   lastY = y;
 };
 
-/* Calendrier Cal.com chargé seulement à l'approche du pied de page */
-const calBox = $('#cal-zedzed');
+/* Réservation : la fenêtre Cal.com s'ouvre par-dessus la page. Sans JavaScript, le lien mène à la page Cal.com. */
+let calReady = false;
 const loadCal = () => {
+  if (calReady) return; calReady = true;
   (function (C, A, L) { const p = (a, ar) => a.q.push(ar); const d = C.document; C.Cal = C.Cal || function () { const cal = C.Cal; const ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement('script')).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const ns = ar[1]; api.q = api.q || []; if (typeof ns === 'string') { cal.ns[ns] = cal.ns[ns] || api; p(cal.ns[ns], ar); p(cal, ['initNamespace', ns]); } else p(cal, ar); return; } p(cal, ar); }; })(window, 'https://app.cal.com/embed/embed.js', 'init');
   Cal('init', 'zedzed', { origin: 'https://cal.com' });
-  new MutationObserver((m, o) => { if (calBox.querySelector('iframe')) { calBox.classList.add('live'); o.disconnect(); } }).observe(calBox, { childList: true, subtree: true });
-  Cal.ns.zedzed('inline', { elementOrSelector: '#cal-zedzed', calLink: calBox.dataset.cal, layout: 'month_view', config: { theme: 'light' } });
   Cal.ns.zedzed('ui', { theme: 'light', layout: 'month_view', hideEventTypeDetails: true,
     cssVarsPerTheme: { light: { 'cal-brand': '#1b1b1b', 'cal-brand-emphasis': '#2836D9', 'cal-brand-text': '#f5f5f5', 'cal-bg': '#f5f5f5', 'cal-bg-muted': '#ffffff', 'cal-text': '#1b1b1b', 'cal-text-subtle': '#5f5f5f' } } });
 };
-if (calBox) {
-  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); loadCal(); } }, { rootMargin: '800px 0px' });
-  io.observe(calBox);
-}
+$$('[data-book]').forEach((a) => {
+  a.addEventListener('pointerenter', loadCal, { once: true });
+  a.addEventListener('focus', loadCal, { once: true });
+  a.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); loadCal();
+    Cal.ns.zedzed('modal', { calLink: new URL(a.href).pathname.slice(1), config: { layout: 'month_view', theme: 'light' } });
+  });
+});
+
+/* Bento : la lumière suit le curseur dans chaque carte */
+$$('.b-card').forEach((c) => c.addEventListener('pointermove', (e) => {
+  const r = c.getBoundingClientRect();
+  c.style.setProperty('--mx', `${e.clientX - r.left}px`); c.style.setProperty('--my', `${e.clientY - r.top}px`);
+}, { passive: true }));
 
 addEventListener('scroll', () => onNavScroll(scrollY), { passive: true });
 onNavScroll(scrollY);
@@ -99,12 +109,12 @@ if (!reduce) {
     /* 5. Cartes, articles, questions : montée douce en cascade */
     ScrollTrigger.batch('[data-rise]', { start: 'top 88%', once: true, onEnter: (els) => gsap.from(els, { y: 40, autoAlpha: 0, duration: 1, stagger: .08, ease: EASE }) });
 
-    /* 6. Méthode : la jauge suit la lecture, l'étape lue s'allume */
-    gsap.to('[data-meter]', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.a-steps', start: 'top 60%', end: 'bottom 60%', scrub: true } });
-    $$('[data-step]').forEach((s) => gsap.fromTo(s, { opacity: .25 }, { opacity: 1, ease: 'none', scrollTrigger: { trigger: s, start: 'top 75%', end: 'top 45%', scrub: true } }));
-
-    /* 7. Grand mot du pied de page */
-    gsap.from('[data-foot-word]', { yPercent: 40, ease: 'none', scrollTrigger: { trigger: '[data-foot-word]', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+    /* 6. Bento : à l'arrivée, la liste se coche ligne par ligne et la recherche se tape toute seule */
+    ScrollTrigger.create({ trigger: '[data-bento]', start: 'top 70%', once: true, onEnter: () => {
+      $('[data-bento]').classList.add('is-in');
+      const typed = $('[data-typed]'), full = typed?.textContent || '';
+      if (typed) { typed.textContent = ''; let i = 0; const tick = () => { typed.textContent = full.slice(0, ++i); if (i < full.length) setTimeout(tick, 45 + Math.random() * 50); }; setTimeout(tick, 600); }
+    } });
 
     ScrollTrigger.refresh();
   });
