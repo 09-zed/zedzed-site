@@ -141,9 +141,9 @@ export function initBee3D({ host, image, reduce }) {
     const visH = (z) => 2 * (camera.position.z - z) * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const vh = visH(0);
     const mob = w < 820;
-    const px = mob ? Math.min(w * .5, 210) : Math.min(h * .3, 280); // hauteur voulue de l'abeille, en pixels
+    const px = mob ? Math.min(w * .52, 220) : Math.min(h * .42, 300); // hauteur voulue de l'abeille, en pixels
     bee.scale.setScalar((px / h) * vh / 12);
-    bee.position.y = (.5 - (mob ? .66 : .67)) * vh;
+    bee.position.y = (.5 - (mob ? .54 : .52)) * vh;
     const bh = visH(bg.position.z), bw = bh * camera.aspect;
     bg.scale.set(bw, bh, 1);
     const ia = image.naturalWidth / image.naturalHeight, va = bw / bh;

@@ -122,9 +122,9 @@ if (!reduce) {
     /* 5. Cartes, articles, questions : montée douce en cascade */
     ScrollTrigger.batch('[data-rise]', { start: 'top 88%', once: true, onEnter: (els) => gsap.from(els, { y: 40, autoAlpha: 0, duration: 1, stagger: .08, ease: EASE }) });
 
-    /* 7. Pied de page : l'image et l'abeille restent fixes, seul le texte monte quand la scène arrive */
+    /* 7. Pied de page : l'image et l'abeille restent fixes ; l'appel à l'action monte à son arrivée */
     if ($('[data-scene]')) {
-      gsap.from('[data-scene-in] > *', { y: 30, autoAlpha: 0, duration: 1, stagger: .08, ease: EASE, scrollTrigger: { trigger: '[data-scene]', start: 'top 60%' } });
+      gsap.from('[data-foot-cta] > *', { y: 30, autoAlpha: 0, duration: 1, stagger: .1, ease: EASE, scrollTrigger: { trigger: '[data-foot-cta]', start: 'top 85%' } });
     }
 
     /* 6. Bento : chaque carte raconte son histoire une seule fois, à son arrivée à l'écran */
