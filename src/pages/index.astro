@@ -62,7 +62,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
       </div>
       <div class="a-track" data-track>
         {projets.map((p, i) => (
-          <article class="a-proj">
+          <article class="a-proj" style={`--d:-${(i * 1.7) % 10}s`}>
             <div class="a-proj-img">
               <img src={src(p.data.image, 1000)} srcset={`${src(p.data.image, 640)} 640w, ${src(p.data.image, 1000)} 1000w, ${src(p.data.image, 1400)} 1400w`} sizes="(max-width: 820px) 88vw, 46vw" alt={p.data.alt} width={p.data.largeur} height={p.data.hauteur} loading="lazy" decoding="async" data-par />
             </div>

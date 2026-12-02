@@ -59,8 +59,8 @@ if (beeHost) {
   io3d.observe(beeHost);
 }
 
-/* Bento : la lumière suit le curseur dans chaque carte */
-$$('.b-card').forEach((c) => c.addEventListener('pointermove', (e) => {
+/* Bento et projets : le halo suit le curseur dans chaque carte */
+$$('.b-card, .a-proj').forEach((c) => c.addEventListener('pointermove', (e) => {
   const r = c.getBoundingClientRect();
   c.style.setProperty('--mx', `${e.clientX - r.left}px`); c.style.setProperty('--my', `${e.clientY - r.top}px`);
 }, { passive: true }));
