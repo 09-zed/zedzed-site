@@ -68,11 +68,15 @@ if (beeSpot && beeFly && navLogo && !reduce) {
   document.body.appendChild(beeFly);
   beeFly.classList.add('is-fixed');
   const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  // la course de l'abeille : toute la hauteur de l'intro, moins un écran
+  const introEl = $('[data-intro]');
+  const progress = () => Math.min(1, Math.max(0, scrollY / Math.max(1, (introEl ? introEl.offsetHeight : innerHeight * 1.9) - innerHeight)));
+  const hint = $('[data-intro-hint]');
   const lerp = (a, b, t) => a + (b - a) * t;
   let queued = false;
   const place = () => {
     queued = false;
-    const p = Math.min(1, Math.max(0, scrollY / (innerHeight * .55))), e = ease(p);
+    const p = progress(), e = ease(p);
     const a = beeSpot.getBoundingClientRect(), b = navLogo.querySelector('svg').getBoundingClientRect();
     const size = lerp(a.width, b.width, e);
     beeFly.style.width = beeFly.style.height = `${a.width}px`;
@@ -83,6 +87,7 @@ if (beeSpot && beeFly && navLogo && !reduce) {
     beeFly.style.opacity = String(1 - swap);
     beeFly.style.visibility = swap >= 1 ? 'hidden' : 'visible';
     navLogo.style.opacity = String(swap);
+    if (hint) hint.style.opacity = String(Math.max(0, 1 - p * 5));
   };
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(place); } };
   addEventListener('scroll', ask, { passive: true });
@@ -97,11 +102,12 @@ if (beeSpot && beeFly && navLogo && !reduce) {
     addEventListener('pointermove', (ev) => { m.tx = ev.clientX / innerWidth - .5; m.ty = ev.clientY / innerHeight - .5; }, { passive: true });
     const t0 = performance.now();
     const spin = (now) => {
-      const p = Math.min(1, Math.max(0, scrollY / (innerHeight * .55)));
+      const p = progress();
       if (p < 1) {
-        const t = (now - t0) / 1000, k = 1 - ease(p);
+        // au repos : un léger balancement qui suit la souris ; au défilement : un tour complet, pour arriver de face
+        const t = (now - t0) / 1000, e = ease(p), k = 1 - e;
         m.x += (m.tx - m.x) * .06; m.y += (m.ty - m.y) * .06;
-        tir.draw((.55 * Math.sin(t * .55) + m.x * .6) * k, (-.2 + .1 * Math.sin(t * .4) + m.y * .3) * k);
+        tir.draw(Math.PI * 2 * e + (.45 * Math.sin(t * .55) + m.x * .6) * k, (-.18 + .08 * Math.sin(t * .4) + m.y * .3) * k);
       }
       requestAnimationFrame(spin);
     };
@@ -132,20 +138,21 @@ if (!reduce) {
   }));
 
   document.fonts.ready.then(() => {
-    /* 1. Hero : les mots montent depuis leur ligne, la photo se pose, les projets s'ouvrent en éventail */
+    /* 1. Hero : après l'intro de l'abeille, les mots montent depuis leur ligne et les projets s'ouvrent en éventail */
     const splits = $$('[data-split]').map((el) => SplitText.create(el, { type: 'words', wordsClass: 'w', mask: 'words' }));
     const fan = $$('.a-fan-c');
-    const intro = gsap.timeline({ defaults: { ease: EASE } });
-    intro
-      .from(splits[0].words, { yPercent: 110, duration: 1.2, stagger: .07 }, .2)
-      .from(splits[1].words, { yPercent: 110, duration: 1.2, stagger: .07 }, .45)
-      .from(fan, { y: 260, duration: 1.6, stagger: .1, ease: 'expo.out' }, .7);
+    // Le titre et l'éventail arrivent quand l'abeille a rejoint la barre
+    const reveal = gsap.timeline({ defaults: { ease: EASE }, scrollTrigger: { trigger: '[data-hero-in]', start: 'top 82%', once: true } });
+    reveal
+      .from(splits[0].words, { yPercent: 110, duration: 1.1, stagger: .07 }, 0)
+      .from(splits[1].words, { yPercent: 110, duration: 1.1, stagger: .07 }, .2)
+      .from(fan, { y: 220, autoAlpha: 0, duration: 1.4, stagger: .1, ease: 'expo.out' }, .35);
 
-    // Au défilement, l'éventail s'ouvre et remonte, le titre s'éloigne
-    gsap.to(fan[0], { rotate: -16, xPercent: -150, yPercent: -18, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to(fan[2], { rotate: 16, xPercent: 50, yPercent: -18, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to(fan[1], { yPercent: -40, scale: 1.08, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to('.a-hero-in', { yPercent: -18, autoAlpha: 0, ease: 'none', scrollTrigger: { trigger: hero, start: '15% top', end: '70% top', scrub: true } });
+    // Puis l'éventail s'ouvre et remonte au fil du défilement
+    const fanST = { trigger: '[data-fan]', start: 'top 60%', end: 'bottom top', scrub: true };
+    gsap.to(fan[0], { rotate: -16, xPercent: -150, yPercent: -18, ease: 'none', scrollTrigger: fanST });
+    gsap.to(fan[2], { rotate: 16, xPercent: 50, yPercent: -18, ease: 'none', scrollTrigger: fanST });
+    gsap.to(fan[1], { yPercent: -40, scale: 1.08, ease: 'none', scrollTrigger: fanST });
 
     /* 2. Manifeste : les mots s'allument un à un au fil du défilement */
     const words = SplitText.create('[data-words]', { type: 'words', wordsClass: 'w' });
