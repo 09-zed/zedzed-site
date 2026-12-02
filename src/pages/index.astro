@@ -91,15 +91,59 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
           <p class="a-sub">Le studio</p>
           <h2 id="studio-t" class="a-h2">Ce qu’on <em>fait</em> pour vous.</h2>
         </div>
-        <div class="a-cards">
-          {services.map((s) => (
-            <article class="a-card" data-rise>
-              <h3>{s.titre}</h3>
-              <p>{s.texte}</p>
-              <ul>{s.points.map((pt) => <li>{pt}</li>)}</ul>
-              {s.href ? <a class="a-btn a-btn-line" href={s.href}>Découvrir</a> : <a class="a-btn a-btn-line" href="#reserver">En parler</a>}
-            </article>
-          ))}
+        <div class="a-bento">
+          <article class="b-card b-7" data-rise style="--d:0s">
+            <h3><a href={services[0].href}>{services[0].titre}</a></h3>
+            <p>{services[0].texte}</p>
+            <div class="b-vis b-site" aria-hidden="true">
+              <div class="b-browser">
+                <div class="b-bar"><i></i><i></i><i></i><span>votre-site.fr</span></div>
+                <img src="/img/proj-courbe-v2-640.webp" alt="" width="640" height="400" loading="lazy" />
+              </div>
+              <ul class="b-ui b-check">{services[0].points.map((pt) => <li><b></b>{pt}</li>)}</ul>
+            </div>
+          </article>
+          <article class="b-card b-5" data-rise style="--d:-1.6s">
+            <h3><a href={services[1].href}>{services[1].titre}</a></h3>
+            <p>{services[1].texte}</p>
+            <div class="b-vis b-kanban" aria-hidden="true">
+              <div class="b-col"><span>À faire</span><div class="b-ui">{services[1].points[3]}</div></div>
+              <div class="b-col"><span>En cours</span><div class="b-ui b-moving">{services[1].points[2]}</div></div>
+              <div class="b-col"><span>Fait</span><div class="b-ui is-done">{services[1].points[0]}</div><div class="b-ui is-done">{services[1].points[1]}</div></div>
+            </div>
+          </article>
+          <article class="b-card b-5" data-rise style="--d:-3.1s">
+            <h3><a href="#reserver">{services[2].titre}</a></h3>
+            <p>{services[2].texte}</p>
+            <ol class="b-vis b-flow" aria-hidden="true">
+              <li><b></b>Devis signé</li>
+              <li><b></b>Facture envoyée</li>
+              <li><b></b>Relance à J+7</li>
+              <li><b></b>CRM à jour</li>
+            </ol>
+          </article>
+          <article class="b-card b-7" data-rise style="--d:-4.4s">
+            <h3><a href={services[3].href}>{services[3].titre}</a></h3>
+            <p>{services[3].texte}</p>
+            <div class="b-vis b-search" aria-hidden="true">
+              <div class="b-ui b-q"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>couvreur Saint-Dié-des-Vosges</div>
+              <div class="b-ui b-res is-top"><em>1</em><div><strong>Votre entreprise</strong><small>Couvreur · Ouvert · Itinéraire</small></div></div>
+              <div class="b-ui b-res"><em>2</em><div><i></i><i></i></div></div>
+              <div class="b-ui b-res"><em>3</em><div><i></i><i></i></div></div>
+            </div>
+          </article>
+          <article class="b-card b-4" data-rise style="--d:-2.2s">
+            <h3>Vous gardez la main</h3>
+            <p>Un texte, une photo, un horaire : vous les changez vous-même. Une heure de formation est incluse.</p>
+          </article>
+          <article class="b-card b-4" data-rise style="--d:-.8s">
+            <h3>Partout en France</h3>
+            <p>Appels en visio, maquettes partagées en ligne, validations au fil de l’eau.</p>
+          </article>
+          <article class="b-card b-4" data-rise style="--d:-3.8s">
+            <h3>Un devis fixe</h3>
+            <p>Après l’appel de 20 minutes, un devis détaillé et un planning précis, sans engagement.</p>
+          </article>
         </div>
       </div>
     </section>
