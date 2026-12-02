@@ -35,7 +35,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
       <h1 class="a-hero-h">
         <span class="sr-only">zedzed, studio de création de sites web et d’applications. On dessine, on code. Vous lancez.</span>
         <span class="a-hl" aria-hidden="true" data-split>On <span class="a-nw"><span class="a-hl-c">dessine</span>,</span> on code.</span>
-        <span class="a-hl" aria-hidden="true" data-split>Vous <img class="a-chip" src="/img/eren.webp" alt="" width="160" height="160" data-chip /> <em>lancez</em>.</span>
+        <span class="a-hl" aria-hidden="true" data-split>Vous <em>lancez</em>.</span>
       </h1>
       <p class="a-hero-p" data-hero-p>Sites vitrines, web apps et automatisations, dessinés à la main et codés jusqu’au dernier détail.</p>
       <div class="a-acts" data-hero-acts>
@@ -96,16 +96,11 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
               <div class="b-mock">
                 <div class="m-bar"><i></i><i></i><i></i><span>votre-site.fr</span></div>
                 <div class="m-page">
-                  <div class="m-nav m-in" style="--i:0"><strong>Votre entreprise</strong><span>Services</span><span>Réalisations</span><b>Devis</b></div>
-                  <div class="m-hero">
-                    <div>
-                      <h4 class="m-in" style="--i:1">Couvreur à<br />Saint-Dié</h4>
-                      <p class="m-in" style="--i:2">Toiture, zinguerie, isolation. Devis sous 48&nbsp;h.</p>
-                      <span class="m-btn m-in" style="--i:3">Demander un devis</span>
-                    </div>
-                    <div class="m-img m-in" style="--i:2"><svg viewBox="0 0 120 80" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 44 60 14l46 30"/><path d="M24 38v30h72V38"/><path d="M52 68V50h16v18"/><path d="M80 24v-8h8v13"/></svg></div>
-                  </div>
-                  <div class="m-row"><span class="m-in" style="--i:4">Toiture</span><span class="m-in" style="--i:5">Zinguerie</span><span class="m-in" style="--i:6">Isolation</span></div>
+                  <div class="m-nav m-in" style="--i:0"><strong>Votre marque</strong><span>Savoir-faire</span><span>Réalisations</span><span>Contact</span></div>
+                  <p class="m-kick m-in" style="--i:1">Rénovation de façades · Grand Est</p>
+                  <h4 class="m-in" style="--i:2">Des façades qui <em>durent</em>.</h4>
+                  <div class="m-acts m-in" style="--i:3"><span class="m-btn">Demander un devis</span><span class="m-btn m-ghost">Nos réalisations</span></div>
+                  <img class="m-img m-in" style="--i:4" src="/img/blog/refonte-ou-nouveau-site-640.webp" alt="" width="640" height="400" loading="lazy" />
                 </div>
               </div>
               <ul class="b-ui b-check">{services[0].points.map((pt, i) => <li><b style={`--i:${i}`}></b>{pt}</li>)}</ul>
@@ -211,43 +206,39 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
   </main>
 
   <footer class="a-foot" id="reserver" data-theme="ink">
-    <div class="a-wrap">
-      <div class="f-cta">
-        <div>
-          <p class="a-sub">Contact</p>
-          <h2 class="a-h2">Parlons de votre <em>projet</em>.</h2>
+    <div class="f-scene" data-scene>
+      <!-- Image provisoire : à remplacer par le visuel final (abeille en verre dans un paysage de nuit) -->
+      <img class="f-img" src="/img/blog/refonte-ou-nouveau-site.webp" alt="" width="1448" height="905" loading="lazy" data-scene-img />
+      <div class="f-scene-in" data-scene-in>
+        <p class="a-sub">Contact</p>
+        <h2 class="a-h2">Parlons de votre <em>projet</em>.</h2>
+        <p class="f-scene-p">Un appel de 20&nbsp;minutes, sans engagement. Vous repartez avec un avis clair, même si ce n’est pas nous.</p>
+        <div class="a-acts">
+          <a class="a-btn a-btn-fill" href={`https://cal.com/${site.cal}`} data-book>Réserver un appel de 20&nbsp;min</a>
+          <a class="a-btn a-btn-ghost" href={`mailto:${site.email}`}>Écrire un email</a>
         </div>
-        <div class="f-cta-r">
-          <p>Un appel de 20&nbsp;minutes, sans engagement. Vous repartez avec un avis clair sur ce dont vous avez besoin, même si ce n’est pas nous.</p>
-          <div class="a-acts">
-            <a class="a-btn a-btn-fill" href={`https://cal.com/${site.cal}`} data-book>Réserver un appel de 20&nbsp;min</a>
-            <a class="a-btn a-btn-ghost" href={`mailto:${site.email}`}>Écrire un email</a>
-          </div>
-        </div>
-      </div>
-      <div class="f-grid">
-        <div class="f-brand">
-          <a class="a-brand" href="/" aria-label="zedzed, accueil"><Bee size={24} /><span>zedzed</span></a>
-          <p>Studio de design et de développement web. Partout en France, en visio.</p>
-        </div>
-        <nav class="f-col" aria-label="Studio">
-          <p>Studio</p>
-          <a href="/realisations/">Projets</a><a href="/#studio">Services</a><a href="/blog/">Blog</a><a href="/#questions">Questions</a>
-        </nav>
-        <nav class="f-col" aria-label="Services">
-          <p>Services</p>
-          <a href="/creation-site-vitrine/">Sites vitrines</a><a href="/developpement-web-app/">Web apps</a><a href="/referencement-local/">Référencement local</a>
-        </nav>
-        <div class="f-col">
-          <p>Contact</p>
-          <a href={`mailto:${site.email}`}>{site.email}</a><a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a><a href={site.x} target="_blank" rel="noopener">X</a>
-        </div>
-      </div>
-      <div class="f-bar">
-        <p>© {new Date().getFullYear()} zedzed</p>
-        <p><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a><a href="#top">Haut de page</a></p>
       </div>
     </div>
+    <div class="a-wrap f-main">
+      <div class="f-brand">
+        <a class="f-logo" href="/" aria-label="zedzed, accueil"><Bee size={34} /><span>zedzed</span></a>
+        <a class="f-mail" href={`mailto:${site.email}`}>{site.email}</a>
+        <span class="f-pill">Partout en France, en visio</span>
+      </div>
+      <nav class="f-col" aria-label="Navigation">
+        <p>Navigation</p>
+        <a href="/realisations/">Projets</a><a href="/#studio">Services</a><a href="/blog/">Blog</a><a href="/#questions">Questions</a>
+      </nav>
+      <nav class="f-col" aria-label="Services">
+        <p>Services</p>
+        <a href="/creation-site-vitrine/">Sites vitrines</a><a href="/developpement-web-app/">Web apps</a><a href="/referencement-local/">Référencement local</a>
+      </nav>
+      <div class="f-col">
+        <p>Informations</p>
+        <a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a><a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a><a href={site.x} target="_blank" rel="noopener">X</a>
+      </div>
+    </div>
+    <div class="a-wrap f-bar"><p>© {new Date().getFullYear()} zedzed</p><p><a href="#top">Haut de page</a></p></div>
   </footer>
 
   <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />

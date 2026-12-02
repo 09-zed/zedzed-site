@@ -22,7 +22,6 @@ const onNavScroll = (y) => {
   // la barre prend la couleur de la section qui passe dessous
   const under = themed.find((el) => { const r = el.getBoundingClientRect(); return r.top <= 36 && r.bottom > 36; });
   nav.classList.toggle('on-light', !under || under.dataset.theme === 'light');
-  nav.classList.toggle('is-hidden', y > 400 && y > lastY && !nav.contains(document.activeElement));
   lastY = y;
 };
 
@@ -76,7 +75,6 @@ if (!reduce) {
       .from('[data-hero-k]', { y: 16, autoAlpha: 0, duration: 1 }, .1)
       .from(splits[0].words, { yPercent: 110, duration: 1.2, stagger: .07 }, .2)
       .from(splits[1].words, { yPercent: 110, duration: 1.2, stagger: .07 }, .45)
-      .from('[data-chip]', { scale: .4, rotate: -30, autoAlpha: 0, duration: 1.1, ease: 'back.out(1.8)' }, .75)
       .from('[data-hero-p]', { y: 20, autoAlpha: 0, duration: 1 }, .85)
       .from('[data-hero-acts]', { y: 20, autoAlpha: 0, duration: 1 }, .95)
       .from(fan, { y: 260, duration: 1.6, stagger: .1, ease: 'expo.out' }, .7);
@@ -108,6 +106,12 @@ if (!reduce) {
 
     /* 5. Cartes, articles, questions : montée douce en cascade */
     ScrollTrigger.batch('[data-rise]', { start: 'top 88%', once: true, onEnter: (els) => gsap.from(els, { y: 40, autoAlpha: 0, duration: 1, stagger: .08, ease: EASE }) });
+
+    /* 7. Pied de page : l'image se pose (léger zoom arrière) et le texte monte quand la scène arrive */
+    if ($('[data-scene]')) {
+      gsap.fromTo('[data-scene-img]', { scale: 1.18, yPercent: -6 }, { scale: 1, yPercent: 0, ease: 'none', scrollTrigger: { trigger: '[data-scene]', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+      gsap.from('[data-scene-in] > *', { y: 30, autoAlpha: 0, duration: 1, stagger: .08, ease: EASE, scrollTrigger: { trigger: '[data-scene]', start: 'top 60%' } });
+    }
 
     /* 6. Bento : chaque carte raconte son histoire une fois à son arrivée, et la rejoue au survol */
     const bento = $('[data-bento]');
