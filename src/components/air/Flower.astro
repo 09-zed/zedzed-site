@@ -1,19 +1,16 @@
 ---
-// La fleur de projets : les visuels des réalisations disposés en pétales autour
-// de l'abeille. Le HTML montre la fleur ouverte (sans JS ou mouvement réduit) ;
-// air.js la fait éclore puis tourner lentement.
-import PixelBee from './PixelBee.astro';
-
-const N = 10;
-const petals = Array.from({ length: N }, (_, i) => ({ src: `/img/fleur/p${i + 1}.webp`, a: (360 / N) * i }));
+// La couronne de projets : les visuels des réalisations disposés en anneau, chaque
+// carte orientée vers l'extérieur, le centre vide. Le HTML montre la couronne ouverte
+// (sans JS ou mouvement réduit) ; air.js la fait s'ouvrir puis tourner lentement.
+const N = 12;
+const cards = Array.from({ length: N }, (_, i) => ({ src: `/img/fleur/p${i + 1}.webp`, a: -90 + (360 / N) * i }));
 ---
 <div class="s-illus fl" aria-hidden="true" data-hero-up data-flower>
   <div class="fl-rot" data-fl-rot>
-    {petals.map((p) => (
-      <div class="fl-arm" style={`transform:rotate(${p.a}deg)`} data-fl-arm>
-        <div class="fl-p" data-fl-p><img src={p.src} width="480" height="640" alt="" loading="eager" decoding="async" /></div>
+    {cards.map((c) => (
+      <div class="fl-arm" style={`transform:rotate(${c.a}deg)`} data-fl-arm>
+        <div class="fl-p" data-fl-p><img src={c.src} width="640" height="400" alt="" loading="eager" decoding="async" /></div>
       </div>
     ))}
   </div>
-  <div class="fl-core" data-fl-core><PixelBee size={40} /></div>
 </div>
