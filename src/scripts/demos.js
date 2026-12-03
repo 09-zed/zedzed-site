@@ -147,9 +147,13 @@ export function initFeature(gsap, ScrollTrigger) {
       const prev = demos[cur];
       cur = i;
       steps.forEach((s, k) => s.classList.toggle('is-on', k === i));
-      if (prev) { prev._tl?.pause(); gsap.to(prev, { autoAlpha: 0, y: -12, duration: .35, ease: 'power2.in' }); }
+      // Défilement rapide : une démo peut encore être en train d'apparaître quand on la quitte.
+      // On coupe toute animation d'entrée/sortie en cours, et toutes les autres démos sont cachées.
+      demos.forEach((o, k) => { if (k !== i && o !== prev) { gsap.killTweensOf(o); o._tl?.pause(); gsap.set(o, { autoAlpha: 0 }); } });
+      if (prev) { prev._tl?.pause(); gsap.killTweensOf(prev); gsap.to(prev, { autoAlpha: 0, y: -12, duration: .35, ease: 'power2.in' }); }
       const d = demos[i];
       d._tl = d._tl || buildDemo(gsap, d);
+      gsap.killTweensOf(d);
       gsap.fromTo(d, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: .6, ease: 'expo.out', delay: prev ? .2 : 0 });
       d._tl?.restart(true);
     };
