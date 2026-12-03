@@ -582,6 +582,7 @@ html.menu-open .a-nav::before,html.menu-open .a-nav::after{display:none}
 /* Recherche */
 .dm-search{display:flex;flex-direction:column;justify-content:center;gap:14px}
 .dm-q{display:flex;align-items:center;gap:10px;height:42px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.85)}
+.dm-q .dm-caret{margin-left:-8px}
 .dm-res-list{display:grid;row-gap:8px}
 .dm-res{display:flex;align-items:center;gap:14px;height:56px;padding:0 14px;border-radius:var(--r-btn);background:#141416;border:1px solid #2a2a2e}
 .dm-res em{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.12);font-style:normal;font-size:var(--t-cap);font-variant-numeric:tabular-nums;overflow:hidden}
