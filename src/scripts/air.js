@@ -5,6 +5,7 @@ import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 import { initBeeTirage } from './beeTirage.js';
 import { initDemos, initFeature } from './demos.js';
+import { initPixelHero } from './pixelHero.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 // Sur iPhone, la barre d'adresse qui se replie change la hauteur de l'écran : on ne recalcule pas tout pour ça.
@@ -201,6 +202,8 @@ if (!reduce) {
       if (next) gsap.to(card, { scale: .94, filter: 'brightness(.45)', ease: 'none', scrollTrigger: { trigger: next, start: 'top 55%', end: () => `top ${96 + (k + 1) * 18}px`, scrub: true } });
     });
     initFeature(gsap, ScrollTrigger);
+    const pix = $('[data-pix]');
+    if (pix) initPixelHero(gsap, pix);
     $$('[data-story]').forEach((el) => {
       el.classList.add('is-armed');
       ScrollTrigger.create({ trigger: el, start: 'top 65%', once: true, onEnter: () => setTimeout(() => el.classList.add('is-run'), 200) });
