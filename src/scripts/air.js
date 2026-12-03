@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 import { initBeeTirage } from './beeTirage.js';
+import { initDemos } from './demos.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 // Sur iPhone, la barre d'adresse qui se replie change la hauteur de l'écran : on ne recalcule pas tout pour ça.
@@ -196,8 +197,10 @@ if (!reduce) {
     const cards = $$('[data-stack] .s-card');
     cards.forEach((card, k) => {
       const next = cards[k + 1];
-      if (next) gsap.to(card, { scale: .94, opacity: .45, ease: 'none', scrollTrigger: { trigger: next, start: 'top bottom', end: () => `top ${96 + (k + 1) * 18}px`, scrub: true } });
+      // la carte recule et s'assombrit sans devenir transparente (sinon on voit celle d'en dessous à travers)
+      if (next) gsap.to(card, { scale: .94, filter: 'brightness(.45)', ease: 'none', scrollTrigger: { trigger: next, start: 'top 55%', end: () => `top ${96 + (k + 1) * 18}px`, scrub: true } });
     });
+    initDemos(gsap, ScrollTrigger);
     $$('[data-story]').forEach((el) => {
       el.classList.add('is-armed');
       ScrollTrigger.create({ trigger: el, start: 'top 65%', once: true, onEnter: () => setTimeout(() => el.classList.add('is-run'), 200) });

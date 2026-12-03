@@ -29,28 +29,22 @@ const jsonld = {
   <Nav />
   <main id="contenu">
     <header class="s-hero" id="top" data-theme="light">
-      <div class="a-wrap s-hero-in">
-        <p class="s-tag" data-hero-up>Création de site vitrine</p>
-        <h1 class="a-hero-h s-hero-h">
-          <span class="sr-only">Création de site vitrine : un site dessiné pour votre métier.</span>
-          <span class="a-hl" aria-hidden="true" data-split>Un site dessiné</span>
-          <span class="a-hl" aria-hidden="true" data-split>pour votre <em>métier</em>.</span>
-        </h1>
-        <p class="s-hero-p" data-hero-up>Artisan, cabinet, commerce ou PME : un site sur mesure qui explique clairement ce que vous faites, rassure vos futurs clients et leur donne envie de vous appeler. Vous le modifiez ensuite vous-même.</p>
-        <div class="a-acts" data-hero-up>
-          <a class="a-btn a-btn-fill" href={`https://cal.com/${site.cal}`} data-book>Réserver un appel de 20&nbsp;min</a>
-          <a class="a-btn a-btn-line" href="/realisations/">Voir les réalisations</a>
-        </div>
-      </div>
-      <div class="a-wrap">
-        <div class="s-shot" data-hero-up data-story>
-          <img src="/img/proj-coverlys-mockup-1400.webp" srcset="/img/proj-coverlys-mockup-1000.webp 1000w, /img/proj-coverlys-mockup-1400.webp 1400w" sizes="(max-width: 1240px) 100vw, 1150px" alt="Site vitrine de Coverlys, entreprise de bardage, affiché sur un écran" width="1400" height="875" fetchpriority="high" />
-          <div class="p-panel p-pages b-vis" aria-hidden="true">
-            <p class="p-h">Pages du site</p>
-            <ul>{['Accueil', 'Savoir-faire', 'Réalisations', 'Contact'].map((x, i) => <li style={`--i:${i}`}><span>{x}</span><b></b></li>)}</ul>
+      <div class="a-wrap s-hero-grid">
+        <div class="s-hero-in">
+          <p class="s-tag" data-hero-up>Création de site vitrine</p>
+          <h1 class="a-hero-h s-hero-h">
+            <span class="sr-only">Création de site vitrine : un site dessiné pour votre métier.</span>
+            <span class="a-hl" aria-hidden="true" data-split>Un site dessiné</span>
+            <span class="a-hl" aria-hidden="true" data-split>pour votre <em>métier</em>.</span>
+          </h1>
+          <p class="s-hero-p" data-hero-up>Artisan, cabinet, commerce ou PME : un site sur mesure qui explique clairement ce que vous faites, rassure vos futurs clients et leur donne envie de vous appeler. Vous le modifiez ensuite vous-même.</p>
+          <div class="a-acts" data-hero-up>
+            <a class="a-btn a-btn-fill" href={`https://cal.com/${site.cal}`} data-book>Réserver un appel de 20&nbsp;min</a>
+            <a class="a-btn a-btn-line" href="/realisations/">Voir les réalisations</a>
           </div>
-          <div class="p-panel p-status b-vis" aria-hidden="true"><i></i>Maquette validée</div>
         </div>
+        <!-- Illustration à venir -->
+        <div class="s-illus" aria-hidden="true" data-hero-up><span>Illustration à venir</span></div>
       </div>
     </header>
 
@@ -62,39 +56,61 @@ const jsonld = {
       <div class="a-wrap">
         <div class="a-sec-head"><h2 id="inclus-t" class="a-h2">Ce que vous <em>obtenez</em>.</h2></div>
         <div class="s-stack" data-stack>
-          <article class="s-card" style="--n:0" data-story>
+          <article class="s-card" style="--n:0">
             <div class="s-card-t"><h3>Chaque page dessinée avant d’être codée</h3><p>Une maquette avec vos vrais textes et vos vraies photos. Vous voyez le site avant qu’il existe, et vous validez page par page.</p></div>
-            <div class="s-card-v b-vis v-review s-photo" style="--img:url(/img/proj-coverlys-mockup-1000.webp)" aria-hidden="true">
-              <div class="v-page"><i class="w60"></i><i class="w90 big"></i><i class="w40"></i><i class="img"></i></div>
-              <span class="v-note n1">Plus d’air ici ?</span>
-              <span class="v-note n2">Le bouton en premier</span>
-              <span class="v-ok">Validé</span>
+            <div class="dm dm-review" aria-hidden="true" data-demo="review">
+              <div class="dm-win">
+                <div class="dm-bar"><i></i><i></i><i></i><span>Maquette · Accueil</span></div>
+                <div class="dm-page">
+                  <span class="dm-l w40"></span>
+                  <p class="dm-h">Des façades qui durent.</p>
+                  <span class="dm-l w80"></span><span class="dm-l w60"></span>
+                  <span class="dm-btn" data-r-btn>Demander un devis</span>
+                  <span class="dm-ring" data-r-ring></span>
+                </div>
+              </div>
+              <div class="dm-bubble" data-r-b1><b>V</b>Le bouton plus visible&nbsp;?</div>
+              <div class="dm-bubble dm-me" data-r-b2><b>E</b>Passé en cobalt.</div>
+              <div class="dm-ok" data-r-ok><svg viewBox="0 0 16 16" width="12" height="12"><path d="m4 8.5 2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Page validée</span></div>
+              <svg class="dm-cursor" viewBox="0 0 16 20" width="18" height="22"><path d="M1 1v15l4-3.5 3 6 2.5-1-3-6H13z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/></svg>
             </div>
           </article>
-          <article class="s-card" style="--n:1" data-story>
+          <article class="s-card" style="--n:1">
             <div class="s-card-t"><h3>Un design qui n’appartient qu’à vous</h3><p>Pas de modèle acheté et recoloré. Les couleurs, la typo et la mise en page partent de votre métier et de vos clients.</p></div>
-            <div class="s-card-v b-vis v-brand s-photo" style="--img:url(/img/proj-courbe-v2-1000.webp)" aria-hidden="true">
-              <div class="v-row"><span class="v-aa a1">Aa</span><span class="v-aa a2">Aa</span><span class="v-aa a3">Aa</span></div>
-              <div class="v-row v-sw"><i style="--c:#1b1b1b"></i><i style="--c:#c2532d"></i><i style="--c:#e9e1d3"></i><i style="--c:#3b5b4a"></i><i style="--c:#f5f5f5"></i></div>
-              <span class="v-pick">Votre palette</span>
-            </div>
-          </article>
-          <article class="s-card" style="--n:2" data-story>
-            <div class="s-card-t"><h3>Trouvé sur Google dès la mise en ligne</h3><p>Titres, descriptions, structure des pages, vitesse et données pour Google : le référencement de base est réglé, pas laissé pour plus tard.</p></div>
-            <div class="s-card-v b-vis b-search s-photo" style="--img:url(/img/proj-nova-mockup-1000.webp)" aria-hidden="true">
-              <div class="b-ui b-q"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="q-text">rénovation façade Grand Est</span></div>
-              <div class="s-list">
-                <div class="b-ui b-res r-me" style="--i:2"><em><span class="old">3</span><span class="new">1</span></em><div><strong>Votre entreprise</strong><small>votre-site.fr</small></div></div>
-                <div class="b-ui b-res r-other" style="--i:0"><em><span class="old">1</span><span class="new">2</span></em><div><strong>Annuaire des artisans</strong><small>annuaire.fr</small></div></div>
-                <div class="b-ui b-res r-other" style="--i:1"><em><span class="old">2</span><span class="new">3</span></em><div><strong>Autre entreprise</strong><small>autre-site.fr</small></div></div>
+            <div class="dm dm-brand" aria-hidden="true" data-demo="brand">
+              <div class="dm-preview" data-b-pv>
+                <p class="pv-k">Votre marque</p>
+                <p class="pv-t" data-b-title>Des façades qui durent.</p>
+                <span class="pv-b" data-b-btn>Demander un devis</span>
+              </div>
+              <div class="dm-fonts">
+                <span class="dm-f" data-font="Inter, sans-serif">Aa<small>Moderne</small></span>
+                <span class="dm-f" data-font="Georgia, serif">Aa<small>Classique</small></span>
+                <span class="dm-f" data-font="'Arial Narrow', Arial, sans-serif">Aa<small>Technique</small></span>
+                <span class="dm-sel" data-b-sel></span>
+              </div>
+              <div class="dm-sw">
+                <i style="--c:#1b1b1b"></i><i style="--c:#c2532d" data-pick></i><i style="--c:#3b5b4a"></i><i style="--c:#e9e1d3"></i><i style="--c:#2836D9"></i>
               </div>
             </div>
           </article>
-          <article class="s-card" style="--n:3" data-story>
+          <article class="s-card" style="--n:2">
+            <div class="s-card-t"><h3>Trouvé sur Google dès la mise en ligne</h3><p>Titres, descriptions, structure des pages, vitesse et données pour Google : le référencement de base est réglé, pas laissé pour plus tard.</p></div>
+            <div class="dm dm-search" aria-hidden="true" data-demo="search">
+              <div class="dm-q"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-s-q>rénovation façade Grand Est</span><i class="dm-caret" data-s-caret></i></div>
+              <div class="dm-res-list" data-s-list>
+                <div class="dm-res dm-you" data-s-you><em>1</em><div><strong>Votre entreprise</strong><small>votre-site.fr · Ouvert · Itinéraire</small></div></div>
+                <div class="dm-res" data-s-other><em>2</em><div><strong>Annuaire des artisans</strong><small>annuaire.fr</small></div></div>
+                <div class="dm-res" data-s-other><em>3</em><div><strong>Autre entreprise</strong><small>autre-site.fr</small></div></div>
+              </div>
+            </div>
+          </article>
+          <article class="s-card" style="--n:3">
             <div class="s-card-t"><h3>Un site que vous faites vivre</h3><p>Fait sur Framer : vous changez un texte, une photo ou un horaire comme dans un traitement de texte. Une heure de formation est incluse.</p></div>
-            <div class="s-card-v b-vis s-edit s-photo" style="--img:url(/img/blog/refonte-ou-nouveau-site-640.webp)" aria-hidden="true">
-              <small>Horaires</small>
-              <div class="e-row"><div class="b-ui e-field"><span class="e-old">Lun–Ven · 8h–18h</span><span class="e-new">Lun–Sam · 8h–19h</span></div><span class="e-toast">Publié</span></div>
+            <div class="dm dm-edit" aria-hidden="true" data-demo="edit">
+              <div class="dm-field"><small>Horaires</small><div class="dm-input"><span class="dm-sel-bg" data-e-sel></span><span data-e-text>Lun–Sam · 8h–19h</span><i class="dm-caret" data-e-caret></i></div></div>
+              <div class="dm-row"><span class="dm-pub" data-e-pub><span data-e-publabel>Publié</span></span><span class="dm-hint">Visible sur votre site</span></div>
+              <div class="dm-site"><span class="dm-l w40"></span><p>Ouvert <strong data-e-live>Lun–Sam · 8h–19h</strong></p></div>
             </div>
           </article>
         </div>

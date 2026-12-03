@@ -1,0 +1,114 @@
+// Démos des cartes « Ce que vous obtenez » (pages services), en timelines GSAP.
+// Le HTML et le CSS montrent l'état final : sans JavaScript ou sans animation, tout est lisible.
+// Ici, on pose l'état de départ puis on joue l'histoire une fois, quand la carte arrive à l'écran.
+const E = 'expo.out', S = 'power3.inOut';
+
+const type = (gsap, el, from, to, dur) => {
+  const o = { n: 0 };
+  return gsap.to(o, { n: 1, duration: dur, ease: 'none', onUpdate() {
+    const t = o.n;
+    if (t < .5) el.textContent = from.slice(0, Math.round(from.length * (1 - t * 2)));
+    else el.textContent = to.slice(0, Math.round(to.length * (t - .5) * 2));
+  } });
+};
+const typeIn = (gsap, el, text, dur) => {
+  const o = { n: 0 };
+  return gsap.to(o, { n: text.length, duration: dur, ease: 'none', onUpdate() { el.textContent = text.slice(0, Math.round(o.n)); } });
+};
+
+const DEMOS = {
+  review(gsap, root) {
+    const $ = (s) => root.querySelector(s);
+    const btn = $('[data-r-btn]'), ring = $('[data-r-ring]'), b1 = $('[data-r-b1]'), b2 = $('[data-r-b2]'), ok = $('[data-r-ok]'), cur = $('.dm-cursor');
+    const rb = root.getBoundingClientRect(), bb = btn.getBoundingClientRect();
+    const tx = bb.left - rb.left + bb.width * .6, ty = bb.top - rb.top + bb.height * .55;
+    gsap.set(btn, { backgroundColor: 'rgba(255,255,255,.14)', color: '#fff' });
+    gsap.set(ring, { autoAlpha: 0, scale: 1.08 });
+    gsap.set([b1, b2, ok], { autoAlpha: 0, y: 10, scale: .96 });
+    gsap.set(cur, { autoAlpha: 0, x: rb.width * .92, y: rb.height * .95 });
+    return gsap.timeline({ paused: true, defaults: { ease: E } })
+      .to(cur, { autoAlpha: 1, duration: .3 })
+      .to(cur, { x: tx, y: ty, duration: 1.1, ease: S }, '<')
+      .to(cur, { scale: .82, duration: .12, ease: 'power2.out', yoyo: true, repeat: 1 })
+      .to(ring, { autoAlpha: 1, scale: 1, duration: .6 }, '<')
+      .to(b1, { autoAlpha: 1, y: 0, scale: 1, duration: .7 }, '+=.1')
+      .to(cur, { autoAlpha: 0, duration: .4 }, '<')
+      .to(b2, { autoAlpha: 1, y: 0, scale: 1, duration: .7 }, '+=.5')
+      .to(btn, { backgroundColor: '#2836D9', duration: .6, ease: 'power2.inOut' }, '<.15')
+      .to(ring, { autoAlpha: 0, duration: .4 }, '+=.3')
+      .to(ok, { autoAlpha: 1, y: 0, scale: 1, duration: .8 }, '<.1');
+  },
+
+  brand(gsap, root) {
+    const $ = (s) => root.querySelector(s);
+    const title = $('[data-b-title]'), bbtn = $('[data-b-btn]'), sel = $('[data-b-sel]');
+    const tiles = [...root.querySelectorAll('.dm-f')], sws = [...root.querySelectorAll('.dm-sw i')], pick = $('[data-pick]');
+    const pos = (i) => ({ x: tiles[i].offsetLeft, width: tiles[i].offsetWidth });
+    gsap.set(title, { fontFamily: 'system-ui, sans-serif' });
+    gsap.set(bbtn, { backgroundColor: 'rgba(255,255,255,.14)' });
+    gsap.set(sel, { autoAlpha: 0, ...pos(0) });
+    gsap.set(tiles, { autoAlpha: 0, y: 12 });
+    gsap.set(sws, { scale: 0 });
+    gsap.set(pick, { '--ring': 0 });
+    const tl = gsap.timeline({ paused: true, defaults: { ease: E } })
+      .to(tiles, { autoAlpha: 1, y: 0, duration: .7, stagger: .08 })
+      .to(sel, { autoAlpha: 1, duration: .3 }, '-=.2');
+    [0, 2, 1].forEach((i, k) => {
+      tl.to(sel, { ...pos(i), duration: .7, ease: S }, k ? '+=.35' : '<')
+        .add(() => { title.style.fontFamily = tiles[i].dataset.font; }, '-=.25')
+        .fromTo(title, { autoAlpha: .3, y: 4 }, { autoAlpha: 1, y: 0, duration: .45, immediateRender: false }, '<');
+    });
+    tl.to(sws, { scale: 1, duration: .6, stagger: .06, ease: 'back.out(2)' }, '+=.2')
+      .to(pick, { '--ring': 1, duration: .4 }, '+=.2')
+      .to(bbtn, { backgroundColor: '#c2532d', duration: .6, ease: 'power2.inOut' }, '<');
+    return tl;
+  },
+
+  search(gsap, root) {
+    const $ = (s) => root.querySelector(s);
+    const q = $('[data-s-q]'), you = $('[data-s-you]'), others = [...root.querySelectorAll('[data-s-other]')];
+    const rows = [you, ...others], step = you.offsetHeight + parseFloat(getComputedStyle($('[data-s-list]')).rowGap || 8);
+    const text = q.textContent, nums = rows.map((r) => r.querySelector('em'));
+    gsap.set(q, { textContent: '' });
+    gsap.set(rows, { autoAlpha: 0 });
+    gsap.set(you, { y: step * 2 }); gsap.set(others, { y: -step });
+    gsap.set(you, { backgroundColor: 'rgba(255,255,255,.04)', borderColor: 'rgba(255,255,255,.12)' });
+    nums[0].textContent = '3'; nums[1].textContent = '1'; nums[2].textContent = '2';
+    const swap = (el, v) => gsap.timeline().to(el, { yPercent: -60, autoAlpha: 0, duration: .2, ease: 'power2.in' }).add(() => { el.textContent = v; }).fromTo(el, { yPercent: 60 }, { yPercent: 0, autoAlpha: 1, duration: .35, ease: E });
+    return gsap.timeline({ paused: true, defaults: { ease: E } })
+      .add(typeIn(gsap, q, text, 1.1))
+      .to([others[0], others[1], you], { autoAlpha: 1, duration: .5, stagger: .1 }, '+=.15')
+      .to(you, { y: 0, duration: 1.1, ease: S }, '+=.5')
+      .to(others, { y: 0, duration: 1.1, ease: S }, '<')
+      .to(you, { backgroundColor: 'rgba(40,54,217,.3)', borderColor: 'rgba(140,149,255,.6)', duration: .6 }, '<.4')
+      .add(swap(nums[0], '1'), '<').add(swap(nums[1], '2'), '<').add(swap(nums[2], '3'), '<');
+  },
+
+  edit(gsap, root) {
+    const $ = (s) => root.querySelector(s);
+    const txt = $('[data-e-text]'), selbg = $('[data-e-sel]'), pub = $('[data-e-pub]'), label = $('[data-e-publabel]'), live = $('[data-e-live]');
+    const to = txt.textContent, from = 'Lun–Ven · 8h–18h';
+    txt.textContent = from; live.textContent = from; label.textContent = 'Publier';
+    gsap.set(selbg, { scaleX: 0 });
+    gsap.set(pub, { backgroundColor: 'rgba(255,255,255,0)', borderColor: 'rgba(255,255,255,.4)' });
+    return gsap.timeline({ paused: true, defaults: { ease: E } })
+      .to(selbg, { scaleX: 1, duration: .6, ease: S }, '+=.3')
+      .to(selbg, { autoAlpha: 0, duration: .15 }, '+=.3')
+      .add(type(gsap, txt, from, to, 1.6), '<')
+      .to(pub, { scale: .94, duration: .12, ease: 'power2.out', yoyo: true, repeat: 1 }, '+=.3')
+      .to(pub, { backgroundColor: '#2836D9', borderColor: '#2836D9', duration: .4 }, '<.1')
+      .add(() => { label.textContent = 'Publié'; }, '<')
+      .to(live, { autoAlpha: 0, duration: .25, ease: 'power2.in' }, '+=.15')
+      .add(() => { live.textContent = to; })
+      .to(live, { autoAlpha: 1, duration: .5 });
+  },
+};
+
+export function initDemos(gsap, ScrollTrigger) {
+  document.querySelectorAll('[data-demo]').forEach((root) => {
+    const make = DEMOS[root.dataset.demo];
+    if (!make) return;
+    const tl = make(gsap, root);
+    ScrollTrigger.create({ trigger: root, start: 'top 72%', once: true, onEnter: () => tl.play() });
+  });
+}
