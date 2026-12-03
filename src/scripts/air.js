@@ -5,7 +5,6 @@ import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 import { initBeeTirage } from './beeTirage.js';
 import { initDemos, initFeature } from './demos.js';
-import { initHeroDots } from './heroDots.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 // Sur iPhone, la barre d'adresse qui se replie change la hauteur de l'écran : on ne recalcule pas tout pour ça.
@@ -157,10 +156,6 @@ $$('.b-card, .a-proj').forEach((c) => c.addEventListener('pointermove', (e) => {
 
 addEventListener('scroll', () => onNavScroll(scrollY), { passive: true });
 onNavScroll(scrollY);
-
-// Haut de page des services : champ de points tramés
-const dots = $('[data-dots]');
-if (dots) initHeroDots(dots, { gsap, animate: !reduce });
 
 if (!reduce) {
   /* Défilement doux, synchronisé avec ScrollTrigger */
