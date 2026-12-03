@@ -33,9 +33,9 @@ const check = '<svg viewBox="0 0 16 16" width="12" height="12"><path d="m4 8.5 2
       <div class="a-wrap s-hero-grid">
         <div class="s-hero-in">
           <h1 class="a-hero-h s-hero-h">
-            <span class="sr-only">Développement de web app sur mesure : vos tableurs deviennent un outil.</span>
+            <span class="sr-only">Développement de web app sur mesure : vos tableurs deviennent un outil</span>
             <span class="a-hl" aria-hidden="true" data-split>Vos tableurs</span>
-            <span class="a-hl" aria-hidden="true" data-split>deviennent un <em>outil</em>.</span>
+            <span class="a-hl" aria-hidden="true" data-split>deviennent un <em>outil</em></span>
           </h1>
           <p class="s-hero-p" data-hero-up>Espace client, outil interne, tableau de bord : on conçoit l’application qui remplace vos fichiers partagés, vos copier-coller et vos allers-retours par email. Vous la voyez fonctionner avant qu’on la code.</p>
           <div class="a-acts" data-hero-up>
@@ -101,12 +101,14 @@ const check = '<svg viewBox="0 0 16 16" width="12" height="12"><path d="m4 8.5 2
               <div class="s-step-v">
                 <div class="dm dm-track" aria-hidden="true" data-demo="track">
                   <p class="dt-h">Votre dossier</p>
-                  <ol class="dt-steps" data-t-steps>
-                    <li data-t-step><b></b><span>Reçu</span></li>
-                    <li data-t-step><b></b><span>En traitement</span></li>
-                    <li data-t-step><b></b><span>Prêt</span></li>
-                  </ol>
-                  <span class="dt-line"><i data-t-fill></i></span>
+                  <div class="dt-wrap">
+                    <span class="dt-line"><i data-t-fill></i></span>
+                    <ol class="dt-steps" data-t-steps>
+                      <li data-t-step><b></b><span>Reçu</span></li>
+                      <li data-t-step><b></b><span>En traitement</span></li>
+                      <li data-t-step><b></b><span>Prêt</span></li>
+                    </ol>
+                  </div>
                   <div class="dt-note" data-t-note><b><Fragment set:html={check} /></b><div><strong>Votre dossier est prêt</strong><small>Vous pouvez le télécharger dans votre espace.</small></div></div>
                 </div>
               </div>
