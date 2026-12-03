@@ -10,6 +10,8 @@ import PixelBee from '../components/air/PixelBee.astro';
 import BeeTirage from '../components/air/BeeTirage.astro';
 import Couverture from '../components/Couverture.astro';
 import { site } from '../data/site';
+import { services } from '../data/services';
+import BentoService from '../components/air/BentoService.astro';
 import { lecture, dateFr } from '../scripts/articles';
 
 const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
@@ -17,12 +19,6 @@ const articles = (await getCollection('articles', ({ data }) => !data.brouillon)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
 const src = (img, w) => img.replace('.webp', `-${w}.webp`);
 
-const services = [
-  { titre: 'Sites vitrines', href: '/creation-site-vitrine/', texte: 'Un site sur mesure, dessiné pour votre métier, que vous modifiez vous-même.', points: ['Maquette de chaque page', 'Développement sur Framer', 'Référencement de base', 'Une heure de formation'] },
-  { titre: 'Web apps', href: '/developpement-web-app/', texte: 'Espaces clients, outils internes, tableaux de bord : l’outil qui remplace vos tableurs et vos allers-retours par email.', points: ['Atelier de cadrage', 'Prototype cliquable', 'Développement et hébergement', 'Maintenance'] },
-  { titre: 'Automatisations', href: null, texte: 'Devis, relances, factures, CRM : vos outils connectés pour que les tâches répétitives se fassent toutes seules.', points: ['Audit de vos tâches', 'Workflows sur mesure', 'Documentation', 'Suivi mensuel'] },
-  { titre: 'Référencement local', href: '/referencement-local/', texte: 'Être trouvé quand quelqu’un cherche votre métier dans votre ville.', points: ['Fiche Google complète', 'Pages par ville et par service', 'Routine d’avis clients', 'Suivi mensuel en option'] },
-];
 const faq = [
   { q: 'Combien coûte un site ?', r: 'Chaque projet est chiffré sur mesure, selon le nombre de pages et les fonctions dont vous avez besoin. Après l’appel de 20 minutes, vous recevez un devis détaillé et fixe, sans engagement.' },
   { q: 'En combien de temps mon site est-il en ligne ?', r: 'Ça dépend de la taille du projet, et surtout du temps qu’il faut pour réunir vos textes et vos photos. Vous recevez un planning précis avec le devis, étape par étape, et on s’y tient.' },
@@ -75,50 +71,10 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
           <p class="a-studio-p">Quatre métiers, un seul interlocuteur : de la maquette à la mise en ligne, puis au suivi.</p>
         </div>
         <div class="a-bento" data-bento>
-          <article class="b-card b-7" data-rise style="--d:0s">
-            <h3><a href={services[0].href}>{services[0].titre}</a></h3>
-            <p>{services[0].texte}</p>
-            <div class="b-vis b-site" aria-hidden="true">
-              <SiteMock />
-              <ul class="b-ui b-check">{services[0].points.map((pt, i) => <li><b style={`--i:${i}`}></b>{pt}</li>)}</ul>
-            </div>
-          </article>
-          <article class="b-card b-5" data-rise style="--d:-1.6s">
-            <h3><a href={services[1].href}>{services[1].titre}</a></h3>
-            <p>{services[1].texte}</p>
-            <div class="b-vis b-kanban" aria-hidden="true">
-              <div class="b-col">À faire</div>
-              <div class="b-col">En cours</div>
-              <div class="b-col">Fait</div>
-              <div class="k-slot"></div>
-              <div class="b-ui k-card k-maint">{services[1].points[3]}</div>
-              <div class="b-ui k-card k-done k-dev">Développement</div>
-              <div class="b-ui k-card k-done k-d1">{services[1].points[0]}</div>
-              <div class="b-ui k-card k-done k-d2">{services[1].points[1]}</div>
-            </div>
-          </article>
-          <article class="b-card b-5" data-rise style="--d:-3.1s">
-            <h3><a href="#reserver">{services[2].titre}</a></h3>
-            <p>{services[2].texte}</p>
-            <ol class="b-vis b-flow" aria-hidden="true">
-              <li style="--i:0"><b></b>Devis signé</li>
-              <li style="--i:1"><b></b>Facture envoyée</li>
-              <li style="--i:2"><b></b>Relance à J+7</li>
-              <li style="--i:3"><b></b>CRM à jour</li>
-            </ol>
-          </article>
-          <article class="b-card b-7" data-rise style="--d:-4.4s">
-            <h3><a href={services[3].href}>{services[3].titre}</a></h3>
-            <p>{services[3].texte}</p>
-            <div class="b-vis b-search" aria-hidden="true">
-              <div class="b-ui b-q"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="q-text">couvreur Saint-Dié-des-Vosges</span></div>
-              <div class="s-list">
-                <div class="b-ui b-res r-me" style="--i:2"><em><span class="old">3</span><span class="new">1</span></em><div><strong>Votre entreprise</strong><small>Couvreur · Ouvert · Itinéraire</small></div></div>
-                <div class="b-ui b-res r-other" style="--i:0"><em><span class="old">1</span><span class="new">2</span></em><div><strong>Autre couvreur</strong><small>Couvreur · 6 km</small></div></div>
-                <div class="b-ui b-res r-other" style="--i:1"><em><span class="old">2</span><span class="new">3</span></em><div><strong>Autre couvreur</strong><small>Couvreur · 9 km</small></div></div>
-              </div>
-            </div>
-          </article>
+          <BentoService i={0} size="b-7" d="0s" />
+          <BentoService i={1} size="b-5" d="-1.6s" />
+          <BentoService i={2} size="b-5" d="-3.1s" />
+          <BentoService i={3} size="b-7" d="-4.4s" />
           <article class="b-card b-4" data-rise style="--d:-2.2s">
             <h3>Vous gardez la main</h3>
             <p>Un texte, une photo, un horaire : vous les changez vous-même. Une heure de formation est incluse.</p>

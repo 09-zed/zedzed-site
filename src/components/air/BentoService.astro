@@ -1,0 +1,55 @@
+---
+// Une carte de service du bento (fond sombre) : titre, texte et sa petite animation.
+// Partagée par la home et les pages services, pour que chaque service garde la même
+// carte partout. L'animation se lance quand la carte arrive à l'écran (air.js, [data-bento]).
+import SiteMock from './SiteMock.astro';
+import { services } from '../../data/services';
+interface Props { i: 0 | 1 | 2 | 3; size: string; d?: string }
+const { i, size, d = '0s' } = Astro.props;
+---
+<article class={`b-card ${size}`} data-rise style={`--d:${d}`}>
+  {i === 0 && <Fragment>
+            <h3><a href={services[0].href}>{services[0].titre}</a></h3>
+            <p>{services[0].texte}</p>
+            <div class="b-vis b-site" aria-hidden="true">
+              <SiteMock />
+              <ul class="b-ui b-check">{services[0].points.map((pt, i) => <li><b style={`--i:${i}`}></b>{pt}</li>)}</ul>
+            </div>
+  </Fragment>}
+  {i === 1 && <Fragment>
+            <h3><a href={services[1].href}>{services[1].titre}</a></h3>
+            <p>{services[1].texte}</p>
+            <div class="b-vis b-kanban" aria-hidden="true">
+              <div class="b-col">À faire</div>
+              <div class="b-col">En cours</div>
+              <div class="b-col">Fait</div>
+              <div class="k-slot"></div>
+              <div class="b-ui k-card k-maint">{services[1].points[3]}</div>
+              <div class="b-ui k-card k-done k-dev">Développement</div>
+              <div class="b-ui k-card k-done k-d1">{services[1].points[0]}</div>
+              <div class="b-ui k-card k-done k-d2">{services[1].points[1]}</div>
+            </div>
+  </Fragment>}
+  {i === 2 && <Fragment>
+            <h3><a href="#reserver">{services[2].titre}</a></h3>
+            <p>{services[2].texte}</p>
+            <ol class="b-vis b-flow" aria-hidden="true">
+              <li style="--i:0"><b></b>Devis signé</li>
+              <li style="--i:1"><b></b>Facture envoyée</li>
+              <li style="--i:2"><b></b>Relance à J+7</li>
+              <li style="--i:3"><b></b>CRM à jour</li>
+            </ol>
+  </Fragment>}
+  {i === 3 && <Fragment>
+            <h3><a href={services[3].href}>{services[3].titre}</a></h3>
+            <p>{services[3].texte}</p>
+            <div class="b-vis b-search" aria-hidden="true">
+              <div class="b-ui b-q"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="q-text">couvreur Saint-Dié-des-Vosges</span></div>
+              <div class="s-list">
+                <div class="b-ui b-res r-me" style="--i:2"><em><span class="old">3</span><span class="new">1</span></em><div><strong>Votre entreprise</strong><small>Couvreur · Ouvert · Itinéraire</small></div></div>
+                <div class="b-ui b-res r-other" style="--i:0"><em><span class="old">1</span><span class="new">2</span></em><div><strong>Autre couvreur</strong><small>Couvreur · 6 km</small></div></div>
+                <div class="b-ui b-res r-other" style="--i:1"><em><span class="old">2</span><span class="new">3</span></em><div><strong>Autre couvreur</strong><small>Couvreur · 9 km</small></div></div>
+              </div>
+            </div>
+  </Fragment>}
+</article>

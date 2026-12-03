@@ -1,8 +1,10 @@
 ---
+import { getCollection } from 'astro:content';
 import Air from '../layouts/Air.astro';
 import Nav from '../components/air/Nav.astro';
 import Footer from '../components/air/Footer.astro';
 import AdminMock from '../components/air/AdminMock.astro';
+import BentoService from '../components/air/BentoService.astro';
 import Faq from '../components/air/Faq.astro';
 import { site } from '../data/site';
 
@@ -22,6 +24,7 @@ const jsonld = {
     { '@type': 'FAQPage', mainEntity: faq.map(({ q, r }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })) },
   ],
 };
+const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
 ---
 <Air
   title="Création de site vitrine sur mesure | zedzed"
@@ -40,7 +43,6 @@ const jsonld = {
           <p class="s-hero-p" data-hero-up>Artisan, cabinet, commerce ou PME : un site sur mesure qui explique clairement ce que vous faites, rassure vos futurs clients et leur donne envie de vous appeler. Vous le modifiez ensuite vous-même.</p>
           <div class="a-acts" data-hero-up>
             <a class="a-btn a-btn-fill" href={`https://cal.com/${site.cal}`} data-book>Réserver un appel de 20&nbsp;min</a>
-            <a class="a-btn a-btn-line" href="/realisations/">Voir les réalisations</a>
           </div>
         </div>
       </div>
@@ -124,13 +126,24 @@ const jsonld = {
       </div>
     </section>
 
-    <section class="a-section" aria-labelledby="autres-t" data-theme="light">
+    <section class="a-section s-more-sec" aria-labelledby="autres-t" data-theme="ink">
       <div class="a-wrap">
         <div class="a-sec-head"><h2 id="autres-t" class="a-h2">Et pour aller <em>plus loin</em>.</h2></div>
-        <div class="s-more">
-          <a class="s-more-c" href="/developpement-web-app/" data-rise><h3>Web apps</h3><p>Espaces clients, outils internes, tableaux de bord : l’outil qui remplace vos tableurs et vos allers-retours par email.</p><span>Découvrir</span></a>
-          <a class="s-more-c" href="/referencement-local/" data-rise><h3>Référencement local</h3><p>Être trouvé quand quelqu’un cherche votre métier dans votre ville : fiche Google, pages par ville, avis clients.</p><span>Découvrir</span></a>
-          <a class="s-more-c" href="/realisations/" data-rise><h3>Réalisations</h3><p>Sites vitrines, web apps et concepts : chaque projet part d’un métier et d’un public différents.</p><span>Voir les projets</span></a>
+        <div class="a-bento" data-bento>
+          <BentoService i={1} size="b-6" d="-1.6s" />
+          <BentoService i={3} size="b-6" d="-4.4s" />
+          <article class="b-card b-12" data-rise style="--d:-3s">
+            <h3><a href="/realisations/">Réalisations</a></h3>
+            <p>Sites vitrines, web apps et concepts : chaque projet part d’un métier et d’un public différents.</p>
+            <div class="b-vis b-work" aria-hidden="true">
+              {projets.map((p, k) => (
+                <figure style={`--i:${k}`}>
+                  <img src={p.data.image.replace('.webp', '-640.webp')} width="640" height="400" alt="" loading="lazy" decoding="async" />
+                  <figcaption>{p.data.titre}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </article>
         </div>
       </div>
     </section>
