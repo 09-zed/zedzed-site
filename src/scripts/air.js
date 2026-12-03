@@ -192,27 +192,6 @@ if (!reduce) {
       splits.forEach((sp, k) => tl.from(sp.words, { yPercent: 110, duration: 1.1, stagger: .06 }, .1 + k * .18));
       tl.from('[data-hero-up]', { y: 24, autoAlpha: 0, duration: 1, stagger: .08 }, .5);
     }
-    // Services : du croquis au site, piloté au défilement pendant que la maquette reste fixée
-    const draw = $('[data-draw]');
-    if (draw) {
-      const mk = $('[data-draw-mock]', draw), caps = $$('[data-cap]', draw);
-      const els = $$('.d-el', mk);
-      // état de départ : une feuille quadrillée vide
-      gsap.set(caps, { autoAlpha: 0 }); gsap.set(caps[0], { autoAlpha: 1 });
-      gsap.set(mk, { backgroundColor: '#ffffff', color: '#1b1b1b', '--paper': 1 });
-      gsap.set($$('.d-fin', mk), { autoAlpha: 0, y: 14 });
-      gsap.set($$('.d-sk', mk), { autoAlpha: 0, scale: .97 });
-      const tl = gsap.timeline({ scrollTrigger: { trigger: draw, start: 'top 70%', end: 'bottom bottom', scrub: .6 } });
-      tl.to($$('.d-sk', mk), { autoAlpha: 1, scale: 1, duration: .35, stagger: .12, ease: 'power2.out' }, 0)
-        .to(caps[0], { autoAlpha: 0, duration: .1 }, 1.05).to(caps[1], { autoAlpha: 1, duration: .1 }, 1.1)
-        .to(mk, { backgroundColor: '#0e0e10', color: '#ffffff', '--paper': 0, duration: .5, ease: 'power1.inOut' }, 1.1);
-      els.forEach((el, k) => {
-        tl.to($('.d-sk', el), { autoAlpha: 0, duration: .25 }, 1.3 + k * .22)
-          .to($('.d-fin', el), { autoAlpha: 1, y: 0, duration: .35, ease: 'power2.out' }, 1.35 + k * .22);
-      });
-      tl.to(caps[1], { autoAlpha: 0, duration: .1 }, 2.6).to(caps[2], { autoAlpha: 1, duration: .1 }, 2.65).to({}, { duration: .4 });
-    }
-
     // Services : les cartes s'empilent, celle du dessous recule ; chaque carte joue sa petite démo à son arrivée
     const cards = $$('[data-stack] .s-card');
     cards.forEach((card, k) => {
