@@ -1,14 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
 import Air from '../layouts/Air.astro';
 import Nav from '../components/air/Nav.astro';
 import Footer from '../components/air/Footer.astro';
 import Faq from '../components/air/Faq.astro';
-import SiteMock from '../components/air/SiteMock.astro';
+import Work from '../components/air/Work.astro';
+import DrawMock from '../components/air/DrawMock.astro';
 import { site } from '../data/site';
-
-const projets = (await getCollection('projets', ({ data }) => data.accueil)).sort((a, b) => a.data.ordre - b.data.ordre).slice(0, 2);
-const src = (img, w) => img.replace('.webp', `-${w}.webp`);
 
 const faq = [
   { q: 'Combien coûte un site vitrine ?', r: 'Chaque projet est chiffré sur mesure, selon le nombre de pages et les fonctions dont vous avez besoin. Après l’appel de 20 minutes, vous recevez un devis détaillé et fixe, sans engagement.' },
@@ -17,15 +14,6 @@ const faq = [
   { q: 'Est-ce que je peux modifier mon site moi-même ?', r: 'Oui. Les sites sont faits sur Framer : vous changez un texte, une photo ou un horaire comme dans un traitement de texte. Une heure de formation est incluse.' },
   { q: 'Vous travaillez partout en France ?', r: 'Oui. Appels en visio, maquettes partagées en ligne, validations au fil de l’eau : où que vous soyez, vous suivez le projet comme si on était dans le même bureau.' },
 ];
-
-const inclus = [
-  { t: 'Chaque page dessinée avant d’être codée', p: 'Une maquette avec vos vrais textes et vos vraies photos. Vous voyez le site avant qu’il existe, et vous validez page par page.' },
-  { t: 'Un design qui n’appartient qu’à vous', p: 'Pas de modèle acheté et recoloré. Les couleurs, la typo et la mise en page partent de votre métier et de vos clients.' },
-  { t: 'Trouvé sur Google dès la mise en ligne', p: 'Titres, descriptions, structure des pages, vitesse et données pour Google : le référencement de base est réglé, pas laissé pour plus tard.' },
-  { t: 'Un site que vous faites vivre', p: 'Fait sur Framer : vous changez un texte, une photo ou un horaire comme dans un traitement de texte. Une heure de formation est incluse.' },
-];
-
-const metiers = ['Artisans et bâtiment', 'Professions libérales', 'Commerces', 'PME et industrie', 'Startups', 'Associations'];
 
 const jsonld = {
   '@context': 'https://schema.org',
@@ -54,56 +42,70 @@ const jsonld = {
           <a class="a-btn a-btn-line" href="#realisations">Voir les réalisations</a>
         </div>
       </div>
-      <div class="s-hero-vis" aria-hidden="true" data-hero-up>
-        <div class="s-mock" data-mock-run><SiteMock /></div>
-      </div>
     </header>
 
-    <section class="a-section" aria-labelledby="inclus-t" data-theme="ink">
+    <!-- Du croquis au site : la maquette reste fixée et se compose au fil du défilement -->
+    <section class="s-draw" aria-label="Du croquis au site" data-draw data-theme="light">
+      <div class="s-draw-pin">
+        <DrawMock />
+        <p class="s-draw-cap" aria-hidden="true"><span data-cap="0">D’abord, le <em>croquis</em>.</span><span data-cap="1">Puis la <em>maquette</em>.</span><span data-cap="2">Et le site est <em>en ligne</em>.</span></p>
+      </div>
+    </section>
+
+    <section class="a-section s-stack-sec" aria-labelledby="inclus-t" data-theme="ink">
       <div class="a-wrap">
         <div class="a-sec-head"><h2 id="inclus-t" class="a-h2">Ce que vous <em>obtenez</em>.</h2></div>
-        <div class="a-bento">
-          {inclus.map((x, i) => (
-            <article class={`b-card ${i === 0 || i === 3 ? 'b-7' : 'b-5'}`} data-rise style={`--d:-${i * 2.3}s`}>
-              <h3>{x.t}</h3>
-              <p>{x.p}</p>
-            </article>
-          ))}
+        <div class="s-stack" data-stack>
+          <article class="s-card" style="--n:0" data-story>
+            <div class="s-card-t"><h3>Chaque page dessinée avant d’être codée</h3><p>Une maquette avec vos vrais textes et vos vraies photos. Vous voyez le site avant qu’il existe, et vous validez page par page.</p></div>
+            <div class="s-card-v b-vis v-review" aria-hidden="true">
+              <div class="v-page"><i class="w60"></i><i class="w90 big"></i><i class="w40"></i><i class="img"></i></div>
+              <span class="v-note n1">Plus d’air ici ?</span>
+              <span class="v-note n2">Le bouton en premier</span>
+              <span class="v-ok">Validé</span>
+            </div>
+          </article>
+          <article class="s-card" style="--n:1" data-story>
+            <div class="s-card-t"><h3>Un design qui n’appartient qu’à vous</h3><p>Pas de modèle acheté et recoloré. Les couleurs, la typo et la mise en page partent de votre métier et de vos clients.</p></div>
+            <div class="s-card-v b-vis v-brand" aria-hidden="true">
+              <div class="v-row"><span class="v-aa a1">Aa</span><span class="v-aa a2">Aa</span><span class="v-aa a3">Aa</span></div>
+              <div class="v-row v-sw"><i style="--c:#1b1b1b"></i><i style="--c:#c2532d"></i><i style="--c:#e9e1d3"></i><i style="--c:#3b5b4a"></i><i style="--c:#f5f5f5"></i></div>
+              <span class="v-pick">Votre palette</span>
+            </div>
+          </article>
+          <article class="s-card" style="--n:2" data-story>
+            <div class="s-card-t"><h3>Trouvé sur Google dès la mise en ligne</h3><p>Titres, descriptions, structure des pages, vitesse et données pour Google : le référencement de base est réglé, pas laissé pour plus tard.</p></div>
+            <div class="s-card-v b-vis b-search" aria-hidden="true">
+              <div class="b-ui b-q"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="q-text">rénovation façade Grand Est</span></div>
+              <div class="s-list">
+                <div class="b-ui b-res r-me" style="--i:2"><em><span class="old">3</span><span class="new">1</span></em><div><strong>Votre entreprise</strong><small>votre-site.fr</small></div></div>
+                <div class="b-ui b-res r-other" style="--i:0"><em><span class="old">1</span><span class="new">2</span></em><div><strong>Annuaire des artisans</strong><small>annuaire.fr</small></div></div>
+                <div class="b-ui b-res r-other" style="--i:1"><em><span class="old">2</span><span class="new">3</span></em><div><strong>Autre entreprise</strong><small>autre-site.fr</small></div></div>
+              </div>
+            </div>
+          </article>
+          <article class="s-card" style="--n:3" data-story>
+            <div class="s-card-t"><h3>Un site que vous faites vivre</h3><p>Fait sur Framer : vous changez un texte, une photo ou un horaire comme dans un traitement de texte. Une heure de formation est incluse.</p></div>
+            <div class="s-card-v b-vis s-edit" aria-hidden="true">
+              <small>Horaires</small>
+              <div class="e-row"><div class="b-ui e-field"><span class="e-old">Lun–Ven · 8h–18h</span><span class="e-new">Lun–Sam · 8h–19h</span></div><span class="e-toast">Publié</span></div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="a-section" aria-labelledby="pour-t" data-theme="light">
+    <section class="a-poster s-poster" aria-hidden="true" data-poster data-theme="cobalt">
+      <p class="a-poster-t" data-poster-t>Artisans. Cabinets. Commerces. PME. Startups.</p>
+    </section>
+    <section class="a-section s-who" aria-labelledby="pour-t" data-theme="cobalt">
       <div class="a-wrap s-split">
         <h2 id="pour-t" class="a-h2">Pour les entreprises qui veulent être prises au <em>sérieux</em>.</h2>
-        <div>
-          <p class="s-lead" data-rise>Votre site est souvent le premier contact. S’il paraît daté ou flou, le client va voir ailleurs avant même de vous appeler. On travaille avec tous les métiers, partout en France, à distance.</p>
-          <ul class="s-list" data-rise>{metiers.map((m) => <li>{m}</li>)}</ul>
-        </div>
+        <p class="s-lead">Votre site est souvent le premier contact. S’il paraît daté ou flou, le client va voir ailleurs avant même de vous appeler. Artisans, cabinets, commerces, PME, startups ou associations : on travaille avec tous les métiers, partout en France, à distance.</p>
       </div>
     </section>
 
-    <section class="a-section" id="realisations" aria-labelledby="real-t" data-theme="ink">
-      <div class="a-wrap">
-        <div class="a-sec-head a-studio-head">
-          <h2 id="real-t" class="a-h2">Chaque site part d’un <em>métier</em>.</h2>
-          <a class="a-link" href="/realisations/">Toutes les réalisations</a>
-        </div>
-        <div class="s-projs">
-          {projets.map((p, i) => (
-            <article class="a-proj" data-rise style={`--d:-${i * 3.4}s`}>
-              <div class="a-proj-img">
-                <img src={src(p.data.image, 1000)} srcset={`${src(p.data.image, 640)} 640w, ${src(p.data.image, 1000)} 1000w, ${src(p.data.image, 1400)} 1400w`} sizes="(max-width: 820px) 88vw, 560px" alt={p.data.alt} width={p.data.largeur} height={p.data.hauteur} loading="lazy" decoding="async" />
-              </div>
-              <div class="a-proj-meta">
-                <h3>{p.data.lien ? <a href={p.data.lien} target="_blank" rel="noopener">{p.data.nom}</a> : p.data.nom}</h3>
-                <span>{p.data.etiquette ?? (p.data.concept ? 'Concept' : 'Client')} · {p.data.secteur}</span>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
+    <Work id="realisations" first>Chaque site part d’un <em>métier</em>.</Work>
 
     <Faq items={faq} />
   </main>

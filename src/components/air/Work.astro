@@ -1,0 +1,27 @@
+---
+// Rangée de projets : défile à l'horizontale pendant que la section reste épinglée (ordinateur), s'empile sur mobile.
+import { getCollection } from 'astro:content';
+interface Props { id?: string; first?: boolean }
+const { id = 'projets', first = false } = Astro.props;
+const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
+const src = (img: string, w: number) => img.replace('.webp', `-${w}.webp`);
+---
+<section class:list={['a-work', { 'a-work-first': first }]} id={id} aria-labelledby={`${id}-t`} data-work data-theme="ink">
+  <div class="a-work-head">
+    <h2 id={`${id}-t`} class="a-h2"><slot /></h2>
+    <a class="a-link" href="/realisations/">Toutes les réalisations</a>
+  </div>
+  <div class="a-track" data-track>
+    {projets.map((p, i) => (
+      <article class="a-proj" style={`--d:-${(i * 1.7) % 10}s`}>
+        <div class="a-proj-img">
+          <img src={src(p.data.image, 1000)} srcset={`${src(p.data.image, 640)} 640w, ${src(p.data.image, 1000)} 1000w, ${src(p.data.image, 1400)} 1400w`} sizes="(max-width: 820px) 88vw, 46vw" alt={p.data.alt} width={p.data.largeur} height={p.data.hauteur} loading="lazy" decoding="async" data-par />
+        </div>
+        <div class="a-proj-meta">
+          <h3>{p.data.lien ? <a href={p.data.lien} target="_blank" rel="noopener">{p.data.nom}</a> : p.data.nom}</h3>
+          <span>{p.data.etiquette ?? (p.data.concept ? 'Concept' : 'Client')} · {p.data.secteur}</span>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
