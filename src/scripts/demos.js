@@ -193,6 +193,77 @@ const DEMOS = {
       .to(last, { backgroundColor: '#151c5c', borderColor: '#6a74e6', duration: .6 }, '-=.2')
       .to(badge, { autoAlpha: 1, scale: 1, duration: .5, ease: 'back.out(2)' }, '-=.3');
   },
+
+  // Référencement · audit : chaque point de départ s'affiche, puis le plan d'action
+  audit(gsap, root) {
+    const rows = [...root.querySelectorAll('[data-a-row]')], tags = rows.map((r) => r.querySelector('em')), ok = root.querySelector('[data-a-ok]');
+    const reset = () => {
+      gsap.set(rows, { autoAlpha: 0, x: -12 });
+      gsap.set(tags, { autoAlpha: 0, scale: .8 });
+      gsap.set(ok, { autoAlpha: 0, y: 10, scale: .96 });
+    };
+    reset();
+    const tl = gsap.timeline({ paused: true, defaults: { ease: E }, onStart: reset })
+      .to(rows, { autoAlpha: 1, x: 0, duration: .5, stagger: .1 }, '+=.2');
+    tags.forEach((t, k) => tl.to(t, { autoAlpha: 1, scale: 1, duration: .4, ease: 'back.out(2)' }, k ? '+=.15' : '+=.2'));
+    return tl.to(ok, { autoAlpha: 1, y: 0, scale: 1, duration: .7 }, '+=.3');
+  },
+
+  // Référencement · pages : l'arborescence du site pousse, une page par service et par ville
+  tree(gsap, root) {
+    const rootEl = root.querySelector('[data-r-root]'), trunk = root.querySelector('[data-r-trunk]'), nodes = [...root.querySelectorAll('[data-r-node]')];
+    const reset = () => {
+      gsap.set(rootEl, { autoAlpha: 0, y: 8 });
+      gsap.set(trunk, { scaleY: 0 });
+      gsap.set(nodes, { autoAlpha: 0, x: -10 });
+    };
+    reset();
+    return gsap.timeline({ paused: true, defaults: { ease: E }, onStart: reset })
+      .to(rootEl, { autoAlpha: 1, y: 0, duration: .6 }, '+=.2')
+      .to(trunk, { scaleY: 1, duration: 1.2, ease: 'power2.inOut' }, '+=.1')
+      .to(nodes, { autoAlpha: 1, x: 0, duration: .5, stagger: .25 }, '<.15');
+  },
+
+  // Référencement · fiche Google : les rubriques se cochent et la jauge monte jusqu'à 100 %
+  gbp(gsap, root) {
+    const fields = [...root.querySelectorAll('[data-g-f]')], marks = fields.map((f) => f.querySelector('b')), pct = root.querySelector('[data-g-pct]'), fill = root.querySelector('[data-g-fill]');
+    const o = { v: 40 };
+    const reset = () => {
+      o.v = 40; pct.textContent = '40';
+      gsap.set(fill, { scaleX: .4 });
+      gsap.set(marks, { scale: 0 });
+      gsap.set(fields, { borderColor: 'rgba(255,255,255,.1)' });
+    };
+    reset();
+    const tl = gsap.timeline({ paused: true, defaults: { ease: E }, onStart: reset });
+    fields.forEach((f, k) => {
+      const v = 40 + 15 * (k + 1);
+      tl.to(marks[k], { scale: 1, duration: .4, ease: 'back.out(2.2)' }, k ? '+=.25' : '+=.3')
+        .to(f, { borderColor: 'rgba(106,116,230,.6)', duration: .3 }, '<')
+        .to(fill, { scaleX: v / 100, duration: .45, ease: S }, '<')
+        .to(o, { v, duration: .45, ease: S, onUpdate: () => { pct.textContent = Math.round(o.v); } }, '<');
+    });
+    return tl;
+  },
+
+  // Référencement · avis : le message part, les étoiles se remplissent, le compteur passe à un avis de plus
+  rev(gsap, root) {
+    const sms = root.querySelector('[data-v-sms]'), stars = [...root.querySelectorAll('[data-v-star]')], n = root.querySelector('[data-v-n]');
+    const reset = () => {
+      n.textContent = '38';
+      gsap.set(sms, { autoAlpha: 0, y: 12, scale: .97 });
+      gsap.set(stars, { fill: 'rgba(255,255,255,.15)', scale: 1 });
+      gsap.set(n, { yPercent: 0, autoAlpha: 1 });
+    };
+    reset();
+    return gsap.timeline({ paused: true, defaults: { ease: E }, onStart: reset })
+      .to(sms, { autoAlpha: 1, y: 0, scale: 1, duration: .7 }, '+=.2')
+      .to(stars, { fill: '#f2b01e', scale: 1.15, duration: .25, stagger: .12, ease: 'power2.out' }, '+=.6')
+      .to(stars, { scale: 1, duration: .3, stagger: .12 }, '<.15')
+      .to(n, { yPercent: -60, autoAlpha: 0, duration: .2, ease: 'power2.in' }, '+=.1')
+      .add(() => { n.textContent = '39'; })
+      .fromTo(n, { yPercent: 60 }, { yPercent: 0, autoAlpha: 1, duration: .4 });
+  },
 };
 
 // Construit la timeline d'une démo à la demande (ses mesures dépendent de sa taille à l'écran).
