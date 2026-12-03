@@ -5,7 +5,7 @@ const { items } = Astro.props;
 ---
 <section class="a-section" id="questions" aria-labelledby="faq-t" data-theme="ink">
   <div class="a-wrap a-faq">
-    <h2 id="faq-t" class="a-h2">Vos <em>questions</em>.</h2>
+    <h2 id="faq-t" class="a-h2">Vos <em>questions</em></h2>
     <div class="a-faq-list">
       {items.map(({ q, r }) => (
         <details name="faq" data-rise>
