@@ -91,6 +91,8 @@ em{font-style:normal}
 .a-hero-h{display:flex;flex-direction:column;align-items:center;font:500 clamp(46px,7.6vw,108px)/1 var(--f-ui);letter-spacing:-.055em}
 .a-hl{display:block;padding:0 .04em}
 .a-hl .w{display:inline-block;vertical-align:baseline}
+/* Le masque de l'animation coupe au bord du mot : on lui donne de la marge pour les lettres manuscrites qui débordent (le « z » de lancez) */
+.a-hl em .w{padding:0 .14em .12em 0;margin:0 -.14em -.12em 0}
 .a-hl-c{color:var(--cobalt)}
 .a-nw{white-space:nowrap}
 .a-hero-h em{font:500 1.2em/.8 var(--f-script);letter-spacing:-.01em;word-spacing:0;color:var(--twilight)}
