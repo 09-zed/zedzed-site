@@ -193,7 +193,15 @@ if (!reduce) {
       splits.forEach((sp, k) => tl.from(sp.words, { yPercent: 110, duration: 1.1, stagger: .06 }, .1 + k * .18));
       tl.from('[data-hero-up]', { y: 24, autoAlpha: 0, duration: 1, stagger: .08 }, .5);
       // La carte en verre monte un peu après l'image
-      if ($('[data-glass]')) tl.from('[data-glass]', { y: 40, autoAlpha: 0, duration: 1.2 }, .85);
+      const glass = $('[data-glass]');
+      if (glass) {
+        tl.from(glass, { y: 40, autoAlpha: 0, duration: 1.2 }, .85);
+        // Puis la page se dessine : les barres s'étirent depuis la gauche, les blocs se posent
+        const bars = $$('.sg-bar i, .sg-bar span, .sg-nav b, .sg-nav span, .sg-h span, .sg-p span, .sg-btn', glass);
+        const blocks = $$('.sg-img, .sg-cards span', glass);
+        tl.from(bars, { scaleX: 0, transformOrigin: 'left center', duration: .7, stagger: .06 }, 1.25)
+          .from(blocks, { autoAlpha: 0, y: 14, scale: .97, duration: .8, stagger: .08 }, '-=.35');
+      }
     }
     // Services : les cartes s'empilent, celle du dessous recule ; chaque carte joue sa petite démo à son arrivée
     const cards = $$('[data-stack] .s-card');
