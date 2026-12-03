@@ -193,14 +193,30 @@ if (!reduce) {
       splits.forEach((sp, k) => tl.from(sp.words, { yPercent: 110, duration: 1.1, stagger: .06 }, .1 + k * .18));
       tl.from('[data-hero-up]', { y: 24, autoAlpha: 0, duration: 1, stagger: .08 }, .5);
       // La carte en verre monte un peu après l'image
-      // Couronne de projets : les cartes s'ouvrent en éventail depuis le haut, puis la couronne tourne lentement
+      // Couronne de projets : l'anneau se couche en perspective pendant que les cartes s'ouvrent
+      // en éventail depuis le haut, puis il tourne lentement ; un reflet glisse sur chaque carte
+      // quand elle passe face à la lumière (en haut à gauche).
       const flower = $('[data-flower]');
       if (flower) {
-        const arms = $$('[data-fl-arm]', flower);
-        tl.from(arms, { rotation: -90, duration: 1.6, ease: 'expo.inOut', stagger: .04 }, .6)
-          .from($$('[data-fl-p]', flower), { scale: .55, autoAlpha: 0, duration: 1, ease: 'expo.out', stagger: .04 }, .6);
-        const spin = gsap.to($('[data-fl-rot]', flower), { rotation: 360, duration: 120, ease: 'none', repeat: -1, paused: true });
-        tl.add(() => spin.play(), 2.2);
+        const tilt = $('[data-fl-tilt]', flower), rot = $('[data-fl-rot]', flower);
+        const arms = $$('[data-fl-arm]', flower), cards = $$('[data-fl-p]', flower);
+        gsap.set(tilt, { rotationX: 40, scale: 1.05 });
+        tl.from(tilt, { rotationX: 0, scale: .92, duration: 1.8, ease: 'expo.inOut' }, .6)
+          .from(arms, { rotation: -90, duration: 1.6, ease: 'expo.inOut', stagger: .05 }, .6)
+          .from(cards, { scale: .6, autoAlpha: 0, duration: 1, ease: 'expo.out', stagger: .05 }, .6)
+          .from($('[data-fl-bee]', flower), { y: 30, autoAlpha: 0, duration: 1.1, ease: 'expo.out' }, 1.6);
+        const spin = gsap.to(rot, { rotation: 360, duration: 90, ease: 'none', repeat: -1, paused: true });
+        tl.add(() => spin.play(), 2.3);
+        gsap.to('[data-fl-bee]', { y: -8, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+        const LIGHT = -135 * Math.PI / 180;
+        const shine = () => {
+          const r = gsap.getProperty(rot, 'rotation');
+          arms.forEach((arm, i) => {
+            const t = (gsap.getProperty(arm, 'rotation') + r) * Math.PI / 180;
+            cards[i].style.setProperty('--sh', (Math.max(0, Math.cos(t - LIGHT)) ** 6).toFixed(3));
+          });
+        };
+        ScrollTrigger.create({ trigger: flower, start: 'top bottom', end: 'bottom top', onToggle: (st) => (st.isActive ? gsap.ticker.add(shine) : gsap.ticker.remove(shine)) });
         // Au survol, la couronne ralentit pour qu'on regarde une carte
         flower.addEventListener('mouseenter', () => gsap.to(spin, { timeScale: .12, duration: .8 }));
         flower.addEventListener('mouseleave', () => gsap.to(spin, { timeScale: 1, duration: .8 }));

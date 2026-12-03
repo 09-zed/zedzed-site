@@ -1,16 +1,25 @@
 ---
-// La couronne de projets : les visuels des réalisations disposés en anneau, chaque
-// carte orientée vers l'extérieur, le centre vide. Le HTML montre la couronne ouverte
-// (sans JS ou mouvement réduit) ; air.js la fait s'ouvrir puis tourner lentement.
-const N = 12;
+// La couronne de projets : 8 écrans de réalisations en anneau, posés à plat et vus
+// en perspective, chacun avec la même petite barre de navigateur (le détail qui fait
+// série). Le HTML montre la couronne ouverte (sans JS ou mouvement réduit) ; air.js
+// l'ouvre, la fait tourner lentement et fait glisser un reflet sur chaque carte.
+import PixelBee from './PixelBee.astro';
+
+const N = 8;
 const cards = Array.from({ length: N }, (_, i) => ({ src: `/img/fleur/p${i + 1}.webp`, a: -90 + (360 / N) * i }));
 ---
 <div class="s-illus fl" aria-hidden="true" data-hero-up data-flower>
-  <div class="fl-rot" data-fl-rot>
-    {cards.map((c) => (
-      <div class="fl-arm" style={`transform:rotate(${c.a}deg)`} data-fl-arm>
-        <div class="fl-p" data-fl-p><img src={c.src} width="640" height="400" alt="" loading="eager" decoding="async" /></div>
-      </div>
-    ))}
+  <div class="fl-tilt" data-fl-tilt>
+    <div class="fl-rot" data-fl-rot>
+      {cards.map((c) => (
+        <div class="fl-arm" style={`transform:rotate(${c.a}deg)`} data-fl-arm data-a={c.a}>
+          <div class="fl-p" data-fl-p>
+            <div class="fl-bar"><i></i><i></i><i></i></div>
+            <img src={c.src} width="640" height="400" alt="" loading="eager" decoding="async" />
+          </div>
+        </div>
+      ))}
+    </div>
   </div>
+  <div class="fl-bee" data-fl-bee><PixelBee size={44} /></div>
 </div>

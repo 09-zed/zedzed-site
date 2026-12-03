@@ -539,13 +539,21 @@ html.menu-open .a-nav::before,html.menu-open .a-nav::after{display:none}
 /* Haut de page des services : texte à gauche, illustration à droite */
 .s-hero-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;align-items:center}
 .s-illus{display:grid;place-items:center;aspect-ratio:1;border-radius:var(--r-card);border:1.5px dashed rgba(27,27,27,.2);background:var(--whiteout);color:var(--muted-ink);font-size:var(--t-ui)}
-/* Illustration : la fleur de projets (pétales autour de l'abeille) */
-.fl{position:relative;display:block;border:0;background:none;overflow:visible;container-type:size}
+/* Illustration : la couronne de projets, à plat et vue en perspective */
+.fl{position:relative;display:block;border:0;background:none;overflow:visible;container-type:size;perspective:1800px;perspective-origin:50% 35%}
+.fl-tilt{position:absolute;inset:0;transform:rotateX(40deg) scale(1.05)}
 .fl-rot{position:absolute;inset:0}
 .fl-arm{position:absolute;left:50%;top:50%;width:0;height:0}
-.fl-p{position:absolute;left:13cqw;top:-10.5cqw;width:35cqw;aspect-ratio:16/10;border-radius:var(--r-card);overflow:hidden;background:var(--whiteout);border:1px solid rgba(255,255,255,.7);box-shadow:-6px 0 18px -6px rgba(20,27,110,.28),0 14px 30px -14px rgba(20,27,110,.4);transform-origin:0 50%;transition:translate 500ms var(--ease)}
-.fl-p img{display:block;width:100%;height:100%;object-fit:cover}
+.fl-p{position:absolute;left:12.5cqw;top:-11.5cqw;width:36.8cqw;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:var(--whiteout);border:1px solid rgba(255,255,255,.8);box-shadow:-6px 0 16px -8px rgba(0,0,0,.28),0 18px 30px -18px rgba(0,0,0,.35);transform-origin:0 50%;transition:translate 500ms var(--ease)}
+.fl-bar{display:flex;align-items:center;gap:3.5%;height:9%;padding-left:3%;background:#fff;border-bottom:1px solid rgba(27,27,27,.08)}
+.fl-bar i{width:1.6%;aspect-ratio:1;border-radius:50%;background:rgba(27,27,27,.2)}
+.fl-p img{display:block;width:100%;height:91%;object-fit:cover}
+/* le reflet qui glisse quand la carte passe face à la lumière */
+.fl-p::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.75) 47%,rgba(255,255,255,.15) 54%,rgba(255,255,255,0) 64%);background-size:260% 100%;background-position:calc(100% - var(--sh,0) * 100%) 0;opacity:var(--sh,0);mix-blend-mode:soft-light;pointer-events:none}
+.fl-p::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.9);pointer-events:none}
 @media (hover:hover) and (pointer:fine){.fl-p:hover{translate:2.5cqw 0}}
+.fl-bee{position:absolute;left:50%;top:50%;z-index:2;color:var(--ink);transform:translate(-50%,-100%)}
+.fl-bee svg{display:block;width:clamp(30px,10cqw,48px);height:auto;filter:drop-shadow(0 16px 8px rgba(0,0,0,.18))}
 
 /* Illustration : le lac flouté, la maquette du site sur une carte en verre */
 .s-scene{position:relative;isolation:isolate;display:block;overflow:hidden;border:0;background:#dfe3e6}
