@@ -5,6 +5,7 @@ import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 import { initBeeTirage } from './beeTirage.js';
 import { initDemos, initFeature } from './demos.js';
+import { initHeroDots } from './heroDots.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 // Sur iPhone, la barre d'adresse qui se replie change la hauteur de l'écran : on ne recalcule pas tout pour ça.
@@ -157,6 +158,10 @@ $$('.b-card, .a-proj').forEach((c) => c.addEventListener('pointermove', (e) => {
 addEventListener('scroll', () => onNavScroll(scrollY), { passive: true });
 onNavScroll(scrollY);
 
+// Haut de page des services : champ de points tramés
+const dots = $('[data-dots]');
+if (dots) initHeroDots(dots, { gsap, animate: !reduce });
+
 if (!reduce) {
   /* Défilement doux, synchronisé avec ScrollTrigger */
   const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
@@ -192,6 +197,8 @@ if (!reduce) {
       const tl = gsap.timeline({ defaults: { ease: EASE } });
       splits.forEach((sp, k) => tl.from(sp.words, { yPercent: 110, duration: 1.1, stagger: .06 }, .1 + k * .18));
       tl.from('[data-hero-up]', { y: 24, autoAlpha: 0, duration: 1, stagger: .08 }, .5);
+      // L'écran d'administration monte depuis le bas
+      if ($('[data-app]')) tl.from('[data-win]', { y: 80, autoAlpha: 0, duration: 1.4 }, .7);
     }
     // Services : les cartes s'empilent, celle du dessous recule ; chaque carte joue sa petite démo à son arrivée
     const cards = $$('[data-stack] .s-card');

@@ -2,6 +2,7 @@
 import Air from '../layouts/Air.astro';
 import Nav from '../components/air/Nav.astro';
 import Footer from '../components/air/Footer.astro';
+import AdminMock from '../components/air/AdminMock.astro';
 import Faq from '../components/air/Faq.astro';
 import { site } from '../data/site';
 
@@ -29,6 +30,7 @@ const jsonld = {
   <Nav />
   <main id="contenu">
     <header class="s-hero" id="top" data-theme="light">
+      <canvas class="s-dots" aria-hidden="true" data-dots></canvas>
       <div class="a-wrap s-hero-grid">
         <div class="s-hero-in">
           <h1 class="a-hero-h s-hero-h">
@@ -42,9 +44,9 @@ const jsonld = {
             <a class="a-btn a-btn-line" href="/realisations/">Voir les réalisations</a>
           </div>
         </div>
-        <!-- Illustration à venir -->
-        <div class="s-illus" aria-hidden="true" data-hero-up><span>Illustration à venir</span></div>
       </div>
+      <!-- L'écran d'administration : le client modifie son site lui-même -->
+      <AdminMock />
     </header>
 
     <section class="a-section s-feat-sec" aria-labelledby="inclus-t" data-theme="ink">

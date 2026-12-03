@@ -1,0 +1,63 @@
+---
+// Haut de page « site vitrine » : l'écran d'administration où le client modifie
+// son site lui-même. Décoratif (aria-hidden). Les valeurs des champs sont des
+// barres : l'interface reste générique, seuls les libellés sont écrits.
+import PixelBee from './PixelBee.astro';
+
+const nav = [
+  { t: 'Contenu', items: [['Pages', 'page', true], ['Réalisations', 'grid'], ['Avis clients', 'star'], ['Horaires', 'clock'], ['Photos', 'image']] },
+  { t: 'Réglages', items: [['Coordonnées', 'pin'], ['Référencement', 'search']] },
+];
+const icons: Record<string, string> = {
+  page: 'M4 2.5h5l3 3v8H4z M9 2.5v3h3',
+  grid: 'M3 3h4v4H3z M9 3h4v4H9z M3 9h4v4H3z M9 9h4v4H9z',
+  star: 'M8 2.5l1.7 3.5 3.8.5-2.8 2.6.7 3.8L8 11.1 4.6 12.9l.7-3.8L2.5 6.5l3.8-.5z',
+  clock: 'M8 2.5a5.5 5.5 0 1 0 0 11a5.5 5.5 0 1 0 0-11z M8 5v3.2l2.2 1.4',
+  image: 'M2.5 3.5h11v9h-11z M2.5 10.5l3-3 3 3 2-2 3 3',
+  pin: 'M8 14s4.5-4.3 4.5-7.5a4.5 4.5 0 0 0-9 0C3.5 9.7 8 14 8 14z M8 5a1.5 1.5 0 1 0 0 3a1.5 1.5 0 1 0 0-3z',
+  search: 'M7 2.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0-9z M10.3 10.3l3.2 3.2',
+};
+---
+<div class="s-app" aria-hidden="true" data-app>
+  <div class="s-win" data-win>
+    <aside class="aw-side">
+      <div class="aw-brand"><PixelBee size={16} /><span>Votre site</span></div>
+      {nav.map((g) => (
+        <div class="aw-group">
+          <p class="aw-gt">{g.t}</p>
+          {g.items.map(([label, ic, on]) => (
+            <span class={`aw-item${on ? ' is-on' : ''}`}>
+              <svg viewBox="0 0 16 16"><path d={icons[ic as string]} /></svg>{label}
+            </span>
+          ))}
+        </div>
+      ))}
+    </aside>
+    <div class="aw-main">
+      <div class="aw-top">
+        <span class="aw-crumb">Pages <i>/</i> <b>Accueil</b></span>
+        <span class="aw-acts"><span class="aw-ghost">Aperçu</span><span class="aw-pub" data-pub>Publier</span></span>
+      </div>
+      <div class="aw-body">
+        <div class="aw-form">
+          <p class="aw-h">Accueil</p>
+          <p class="aw-sub">Modifié il y a 2 minutes</p>
+          <label class="aw-f"><span>Titre principal</span><span class="aw-in" data-field><i style="width:72%"></i></span></label>
+          <label class="aw-f"><span>Texte d’introduction</span><span class="aw-in aw-ta"><i style="width:92%"></i><i style="width:84%"></i><i style="width:46%"></i></span></label>
+          <label class="aw-f"><span>Photo de couverture</span><span class="aw-ph"><span class="aw-thumb"></span><span class="aw-ph-t"><i style="width:60%"></i><i style="width:36%"></i></span></span></label>
+          <label class="aw-f"><span>Réalisations mises en avant</span><span class="aw-cards"><span></span><span></span><span></span></span></label>
+        </div>
+        <div class="aw-prev">
+          <p class="aw-gt">Aperçu</p>
+          <div class="aw-site">
+            <span class="aw-s-bar"></span>
+            <span class="aw-s-h" style="width:78%"></span><span class="aw-s-h" style="width:52%"></span>
+            <span class="aw-s-p" style="width:88%"></span><span class="aw-s-p" style="width:64%"></span>
+            <span class="aw-s-btn"></span>
+            <span class="aw-s-img"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
