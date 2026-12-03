@@ -174,26 +174,33 @@ if (!reduce) {
     /* 1. Hero : après l'intro de l'abeille, les mots montent depuis leur ligne et les projets s'ouvrent en éventail */
     const splits = $$('[data-split]').map((el) => SplitText.create(el, { type: 'words', wordsClass: 'w', mask: 'words' }));
     const fan = $$('.a-fan-c');
-    // Le titre et l'éventail arrivent quand l'abeille a rejoint la barre
-    const reveal = gsap.timeline({ defaults: { ease: EASE }, scrollTrigger: { trigger: '[data-hero-in]', start: 'top 82%', once: true } });
-    reveal
-      .from(splits[0].words, { yPercent: 110, duration: 1.1, stagger: .07 }, 0)
-      .from(splits[1].words, { yPercent: 110, duration: 1.1, stagger: .07 }, .2)
-      .from(fan, { y: 220, autoAlpha: 0, duration: 1.4, stagger: .1, ease: 'expo.out' }, .35);
-
-    // Puis l'éventail s'ouvre et remonte au fil du défilement
-    const fanST = { trigger: '[data-fan]', start: 'top 60%', end: 'bottom top', scrub: true };
-    gsap.to(fan[0], { rotate: -16, xPercent: -150, yPercent: -18, ease: 'none', scrollTrigger: fanST });
-    gsap.to(fan[2], { rotate: 16, xPercent: 50, yPercent: -18, ease: 'none', scrollTrigger: fanST });
-    gsap.to(fan[1], { yPercent: -40, scale: 1.08, ease: 'none', scrollTrigger: fanST });
+    if ($('[data-intro]')) {
+      // Accueil : le titre et l'éventail arrivent quand l'abeille a rejoint la barre
+      const reveal = gsap.timeline({ defaults: { ease: EASE }, scrollTrigger: { trigger: '[data-hero-in]', start: 'top 82%', once: true } });
+      reveal
+        .from(splits[0].words, { yPercent: 110, duration: 1.1, stagger: .07 }, 0)
+        .from(splits[1].words, { yPercent: 110, duration: 1.1, stagger: .07 }, .2)
+        .from(fan, { y: 220, autoAlpha: 0, duration: 1.4, stagger: .1, ease: 'expo.out' }, .35);
+      // Puis l'éventail s'ouvre et remonte au fil du défilement
+      const fanST = { trigger: '[data-fan]', start: 'top 60%', end: 'bottom top', scrub: true };
+      gsap.to(fan[0], { rotate: -16, xPercent: -150, yPercent: -18, ease: 'none', scrollTrigger: fanST });
+      gsap.to(fan[2], { rotate: 16, xPercent: 50, yPercent: -18, ease: 'none', scrollTrigger: fanST });
+      gsap.to(fan[1], { yPercent: -40, scale: 1.08, ease: 'none', scrollTrigger: fanST });
+    } else if (splits.length) {
+      // Autres pages : le titre monte dès le chargement, puis le reste du haut de page
+      const tl = gsap.timeline({ defaults: { ease: EASE } });
+      splits.forEach((sp, k) => tl.from(sp.words, { yPercent: 110, duration: 1.1, stagger: .06 }, .1 + k * .18));
+      tl.from('[data-hero-up]', { y: 24, autoAlpha: 0, duration: 1, stagger: .08 }, .5);
+    }
+    // Maquette du haut de page des services : elle se compose une fois chargée
+    $$('[data-mock-run]').forEach((m) => { m.classList.add('is-armed'); setTimeout(() => m.classList.add('is-run'), 700); });
 
     /* 2. Manifeste : les mots s'allument un à un au fil du défilement */
-    const words = SplitText.create('[data-words]', { type: 'words', wordsClass: 'w' });
-    gsap.to(words.words, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: '[data-words]', start: 'top 80%', end: 'bottom 45%', scrub: true } });
+    if ($('[data-words]')) gsap.to(SplitText.create('[data-words]', { type: 'words', wordsClass: 'w' }).words, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: '[data-words]', start: 'top 80%', end: 'bottom 45%', scrub: true } });
 
     /* 3. Projets : la rangée défile à l'horizontale pendant que la section reste épinglée (ordinateur) */
     const mm = gsap.matchMedia();
-    mm.add('(min-width: 821px)', () => {
+    if ($('[data-track]')) mm.add('(min-width: 821px)', () => {
       const track = $('[data-track]');
       const dist = () => track.scrollWidth - innerWidth;
       const slide = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '[data-work]', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .6, invalidateOnRefresh: true } });
@@ -204,7 +211,7 @@ if (!reduce) {
     });
 
     /* 4. Affiche : le texte géant traverse l'écran, le ciel s'éclaircit derrière */
-    gsap.fromTo('[data-poster-t]', { xPercent: 30 }, { xPercent: -55, ease: 'none', scrollTrigger: { trigger: '[data-poster]', start: 'top bottom', end: 'bottom top', scrub: true } });
+    if ($('[data-poster]')) gsap.fromTo('[data-poster-t]', { xPercent: 30 }, { xPercent: -55, ease: 'none', scrollTrigger: { trigger: '[data-poster]', start: 'top bottom', end: 'bottom top', scrub: true } });
 
     /* 5. Cartes, articles, questions : montée douce en cascade */
     ScrollTrigger.batch('[data-rise]', { start: 'top 88%', once: true, onEnter: (els) => gsap.from(els, { y: 40, autoAlpha: 0, duration: 1, stagger: .08, ease: EASE }) });

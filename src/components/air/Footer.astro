@@ -1,0 +1,44 @@
+---
+import PixelBee from './PixelBee.astro';
+import { site } from '../../data/site';
+---
+<footer class="a-foot" id="reserver">
+  <div class="f-scene" data-scene data-theme="ink">
+    <div class="f-media" data-scene-img data-bee3d>
+      <img class="f-img" src="/img/footer-lac.webp" srcset="/img/footer-lac-1000.webp 1200w, /img/footer-lac.webp 3200w" sizes="100vw" alt="" width="3200" height="1600" loading="lazy" />
+    </div>
+  </div>
+  <div class="f-bottom" data-theme="ink">
+  <div class="a-wrap f-cta" data-foot-cta>
+    <div>
+      <h2 class="a-h2">Parlons de votre <em>projet</em>.</h2>
+    </div>
+    <div class="f-cta-r">
+      <p>Un appel de 20&nbsp;minutes, sans engagement. Vous repartez avec un avis clair, même si ce n’est pas nous.</p>
+      <div class="a-acts">
+        <a class="a-btn a-btn-fill" href={`https://cal.com/${site.cal}`} data-book>Réserver un appel de 20&nbsp;min</a>
+        <a class="a-btn a-btn-ghost" href={`mailto:${site.email}`}>Écrire un email</a>
+      </div>
+    </div>
+  </div>
+  <div class="a-wrap f-main">
+    <div class="f-brand">
+      <a class="f-logo" href="/" aria-label="zedzed, accueil"><PixelBee size={22} /><span>zedzed</span></a>
+      <a class="f-mail" href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
+    <nav class="f-col" aria-label="Navigation">
+      <p>Navigation</p>
+      <a href="/realisations/">Projets</a><a href="/#studio">Services</a><a href="/blog/">Blog</a><a href="/#questions">Questions</a>
+    </nav>
+    <nav class="f-col" aria-label="Services">
+      <p>Services</p>
+      <a href="/creation-site-vitrine/">Sites vitrines</a><a href="/developpement-web-app/">Web apps</a><a href="/referencement-local/">Référencement local</a>
+    </nav>
+    <div class="f-col">
+      <p>Informations</p>
+      <a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a><a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a><a href={site.x} target="_blank" rel="noopener">X</a>
+    </div>
+  </div>
+  <div class="a-wrap f-bar"><p>© {new Date().getFullYear()} zedzed</p><p><a href="#top">Haut de page</a></p></div>
+  </div>
+</footer>
