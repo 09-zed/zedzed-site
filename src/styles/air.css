@@ -452,7 +452,7 @@ html.menu-open .a-nav::before,html.menu-open .a-nav::after{display:none}
 .s-hero-in{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
 .s-tag{margin:0 0 20px;padding:5px 10px;border-radius:var(--r-in);background:var(--ink);color:var(--haze);font-size:var(--t-cap)}
 .s-hero-h{align-items:flex-start;font-size:var(--t-h2);line-height:1;letter-spacing:-.035em}
-.s-hero-p{margin:24px 0 0;max-width:46ch;font-size:var(--t-sub);line-height:1.45;color:var(--muted)}
+.s-hero-p{margin:20px 0 0;max-width:48ch;font-size:var(--t-body);line-height:1.5;font-weight:400;color:var(--muted)}
 .s-hero .a-acts{justify-content:flex-start;margin-top:32px}
 .s-shot{position:relative;margin-top:clamp(48px,7vh,80px);border-radius:var(--r-card);overflow:hidden;border:1px solid var(--line-ink);background:var(--whiteout)}
 .s-shot img{display:block;width:100%;height:auto}
@@ -583,12 +583,13 @@ html.menu-open .a-nav::before,html.menu-open .a-nav::after{display:none}
 .dm-search{display:flex;flex-direction:column;justify-content:center;gap:14px}
 .dm-q{display:flex;align-items:center;gap:10px;height:42px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.85)}
 .dm-res-list{display:grid;row-gap:8px}
-.dm-res{display:flex;align-items:center;gap:14px;height:56px;padding:0 14px;border-radius:var(--r-btn);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12)}
+.dm-res{display:flex;align-items:center;gap:14px;height:56px;padding:0 14px;border-radius:var(--r-btn);background:#141416;border:1px solid #2a2a2e}
 .dm-res em{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.12);font-style:normal;font-size:var(--t-cap);font-variant-numeric:tabular-nums;overflow:hidden}
 .dm-res strong{display:block;font-weight:500}
 .dm-res small{color:rgba(255,255,255,.6);font-size:var(--t-cap)}
 .dm-res:not(.dm-you) strong{font-weight:400;color:rgba(255,255,255,.75)}
-.dm-you{background:rgba(40,54,217,.3);border-color:rgba(140,149,255,.6)}
+.dm-you{position:relative;z-index:2;background:#151c5c;border-color:#6a74e6}
+.dm-res em span{display:block}
 .dm-you em{background:var(--cobalt)}
 /* Modification */
 .dm-edit{display:flex;flex-direction:column;justify-content:center;gap:16px}

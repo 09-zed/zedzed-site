@@ -50,7 +50,7 @@ const DEMOS = {
     gsap.set(tiles, { autoAlpha: 0, y: 12 });
     gsap.set(sws, { scale: 0 });
     gsap.set(pick, { '--ring': 0 });
-    const tl = gsap.timeline({ paused: true, defaults: { ease: E } })
+    const tl = gsap.timeline({ paused: true, defaults: { ease: E }, onStart: () => { title.style.fontFamily = 'system-ui, sans-serif'; } })
       .to(tiles, { autoAlpha: 1, y: 0, duration: .7, stagger: .08 })
       .to(sel, { autoAlpha: 1, duration: .3 }, '-=.2');
     [0, 2, 1].forEach((i, k) => {
@@ -67,31 +67,46 @@ const DEMOS = {
   search(gsap, root) {
     const $ = (s) => root.querySelector(s);
     const q = $('[data-s-q]'), you = $('[data-s-you]'), others = [...root.querySelectorAll('[data-s-other]')];
-    const rows = [you, ...others], step = you.offsetHeight + parseFloat(getComputedStyle($('[data-s-list]')).rowGap || 8);
-    const text = q.textContent, nums = rows.map((r) => r.querySelector('em'));
-    gsap.set(q, { textContent: '' });
-    gsap.set(rows, { autoAlpha: 0 });
-    gsap.set(you, { y: step * 2 }); gsap.set(others, { y: -step });
-    gsap.set(you, { backgroundColor: 'rgba(255,255,255,.04)', borderColor: 'rgba(255,255,255,.12)' });
-    nums[0].textContent = '3'; nums[1].textContent = '1'; nums[2].textContent = '2';
-    const swap = (el, v) => gsap.timeline().to(el, { yPercent: -60, autoAlpha: 0, duration: .2, ease: 'power2.in' }).add(() => { el.textContent = v; }).fromTo(el, { yPercent: 60 }, { yPercent: 0, autoAlpha: 1, duration: .35, ease: E });
-    return gsap.timeline({ paused: true, defaults: { ease: E } })
+    const rows = [you, ...others], list = $('[data-s-list]');
+    const step = () => you.offsetHeight + (parseFloat(getComputedStyle(list).rowGap) || 8);
+    const text = q.textContent;
+    // les chiffres (et non la pastille) changent : un span dans chaque pastille
+    const digits = rows.map((r) => r.querySelector('em span'));
+    const start = ['3', '1', '2'], end = ['1', '2', '3'];
+    // état de départ, remis à chaque lecture (les textes changés pendant l'histoire ne se rembobinent pas seuls)
+    const reset = () => {
+      q.textContent = '';
+      digits.forEach((d, i) => { d.textContent = start[i]; gsap.set(d, { yPercent: 0, autoAlpha: 1 }); });
+      gsap.set(rows, { autoAlpha: 0 });
+      gsap.set(you, { y: step() * 2, backgroundColor: '#141416', borderColor: '#2a2a2e' });
+      gsap.set(others, { y: -step() });
+    };
+    reset();
+    const swap = (el, v) => gsap.timeline()
+      .to(el, { yPercent: -110, autoAlpha: 0, duration: .2, ease: 'power2.in' })
+      .add(() => { el.textContent = v; })
+      .fromTo(el, { yPercent: 110 }, { yPercent: 0, autoAlpha: 1, duration: .35, ease: E });
+    return gsap.timeline({ paused: true, defaults: { ease: E }, onStart: reset })
       .add(typeIn(gsap, q, text, 1.1))
       .to([others[0], others[1], you], { autoAlpha: 1, duration: .5, stagger: .1 }, '+=.15')
-      .to(you, { y: 0, duration: 1.1, ease: S }, '+=.5')
-      .to(others, { y: 0, duration: 1.1, ease: S }, '<')
-      .to(you, { backgroundColor: 'rgba(40,54,217,.3)', borderColor: 'rgba(140,149,255,.6)', duration: .6 }, '<.4')
-      .add(swap(nums[0], '1'), '<').add(swap(nums[1], '2'), '<').add(swap(nums[2], '3'), '<');
+      .addLabel('climb', '+=.5')
+      .to(you, { y: 0, duration: 1.1, ease: S }, 'climb')
+      .to(others, { y: 0, duration: 1.1, ease: S }, 'climb')
+      .to(you, { backgroundColor: '#151c5c', borderColor: '#6a74e6', duration: .6 }, 'climb')
+      .add(swap(digits[0], end[0]), 'climb+=.45').add(swap(digits[1], end[1]), 'climb+=.45').add(swap(digits[2], end[2]), 'climb+=.45');
   },
 
   edit(gsap, root) {
     const $ = (s) => root.querySelector(s);
     const txt = $('[data-e-text]'), selbg = $('[data-e-sel]'), pub = $('[data-e-pub]'), label = $('[data-e-publabel]'), live = $('[data-e-live]');
     const to = txt.textContent, from = 'Lun–Ven · 8h–18h';
-    txt.textContent = from; live.textContent = from; label.textContent = 'Publier';
-    gsap.set(selbg, { scaleX: 0 });
-    gsap.set(pub, { backgroundColor: 'rgba(255,255,255,0)', borderColor: 'rgba(255,255,255,.4)' });
-    return gsap.timeline({ paused: true, defaults: { ease: E } })
+    const reset = () => {
+      txt.textContent = from; live.textContent = from; label.textContent = 'Publier';
+      gsap.set(selbg, { scaleX: 0, autoAlpha: 1 });
+      gsap.set(pub, { backgroundColor: 'rgba(255,255,255,0)', borderColor: 'rgba(255,255,255,.4)' });
+    };
+    reset();
+    return gsap.timeline({ paused: true, defaults: { ease: E }, onStart: reset })
       .to(selbg, { scaleX: 1, duration: .6, ease: S }, '+=.3')
       .to(selbg, { autoAlpha: 0, duration: .15 }, '+=.3')
       .add(type(gsap, txt, from, to, 1.6), '<')
