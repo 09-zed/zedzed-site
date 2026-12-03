@@ -1,141 +1,148 @@
 ---
-import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.astro';
-import EdgeBlur from '../components/EdgeBlur.astro';
-import Methode from '../components/Methode.astro';
-import Contact from '../components/Contact.astro';
-import Footer from '../components/Footer.astro';
-import Cursor from '../components/Cursor.astro';
+import Air from '../layouts/Air.astro';
+import Nav from '../components/air/Nav.astro';
+import Footer from '../components/air/Footer.astro';
+import DashMock from '../components/air/DashMock.astro';
+import Faq from '../components/air/Faq.astro';
 import { site } from '../data/site';
 
 const faq = [
-  {
-    q: 'Combien coûte une web app ?',
-    r: 'Ça dépend du nombre d’écrans, d’utilisateurs et d’outils à connecter. L’atelier de cadrage sert justement à le chiffrer : vous recevez ensuite un devis détaillé et fixe, découpé par étapes.',
-  },
-  {
-    q: 'Pourquoi pas un logiciel du marché ?',
-    r: 'S’il existe un logiciel qui fait exactement ce qu’il vous faut, on vous le dira. Le sur-mesure vaut le coup quand vous adaptez votre façon de travailler à l’outil, et pas l’inverse, ou quand vous payez trois abonnements pour couvrir un seul besoin.',
-  },
-  {
-    q: 'Est-ce que je vois l’outil avant qu’il soit développé ?',
-    r: 'Oui. Après le cadrage, vous recevez un prototype cliquable : vous naviguez dans les écrans comme dans l’outil final, vous le montrez à votre équipe, et on corrige avant d’écrire une ligne de code.',
-  },
-  {
-    q: 'Et si mon besoin évolue ?',
-    r: 'C’est prévu. L’outil est construit par étapes, en commençant par ce qui vous fait gagner le plus de temps. On ajoute la suite quand la première partie tourne.',
-  },
-  {
-    q: 'Vous travaillez partout en France ?',
-    r: 'Oui. Atelier en visio, prototype partagé en ligne, points d’étape réguliers : où que soit votre équipe, vous suivez le projet comme si on était dans le même bureau.',
-  },
-];
-
-const signes = ['Un Excel partagé que tout le monde modifie', 'Des relances envoyées à la main', 'Les mêmes infos saisies dans trois outils', 'Des clients qui appellent pour savoir où en est leur dossier'];
-
-const etapes = [
-  { titre: 'L’atelier de cadrage', texte: 'On observe comment vous travaillez et on liste ce que l’outil doit faire en premier. Devis par étapes.' },
-  { titre: 'Le prototype cliquable', icone: 'M0 0h12v1h-12zM0 1h1v1h-1zM11 1h1v1h-1zM0 2h1v1h-1zM2 2h7v1h-7zM11 2h1v1h-1zM0 3h1v1h-1zM11 3h1v1h-1zM0 4h1v1h-1zM2 4h4v1h-4zM11 4h1v1h-1zM0 5h1v1h-1zM2 5h4v1h-4zM7 5h1v1h-1zM11 5h1v1h-1zM0 6h1v1h-1zM7 6h2v1h-2zM11 6h1v1h-1zM0 7h1v1h-1zM7 7h3v1h-3zM11 7h1v1h-1zM0 8h1v1h-1zM7 8h4v1h-4zM0 9h1v1h-1zM7 9h5v1h-5zM0 10h8v1h-8zM9 10h2v1h-2zM9 11h1v1h-1z', texte: 'Tous les écrans, navigables comme l’outil final. Vous testez avec votre équipe avant le code.' },
-  { titre: 'Le développement', texte: 'Par étapes courtes, sur une version de test que vous utilisez au fil de l’eau.' },
-  { titre: 'La mise en service', texte: 'Hébergement, accès de votre équipe, prise en main. Puis maintenance et évolutions.' },
+  { q: 'Combien coûte une web app ?', r: 'Ça dépend du nombre d’écrans, d’utilisateurs et d’outils à connecter. L’atelier de cadrage sert justement à le chiffrer : vous recevez ensuite un devis détaillé et fixe, découpé par étapes.' },
+  { q: 'Pourquoi pas un logiciel du marché ?', r: 'S’il existe un logiciel qui fait exactement ce qu’il vous faut, on vous le dira. Le sur-mesure vaut le coup quand vous adaptez votre façon de travailler à l’outil, et pas l’inverse, ou quand vous payez trois abonnements pour couvrir un seul besoin.' },
+  { q: 'Est-ce que je vois l’outil avant qu’il soit développé ?', r: 'Oui. Après le cadrage, vous recevez un prototype cliquable : vous naviguez dans les écrans comme dans l’outil final, vous le montrez à votre équipe, et on corrige avant d’écrire une ligne de code.' },
+  { q: 'Et si mon besoin évolue ?', r: 'C’est prévu. L’outil est construit par étapes, en commençant par ce qui vous fait gagner le plus de temps. On ajoute la suite quand la première partie tourne.' },
+  { q: 'Vous travaillez partout en France ?', r: 'Oui. Atelier en visio, prototype partagé en ligne, points d’étape réguliers : où que soit votre équipe, vous suivez le projet comme si on était dans le même bureau.' },
 ];
 
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'Service',
-      name: 'Développement de web app sur mesure',
-      serviceType: 'Développement d’application web',
-      provider: { '@id': `${site.url}/#zedzed` },
-      areaServed: { '@type': 'Country', name: 'France' },
-      url: `${site.url}/developpement-web-app/`,
-    },
-    {
-      '@type': 'FAQPage',
-      mainEntity: faq.map(({ q, r }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })),
-    },
+    { '@type': 'Service', name: 'Développement de web app sur mesure', serviceType: 'Développement d’application web', provider: { '@id': `${site.url}/#zedzed` }, areaServed: { '@type': 'Country', name: 'France' }, url: `${site.url}/developpement-web-app/` },
+    { '@type': 'FAQPage', mainEntity: faq.map(({ q, r }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })) },
   ],
 };
-const fr = (t) => t.replace(/ ([?:!;])/g, ' $1');
+const check = '<svg viewBox="0 0 16 16" width="12" height="12"><path d="m4 8.5 2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
-<Base
+<Air
   title="Développement de web app sur mesure | zedzed"
   description="Espace client, outil interne, tableau de bord : une web app sur mesure qui remplace vos tableurs et vos allers-retours par email. Cadrage, prototype cliquable, développement et maintenance. Partout en France."
 >
   <Nav />
-  <EdgeBlur />
   <main id="contenu">
-    <section class="section lp-hero grid-bg" data-reveal>
-      <div class="wrap">
-        <p class="lp-kicker" data-up>Développement de web app</p>
-        <h1><span class="mask"><span>Vos tableurs deviennent un outil.</span></span><span class="mask lp-echo"><span>Taillé pour votre équipe.</span></span></h1>
-        <div class="lp-hero-foot">
-          <p data-up style="--i:1">Espace client, outil interne, tableau de bord&#8239;: on conçoit l’application qui remplace vos fichiers partagés, vos copier-coller et vos allers-retours par email. Vous la voyez fonctionner avant qu’on la code.</p>
-          <div class="lp-ctas" data-up style="--i:2">
-            <a class="btn on-light" href="#reserver"><span class="t"><span>Réserver un appel de 20&nbsp;min</span><span aria-hidden="true">Réserver un appel de 20&nbsp;min</span></span></a>
-            <a class="lp-link" href="#deroule">Voir comment ça se passe</a>
+    <header class="s-hero" id="top" data-theme="light">
+      <div class="a-wrap s-hero-grid">
+        <div class="s-hero-in">
+          <h1 class="a-hero-h s-hero-h">
+            <span class="sr-only">Développement de web app sur mesure : vos tableurs deviennent un outil.</span>
+            <span class="a-hl" aria-hidden="true" data-split>Vos tableurs</span>
+            <span class="a-hl" aria-hidden="true" data-split>deviennent un <em>outil</em>.</span>
+          </h1>
+          <p class="s-hero-p" data-hero-up>Espace client, outil interne, tableau de bord : on conçoit l’application qui remplace vos fichiers partagés, vos copier-coller et vos allers-retours par email. Vous la voyez fonctionner avant qu’on la code.</p>
+          <div class="a-acts" data-hero-up>
+            <a class="a-btn a-btn-fill" href={`https://cal.com/${site.cal}`} data-book>Réserver un appel de 20&nbsp;min</a>
+          </div>
+        </div>
+      </div>
+      <!-- Le tableau de bord d'un outil sur mesure -->
+      <DashMock />
+    </header>
+
+    <section class="a-section s-feat-sec" aria-labelledby="inclus-t" data-theme="ink">
+      <div class="a-wrap">
+        <div class="a-sec-head"><h2 id="inclus-t" class="a-h2">Ce que vous <em>obtenez</em>.</h2></div>
+        <div class="s-feat" data-feat>
+          <div class="s-feat-vis" aria-hidden="true"><div class="s-feat-box" data-feat-box></div></div>
+          <div class="s-feat-steps">
+            <div class="s-step" data-feat-step="0">
+              <div class="s-step-t"><h3>On part de votre façon de travailler</h3><p>Un atelier pour observer comment votre équipe travaille et décider ce que l’outil fait en premier. Le devis est découpé par étapes.</p></div>
+              <div class="s-step-v">
+                <div class="dm dm-plan" aria-hidden="true" data-demo="plan">
+                  <div class="dp-cols">
+                    <p class="dp-head" data-p-head>Étape 1 · en premier</p>
+                    <p class="dp-head" data-p-head>Étape 2 · ensuite</p>
+                  </div>
+                  <div class="dp-grid" data-p-grid>
+                    <span class="dp-item" data-p-item style="grid-area:1/1"><b></b>Suivi des dossiers</span>
+                    <span class="dp-item" data-p-item style="grid-area:2/1"><b></b>Relances clients</span>
+                    <span class="dp-item" data-p-item style="grid-area:1/2"><b></b>Espace client</span>
+                    <span class="dp-item" data-p-item style="grid-area:2/2"><b></b>Tableau de bord</span>
+                  </div>
+                  <div class="dm-ok dp-ok" data-p-ok><Fragment set:html={check} /><span>Devis par étapes</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="s-step" data-feat-step="1">
+              <div class="s-step-t"><h3>Un prototype cliquable avant le code</h3><p>Tous les écrans, navigables comme l’outil final. Vous le testez avec votre équipe, et on corrige avant d’écrire une ligne de code.</p></div>
+              <div class="s-step-v">
+                <div class="dm dm-proto" aria-hidden="true" data-demo="proto">
+                  <div class="dm-win">
+                    <div class="dm-bar"><i></i><i></i><i></i><span>Prototype · Dossiers</span></div>
+                    <div class="dq-view" data-q-view>
+                      <div class="dq-screen dq-list" data-q-list>
+                        <span class="dq-row"><i style="width:46%"></i><em>En cours</em></span>
+                        <span class="dq-row" data-q-target><i style="width:58%"></i><em>À valider</em></span>
+                        <span class="dq-row"><i style="width:40%"></i><em>Terminé</em></span>
+                        <span class="dq-row"><i style="width:52%"></i><em>En cours</em></span>
+                      </div>
+                      <div class="dq-screen dq-detail" data-q-detail>
+                        <p class="dq-h">Dossier 0142</p>
+                        <span class="dq-pill">À valider</span>
+                        <span class="dm-l w80"></span><span class="dm-l w60"></span>
+                        <span class="dm-btn">Valider le dossier</span>
+                      </div>
+                    </div>
+                  </div>
+                  <svg class="dm-cursor" viewBox="0 0 16 20" width="18" height="22"><path d="M1 1v15l4-3.5 3 6 2.5-1-3-6H13z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+            </div>
+            <div class="s-step" data-feat-step="2">
+              <div class="s-step-t"><h3>Vos clients suivent leur dossier</h3><p>Un espace client où ils voient où en est leur demande, déposent leurs documents et reçoivent les mises à jour, sans avoir à vous appeler.</p></div>
+              <div class="s-step-v">
+                <div class="dm dm-track" aria-hidden="true" data-demo="track">
+                  <p class="dt-h">Votre dossier</p>
+                  <ol class="dt-steps" data-t-steps>
+                    <li data-t-step><b></b><span>Reçu</span></li>
+                    <li data-t-step><b></b><span>En traitement</span></li>
+                    <li data-t-step><b></b><span>Prêt</span></li>
+                  </ol>
+                  <span class="dt-line"><i data-t-fill></i></span>
+                  <div class="dt-note" data-t-note><b><Fragment set:html={check} /></b><div><strong>Votre dossier est prêt</strong><small>Vous pouvez le télécharger dans votre espace.</small></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="s-step" data-feat-step="3">
+              <div class="s-step-t"><h3>Un outil qui grandit avec vous</h3><p>Hébergement, accès de votre équipe et maintenance compris. On ajoute la suite quand la première partie tourne.</p></div>
+              <div class="s-step-v">
+                <div class="dm dm-log" aria-hidden="true" data-demo="log">
+                  <p class="dt-h">Versions</p>
+                  <div class="dl-list">
+                    <div class="dl-item" data-l-item><b></b><div><strong>Mise en service</strong><small>Suivi des dossiers et relances</small></div></div>
+                    <div class="dl-item" data-l-item><b></b><div><strong>Espace client</strong><small>Vos clients suivent leur dossier</small></div></div>
+                    <div class="dl-item dl-new" data-l-item><b></b><div><strong>Tableau de bord</strong><small>Vos chiffres clés à jour</small></div><em data-l-badge>Nouveau</em></div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section lp-needs grid-bg" data-reveal>
-      <div class="wrap">
-        <div class="sec-head"><h2><span class="mask"><span>Ce qu’on construit</span></span></h2></div>
-        <div class="lp-grid">
-          <div data-up style="--i:0">
-            <h3>Espaces clients</h3>
-            <p>Vos clients suivent leur dossier, téléchargent leurs documents et vous envoient ce qu’il manque, sans vous appeler ni vous écrire.</p>
-          </div>
-          <div data-up style="--i:1">
-            <h3>Outils internes</h3>
-            <p>Planning, suivi de chantiers ou de commandes, gestion des demandes&#8239;: un seul endroit à jour, au lieu de fichiers qui se contredisent.</p>
-          </div>
-          <div data-up style="--i:2">
-            <h3>Tableaux de bord</h3>
-            <p>Vos chiffres clés réunis et à jour automatiquement, lisibles en un coup d’œil, sans reconstruire un tableau chaque lundi.</p>
-          </div>
-          <div data-up style="--i:3">
-            <h3>Formulaires et demandes</h3>
-            <p>Devis, réservations, inscriptions&#8239;: des demandes complètes qui arrivent au bon endroit, au lieu de mails à trier.</p>
-          </div>
+    <section class="a-section" aria-labelledby="autres-t" data-theme="light">
+      <div class="a-wrap">
+        <div class="a-sec-head"><h2 id="autres-t" class="a-h2">Et pour aller <em>plus loin</em>.</h2></div>
+        <div class="s-more">
+          <a class="s-more-c" href="/creation-site-vitrine/" data-rise><h3>Sites vitrines</h3><p>Un site sur mesure, dessiné pour votre métier, que vous modifiez vous-même.</p><span>Découvrir</span></a>
+          <a class="s-more-c" href="/referencement-local/" data-rise><h3>Référencement local</h3><p>Être trouvé quand quelqu’un cherche votre métier dans votre ville : fiche Google, pages par ville, avis clients.</p><span>Découvrir</span></a>
+          <a class="s-more-c" href="/realisations/" data-rise><h3>Réalisations</h3><p>Sites vitrines, web apps et concepts : chaque projet part d’un métier et d’un public différents.</p><span>Voir les projets</span></a>
         </div>
       </div>
     </section>
 
-    <section class="section lp-who grid-bg grid-dark" data-reveal>
-      <div class="wrap lp-who-grid">
-        <h2><span class="mask"><span>Si ça vous parle, il y a sûrement un outil à faire.</span></span></h2>
-        <div>
-          <p data-up>Ce sont les signes qu’une équipe perd des heures chaque semaine sur des tâches qu’un outil ferait mieux. Petite entreprise ou PME, on part de votre façon de travailler, pas d’un logiciel générique.</p>
-          <ul class="lp-chips" data-up style="--i:1">
-            {signes.map((m) => <li>{m}</li>)}
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <div id="deroule"><Methode etapes={etapes} /></div>
-
-    <section class="section grid-bg faq" data-reveal>
-      <div class="wrap faq-grid">
-        <h2><span class="mask"><span>Vos questions</span></span></h2>
-        <div>
-          {faq.map(({ q, r }, i) => (
-            <details class="acc small" name="faq" data-up style={`--i:${i}`}>
-              <summary><span>{fr(q)}</span><i class="plus" aria-hidden="true"></i></summary>
-              <div class="acc-body"><p>{fr(r)}</p></div>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <Contact />
+    <Faq items={faq} />
   </main>
   <Footer />
-  <Cursor />
   <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
-  <script src="../scripts/site.js"></script>
-</Base>
+  <script src="../scripts/air.js"></script>
+</Air>

@@ -117,6 +117,82 @@ const DEMOS = {
       .add(() => { live.textContent = to; })
       .to(live, { autoAlpha: 1, duration: .5 });
   },
+
+  // Web app · cadrage : les besoins arrivent en vrac dans une colonne, puis se rangent en deux étapes
+  plan(gsap, root) {
+    const items = [...root.querySelectorAll('[data-p-item]')], heads = [...root.querySelectorAll('[data-p-head]')], ok = root.querySelector('[data-p-ok]');
+    // départ : les quatre besoins empilés dans la première colonne, dans l'ordre
+    const first = items[0].getBoundingClientRect(), rowH = items[1].getBoundingClientRect().top - first.top;
+    const from = items.map((it, k) => { const r = it.getBoundingClientRect(); return { x: first.left - r.left, y: first.top + k * rowH * .62 - r.top }; });
+    const reset = () => {
+      gsap.set(items, { x: (k) => from[k].x, y: (k) => from[k].y, autoAlpha: 0, scale: .96 });
+      gsap.set(heads, { autoAlpha: 0, y: 6 });
+      gsap.set(ok, { autoAlpha: 0, y: 10, scale: .96 });
+    };
+    reset();
+    return gsap.timeline({ paused: true, defaults: { ease: E }, onStart: reset })
+      .to(items, { autoAlpha: 1, scale: 1, duration: .5, stagger: .12 })
+      .to(heads, { autoAlpha: 1, y: 0, duration: .5, stagger: .1 }, '+=.3')
+      .to(items, { x: 0, y: 0, duration: 1, ease: S, stagger: .08 }, '<')
+      .to(ok, { autoAlpha: 1, y: 0, scale: 1, duration: .7 }, '+=.2');
+  },
+
+  // Web app · prototype : un clic sur un dossier ouvre son écran, comme dans l'outil final
+  proto(gsap, root) {
+    const list = root.querySelector('[data-q-list]'), detail = root.querySelector('[data-q-detail]'), target = root.querySelector('[data-q-target]'), cur = root.querySelector('.dm-cursor');
+    const rb = root.getBoundingClientRect(), tb = target.getBoundingClientRect();
+    const tx = tb.left - rb.left + tb.width * .35, ty = tb.top - rb.top + tb.height * .5;
+    const reset = () => {
+      gsap.set(list, { xPercent: 0, autoAlpha: 1 });
+      gsap.set(detail, { xPercent: 100 });
+      gsap.set(target, { backgroundColor: 'rgba(255,255,255,.04)', borderColor: 'rgba(255,255,255,.08)' });
+      gsap.set(cur, { autoAlpha: 0, x: rb.width * .9, y: rb.height * .95, scale: 1 });
+    };
+    reset();
+    return gsap.timeline({ paused: true, defaults: { ease: E }, onStart: reset })
+      .to(cur, { autoAlpha: 1, duration: .3 }, '+=.2')
+      .to(cur, { x: tx, y: ty, duration: 1.1, ease: S }, '<')
+      .to(target, { backgroundColor: 'rgba(40,54,217,.3)', borderColor: '#6a74e6', duration: .3 }, '-=.2')
+      .to(cur, { scale: .82, duration: .12, ease: 'power2.out', yoyo: true, repeat: 1 })
+      .to(list, { xPercent: -30, autoAlpha: 0, duration: .7, ease: S }, '+=.05')
+      .to(detail, { xPercent: 0, duration: .7, ease: S }, '<')
+      .to(cur, { autoAlpha: 0, duration: .4 }, '<.3');
+  },
+
+  // Web app · espace client : le dossier avance étape par étape, puis le client est prévenu
+  track(gsap, root) {
+    const steps = [...root.querySelectorAll('[data-t-step] b')], fill = root.querySelector('[data-t-fill]'), note = root.querySelector('[data-t-note]');
+    const reset = () => {
+      gsap.set(steps, { backgroundColor: '#0b0b0c', borderColor: 'rgba(255,255,255,.3)' });
+      gsap.set(fill, { scaleX: 0 });
+      gsap.set(note, { autoAlpha: 0, y: 14, scale: .96 });
+    };
+    reset();
+    const on = { backgroundColor: '#2836D9', borderColor: '#2836D9', duration: .35 };
+    return gsap.timeline({ paused: true, defaults: { ease: E }, onStart: reset })
+      .to(steps[0], on, '+=.3')
+      .to(fill, { scaleX: .5, duration: .9, ease: S }, '+=.2')
+      .to(steps[1], on, '-=.1')
+      .to(fill, { scaleX: 1, duration: .9, ease: S }, '+=.3')
+      .to(steps[2], on, '-=.1')
+      .to(note, { autoAlpha: 1, y: 0, scale: 1, duration: .8 }, '+=.2');
+  },
+
+  // Web app · évolutions : les versions s'ajoutent, la dernière arrive avec sa pastille « Nouveau »
+  log(gsap, root) {
+    const items = [...root.querySelectorAll('[data-l-item]')], last = items[items.length - 1], badge = root.querySelector('[data-l-badge]');
+    const reset = () => {
+      gsap.set(items, { autoAlpha: 0, y: 16 });
+      gsap.set(last, { backgroundColor: '#161618', borderColor: 'rgba(255,255,255,.1)' });
+      gsap.set(badge, { autoAlpha: 0, scale: .6 });
+    };
+    reset();
+    return gsap.timeline({ paused: true, defaults: { ease: E }, onStart: reset })
+      .to(items.slice(0, -1), { autoAlpha: 1, y: 0, duration: .6, stagger: .35 }, '+=.2')
+      .to(last, { autoAlpha: 1, y: 0, duration: .7 }, '+=.5')
+      .to(last, { backgroundColor: '#151c5c', borderColor: '#6a74e6', duration: .6 }, '-=.2')
+      .to(badge, { autoAlpha: 1, scale: 1, duration: .5, ease: 'back.out(2)' }, '-=.3');
+  },
 };
 
 // Construit la timeline d'une démo à la demande (ses mesures dépendent de sa taille à l'écran).
