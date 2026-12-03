@@ -104,11 +104,47 @@ const DEMOS = {
   },
 };
 
-export function initDemos(gsap, ScrollTrigger) {
-  document.querySelectorAll('[data-demo]').forEach((root) => {
-    const make = DEMOS[root.dataset.demo];
-    if (!make) return;
-    const tl = make(gsap, root);
-    ScrollTrigger.create({ trigger: root, start: 'top 72%', once: true, onEnter: () => tl.play() });
+// Construit la timeline d'une démo à la demande (ses mesures dépendent de sa taille à l'écran).
+export const buildDemo = (gsap, root) => (DEMOS[root.dataset.demo] ? DEMOS[root.dataset.demo](gsap, root) : null);
+
+// Démos isolées : jouées une fois quand elles arrivent à l'écran.
+export function initDemos(gsap, ScrollTrigger, scope = document) {
+  scope.querySelectorAll('[data-demo]').forEach((root) => {
+    if (root._tl) return;
+    ScrollTrigger.create({ trigger: root, start: 'top 72%', once: true, onEnter: () => { root._tl = root._tl || buildDemo(gsap, root); root._tl?.play(); } });
   });
+}
+
+// Étapes à droite, bloc fixe à gauche (ordinateur) : le bloc affiche la démo de l'étape lue et la (re)joue.
+export function initFeature(gsap, ScrollTrigger) {
+  const feat = document.querySelector('[data-feat]');
+  if (!feat) return;
+  const box = feat.querySelector('[data-feat-box]');
+  const steps = [...feat.querySelectorAll('[data-feat-step]')];
+  const demos = steps.map((s) => s.querySelector('[data-demo]'));
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 821px)', () => {
+    demos.forEach((d) => { box.appendChild(d); d._tl?.kill(); d._tl = null; });
+    gsap.set(demos, { autoAlpha: 0 });
+    let cur = -1;
+    const show = (i) => {
+      if (i === cur) return;
+      const prev = demos[cur];
+      cur = i;
+      steps.forEach((s, k) => s.classList.toggle('is-on', k === i));
+      if (prev) { prev._tl?.pause(); gsap.to(prev, { autoAlpha: 0, y: -12, duration: .35, ease: 'power2.in' }); }
+      const d = demos[i];
+      d._tl = d._tl || buildDemo(gsap, d);
+      gsap.fromTo(d, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: .6, ease: 'expo.out', delay: prev ? .2 : 0 });
+      d._tl?.restart(true);
+    };
+    const triggers = steps.map((s, i) => ScrollTrigger.create({ trigger: s, start: 'top 55%', end: 'bottom 55%', onToggle: (st) => st.isActive && show(i) }));
+    show(0);
+    return () => {
+      triggers.forEach((t) => t.kill());
+      demos.forEach((d, i) => { d._tl?.kill(); d._tl = null; gsap.set(d, { clearProps: 'all' }); steps[i].querySelector('.s-step-v').appendChild(d); });
+      steps.forEach((s) => s.classList.remove('is-on'));
+    };
+  });
+  mm.add('(max-width: 820px)', () => { initDemos(gsap, ScrollTrigger, feat); });
 }

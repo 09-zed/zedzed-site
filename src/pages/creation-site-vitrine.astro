@@ -48,13 +48,16 @@ const jsonld = {
       </div>
     </header>
 
-    <section class="a-section s-stack-sec" aria-labelledby="inclus-t" data-theme="ink">
+    <section class="a-section s-feat-sec" aria-labelledby="inclus-t" data-theme="ink">
       <div class="a-wrap">
         <div class="a-sec-head"><h2 id="inclus-t" class="a-h2">Ce que vous <em>obtenez</em>.</h2></div>
-        <div class="s-stack" data-stack>
-          <article class="s-card" style="--n:0">
-            <div class="s-card-t"><h3>Chaque page dessinée avant d’être codée</h3><p>Une maquette avec vos vrais textes et vos vraies photos. Vous voyez le site avant qu’il existe, et vous validez page par page.</p></div>
-            <div class="dm dm-review" aria-hidden="true" data-demo="review">
+        <div class="s-feat" data-feat>
+          <div class="s-feat-vis" aria-hidden="true"><div class="s-feat-box" data-feat-box></div></div>
+          <div class="s-feat-steps">
+            <div class="s-step" data-feat-step="0">
+              <div class="s-step-t"><h3>Chaque page dessinée avant d’être codée</h3><p>Une maquette avec vos vrais textes et vos vraies photos. Vous voyez le site avant qu’il existe, et vous validez page par page.</p></div>
+              <div class="s-step-v">
+              <div class="dm dm-review" aria-hidden="true" data-demo="review">
               <div class="dm-win">
                 <div class="dm-bar"><i></i><i></i><i></i><span>Maquette · Accueil</span></div>
                 <div class="dm-page">
@@ -70,10 +73,12 @@ const jsonld = {
               <div class="dm-ok" data-r-ok><svg viewBox="0 0 16 16" width="12" height="12"><path d="m4 8.5 2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Page validée</span></div>
               <svg class="dm-cursor" viewBox="0 0 16 20" width="18" height="22"><path d="M1 1v15l4-3.5 3 6 2.5-1-3-6H13z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/></svg>
             </div>
-          </article>
-          <article class="s-card" style="--n:1">
-            <div class="s-card-t"><h3>Un design qui n’appartient qu’à vous</h3><p>Pas de modèle acheté et recoloré. Les couleurs, la typo et la mise en page partent de votre métier et de vos clients.</p></div>
-            <div class="dm dm-brand" aria-hidden="true" data-demo="brand">
+              </div>
+            </div>
+            <div class="s-step" data-feat-step="1">
+              <div class="s-step-t"><h3>Un design qui n’appartient qu’à vous</h3><p>Pas de modèle acheté et recoloré. Les couleurs, la typo et la mise en page partent de votre métier et de vos clients.</p></div>
+              <div class="s-step-v">
+              <div class="dm dm-brand" aria-hidden="true" data-demo="brand">
               <div class="dm-preview" data-b-pv>
                 <p class="pv-k">Votre marque</p>
                 <p class="pv-t" data-b-title>Des façades qui durent.</p>
@@ -89,10 +94,12 @@ const jsonld = {
                 <i style="--c:#1b1b1b"></i><i style="--c:#c2532d" data-pick></i><i style="--c:#3b5b4a"></i><i style="--c:#e9e1d3"></i><i style="--c:#2836D9"></i>
               </div>
             </div>
-          </article>
-          <article class="s-card" style="--n:2">
-            <div class="s-card-t"><h3>Trouvé sur Google dès la mise en ligne</h3><p>Titres, descriptions, structure des pages, vitesse et données pour Google : le référencement de base est réglé, pas laissé pour plus tard.</p></div>
-            <div class="dm dm-search" aria-hidden="true" data-demo="search">
+              </div>
+            </div>
+            <div class="s-step" data-feat-step="2">
+              <div class="s-step-t"><h3>Trouvé sur Google dès la mise en ligne</h3><p>Titres, descriptions, structure des pages, vitesse et données pour Google : le référencement de base est réglé, pas laissé pour plus tard.</p></div>
+              <div class="s-step-v">
+              <div class="dm dm-search" aria-hidden="true" data-demo="search">
               <div class="dm-q"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-s-q>rénovation façade Grand Est</span><i class="dm-caret" data-s-caret></i></div>
               <div class="dm-res-list" data-s-list>
                 <div class="dm-res dm-you" data-s-you><em>1</em><div><strong>Votre entreprise</strong><small>votre-site.fr · Ouvert · Itinéraire</small></div></div>
@@ -100,15 +107,19 @@ const jsonld = {
                 <div class="dm-res" data-s-other><em>3</em><div><strong>Autre entreprise</strong><small>autre-site.fr</small></div></div>
               </div>
             </div>
-          </article>
-          <article class="s-card" style="--n:3">
-            <div class="s-card-t"><h3>Un site que vous faites vivre</h3><p>Fait sur Framer : vous changez un texte, une photo ou un horaire comme dans un traitement de texte. Une heure de formation est incluse.</p></div>
-            <div class="dm dm-edit" aria-hidden="true" data-demo="edit">
+              </div>
+            </div>
+            <div class="s-step" data-feat-step="3">
+              <div class="s-step-t"><h3>Un site que vous faites vivre</h3><p>Fait sur Framer : vous changez un texte, une photo ou un horaire comme dans un traitement de texte. Une heure de formation est incluse.</p></div>
+              <div class="s-step-v">
+              <div class="dm dm-edit" aria-hidden="true" data-demo="edit">
               <div class="dm-field"><small>Horaires</small><div class="dm-input"><span class="dm-sel-bg" data-e-sel></span><span data-e-text>Lun–Sam · 8h–19h</span><i class="dm-caret" data-e-caret></i></div></div>
               <div class="dm-row"><span class="dm-pub" data-e-pub><span data-e-publabel>Publié</span></span><span class="dm-hint">Visible sur votre site</span></div>
               <div class="dm-site"><span class="dm-l w40"></span><p>Ouvert <strong data-e-live>Lun–Sam · 8h–19h</strong></p></div>
             </div>
-          </article>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
