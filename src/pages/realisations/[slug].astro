@@ -1,0 +1,93 @@
+---
+// Page d'un projet : /realisations/<nom du fichier .md>/
+// Les sections « Le point de départ » et « Le résultat » ne s'affichent que si le fichier
+// du projet les renseigne : on n'invente rien.
+import { getCollection, render } from 'astro:content';
+import Air from '../../layouts/Air.astro';
+import Nav from '../../components/air/Nav.astro';
+import Footer from '../../components/air/Footer.astro';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
+  return projets.map((p, i) => ({ params: { slug: p.id }, props: { p, next: projets[(i + 1) % projets.length] } }));
+}
+const { p, next } = Astro.props;
+const d = p.data;
+const { Content } = await render(p);
+const label = d.etiquette ?? (d.concept ? 'Projet concept' : null);
+const src = (img, w) => img.replace('.webp', `-${w}.webp`);
+const desc = (p.body ?? '').trim();
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: d.nom,
+  description: desc,
+  genre: d.type,
+  image: `${site.url}${d.image}`,
+  url: `${site.url}/realisations/${p.id}/`,
+  creator: { '@id': `${site.url}/#zedzed` },
+};
+---
+<Air title={`${d.nom} — ${d.type ?? d.secteur} | zedzed`} description={`${d.nom} (${d.secteur.toLowerCase()}) : ${desc}`.slice(0, 158)}>
+  <Nav />
+  <main id="contenu">
+    <header class="s-hero r-hero" id="top" data-theme="light">
+      <div class="a-wrap">
+        <a class="r-back" href="/realisations/" data-hero-up><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Réalisations</a>
+        <div class="s-hero-in">
+          <h1 class="a-hero-h s-hero-h">
+            <span class="sr-only">{d.nom}</span>
+            <span class="a-hl" aria-hidden="true" data-split>{d.nom}</span>
+          </h1>
+          <p class="r-tags" data-hero-up>
+            <span>{d.secteur}</span>{d.type && <span>{d.type}</span>}{label && <em>{label}</em>}
+          </p>
+          <div class="s-hero-p r-desc" data-hero-up><Content /></div>
+          {d.lien && <div class="a-acts" data-hero-up><a class="a-btn a-btn-line" href={d.lien} target="_blank" rel="noopener">Voir le site en ligne</a></div>}
+        </div>
+        <figure class="r-cover" data-hero-up>
+          <img src={src(d.image, 1400)} srcset={`${src(d.image, 640)} 640w, ${src(d.image, 1000)} 1000w, ${src(d.image, 1400)} 1400w, ${d.image} ${d.largeur}w`} sizes="(max-width: 1150px) 92vw, 1054px" width={d.largeur} height={d.hauteur} alt={d.alt} fetchpriority="high" decoding="async" />
+        </figure>
+      </div>
+    </header>
+
+    <section class="a-section" aria-labelledby="fait-t" data-theme="light">
+      <div class="a-wrap r-about">
+        <div>
+          <h2 id="fait-t" class="a-h2">Ce qu’on a <em>fait</em></h2>
+        </div>
+        <div class="r-about-b">
+          {d.travail && <ul class="r-work">{d.travail.map((t) => <li data-rise>{t}</li>)}</ul>}
+          {d.contexte && <div class="r-block" data-rise><h3>Le point de départ</h3><p>{d.contexte}</p></div>}
+          {d.resultat && <div class="r-block" data-rise><h3>Le résultat</h3><p>{d.resultat}</p></div>}
+        </div>
+      </div>
+    </section>
+
+    {d.galerie && (
+      <section class="a-section r-gal-sec" aria-label={`Visuels du projet ${d.nom}`} data-theme="light">
+        <div class="a-wrap r-gal">
+          {d.galerie.map((g) => (
+            <figure class={g.large ? 'is-large' : ''} data-rise>
+              <img src={g.src} srcset={`${src(g.src, 800)} 800w, ${g.src} 1600w`} sizes={g.large ? '(max-width: 1150px) 92vw, 1054px' : '(max-width: 820px) 92vw, 517px'} width={g.largeur} height={g.hauteur} alt={g.alt} loading="lazy" decoding="async" />
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="a-section r-next-sec" aria-label="Projet suivant" data-theme="ink">
+      <div class="a-wrap">
+        <a class="r-next" href={`/realisations/${next.id}/`}>
+          <span class="r-next-t"><small>Projet suivant</small><strong>{next.data.nom}</strong></span>
+          <img src={src(next.data.image, 640)} width={next.data.largeur} height={next.data.hauteur} alt="" loading="lazy" decoding="async" />
+        </a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+  <script src="../../scripts/air.js"></script>
+</Air>

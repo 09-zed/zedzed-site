@@ -9,5 +9,8 @@ lien: https://coverlys.fr
 vignetteHero: /img/proj-coverlys-tile.webp
 accueil: true
 ordre: 1
+type: Site vitrine
+travail:
+  - Site vitrine
 ---
 Bardage, couverture et étanchéité dans tout le Grand Est. Site vitrine.

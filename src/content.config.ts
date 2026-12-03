@@ -18,6 +18,15 @@ const projets = defineCollection({
     etiquette: z.string().optional(),  // remplace « Concept » / « Secteur » devant le secteur, ex. « Projet perso »   // projet concept (marque fictive) : affiché « Concept » au lieu de « Secteur »
     accueil: z.boolean().optional(),   // affiché sur la page d'accueil (2 projets max) ; tous sont sur /realisations/
     ordre: z.number(),
+    // Page du projet (/realisations/<nom du fichier>/)
+    type: z.string().optional(),              // ce qu'on a livré, ex. « Site vitrine », « App mobile »
+    travail: z.array(z.string()).optional(),  // ce qu'on a fait, une ligne par point
+    contexte: z.string().optional(),          // le point de départ du client, en quelques lignes
+    resultat: z.string().optional(),          // ce que ça a changé (seulement si c'est vérifié)
+    galerie: z.array(z.object({               // visuels du projet, dans public/img/projets/ (versions 1600 et -800.webp)
+      src: z.string(), alt: z.string(), largeur: z.number(), hauteur: z.number(),
+      large: z.boolean().optional(),          // sur toute la largeur (sinon deux par ligne)
+    })).optional(),
   }),
 });
 
