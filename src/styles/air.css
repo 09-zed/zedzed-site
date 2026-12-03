@@ -475,16 +475,14 @@ html.menu-open .a-nav::before,html.menu-open .a-nav::after{display:none}
 .s-photo{position:relative;isolation:isolate;min-height:320px;padding:clamp(20px,3vw,32px);border-radius:var(--r-card);overflow:hidden;background:var(--img) center/cover}
 .s-photo::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,.55)}
 .s-photo.b-search,.s-photo.s-edit{display:flex;flex-direction:column;justify-content:center}
-/* Autres services : les cartes du bento de la home, puis les réalisations en pleine largeur */
-.s-more-sec{padding-top:0}
-.b-6{grid-column:span 6}.b-12{grid-column:1/-1}
-.b-work{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.b-work figure{margin:0}
-.b-work img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:var(--r-btn);border:1px solid rgba(255,255,255,.1)}
-.b-work figcaption{margin-top:8px;font-size:var(--t-cap);color:var(--muted)}
-.is-armed .b-work figure{opacity:0;transform:translateY(12px)}
-.is-run .b-work figure{animation:v-rise .8s var(--e) both;animation-delay:calc(var(--i) * 120ms)}
-@media (max-width:900px){.b-6{grid-column:1/-1}.b-work{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Autres services */
+.s-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.s-more-c{display:flex;flex-direction:column;align-items:flex-start;min-height:240px;padding:28px;border-radius:var(--r-card);background:var(--whiteout);border:1px solid var(--line-ink);color:var(--ink);text-decoration:none;transition:border-color 250ms var(--ease)}
+.s-more-c h3{font-size:var(--t-h3);font-weight:500;letter-spacing:-.035em;line-height:1.1}
+.s-more-c p{margin:12px 0 24px;color:var(--muted-ink);font-weight:400}
+.s-more-c span{margin-top:auto;font-size:var(--t-ui);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--cobalt)}
+@media (hover:hover) and (pointer:fine){.s-more-c:hover{border-color:var(--ink)}}
+@media (max-width:820px){.s-more{grid-template-columns:minmax(0,1fr)}.s-more-c{min-height:0}}
 /* Pour qui : titre à gauche, texte et liste à droite */
 .s-split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px 64px;align-items:start}
 .s-lead{margin:8px 0 32px;font-size:var(--t-sub);line-height:1.45;color:var(--muted)}
