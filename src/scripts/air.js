@@ -193,6 +193,19 @@ if (!reduce) {
       splits.forEach((sp, k) => tl.from(sp.words, { yPercent: 110, duration: 1.1, stagger: .06 }, .1 + k * .18));
       tl.from('[data-hero-up]', { y: 24, autoAlpha: 0, duration: 1, stagger: .08 }, .5);
       // La carte en verre monte un peu après l'image
+      // Fleur de projets : les pétales s'ouvrent en éventail depuis le haut, puis la fleur tourne lentement
+      const flower = $('[data-flower]');
+      if (flower) {
+        const arms = $$('[data-fl-arm]', flower);
+        tl.from(arms, { rotation: 0, duration: 1.6, ease: 'expo.inOut', stagger: .04 }, .6)
+          .from($$('[data-fl-p]', flower), { scale: .55, autoAlpha: 0, duration: 1, ease: 'expo.out', stagger: .04 }, .6)
+          .from($('[data-fl-core]', flower), { scale: .6, autoAlpha: 0, duration: 1, ease: 'back.out(1.7)' }, 1.5);
+        const spin = gsap.to($('[data-fl-rot]', flower), { rotation: 360, duration: 120, ease: 'none', repeat: -1, paused: true });
+        tl.add(() => spin.play(), 2.2);
+        // Au survol, la fleur ralentit pour qu'on regarde un pétale
+        flower.addEventListener('mouseenter', () => gsap.to(spin, { timeScale: .12, duration: .8 }));
+        flower.addEventListener('mouseleave', () => gsap.to(spin, { timeScale: 1, duration: .8 }));
+      }
       const glass = $('[data-glass]');
       if (glass) {
         tl.from(glass, { y: 40, autoAlpha: 0, duration: 1.2 }, .85);

@@ -2,6 +2,7 @@
 import Air from '../layouts/Air.astro';
 import Nav from '../components/air/Nav.astro';
 import Footer from '../components/air/Footer.astro';
+import Flower from '../components/air/Flower.astro';
 import Faq from '../components/air/Faq.astro';
 import { site } from '../data/site';
 
@@ -42,21 +43,8 @@ const jsonld = {
             <a class="a-btn a-btn-line" href="/realisations/">Voir les réalisations</a>
           </div>
         </div>
-        <!-- Le lac flouté, et par-dessus une maquette de site en blocs sur une carte en verre -->
-        <div class="s-illus s-scene" aria-hidden="true" data-hero-up>
-          <img class="s-scene-bg" src="/img/hero-vitrine.webp" srcset="/img/hero-vitrine-800.webp 800w, /img/hero-vitrine.webp 1254w" sizes="(max-width: 820px) 92vw, 500px" width="1254" height="1254" alt="" fetchpriority="high" />
-          <div class="s-glass" data-glass>
-            <div class="sg-bar"><i></i><i></i><i></i><span></span></div>
-            <div class="sg-site">
-              <div class="sg-nav"><b></b><span></span><span></span><span></span></div>
-              <div class="sg-h"><span></span><span></span></div>
-              <div class="sg-p"><span></span><span></span></div>
-              <span class="sg-btn"></span>
-              <div class="sg-img"></div>
-              <div class="sg-cards"><span></span><span></span><span></span></div>
-            </div>
-          </div>
-        </div>
+        <!-- La fleur : les visuels des réalisations en pétales autour de l'abeille -->
+        <Flower />
       </div>
     </header>
 
