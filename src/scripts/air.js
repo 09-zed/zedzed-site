@@ -192,6 +192,8 @@ if (!reduce) {
       const tl = gsap.timeline({ defaults: { ease: EASE } });
       splits.forEach((sp, k) => tl.from(sp.words, { yPercent: 110, duration: 1.1, stagger: .06 }, .1 + k * .18));
       tl.from('[data-hero-up]', { y: 24, autoAlpha: 0, duration: 1, stagger: .08 }, .5);
+      // La carte en verre monte un peu après l'image
+      if ($('[data-glass]')) tl.from('[data-glass]', { y: 40, autoAlpha: 0, duration: 1.2 }, .85);
     }
     // Services : les cartes s'empilent, celle du dessous recule ; chaque carte joue sa petite démo à son arrivée
     const cards = $$('[data-stack] .s-card');
