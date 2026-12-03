@@ -609,19 +609,24 @@ html.menu-open .a-nav::before,html.menu-open .a-nav::after{display:none}
 .mw-res.is-you{border-color:rgba(40,54,217,.45);background:rgba(40,54,217,.04)}
 .mw-res strong{font-size:14px;font-weight:500}
 .mw-res small{font-size:12px;color:rgba(27,27,27,.6)}
-.mw-res em{font-style:normal;color:#1d7a46}
+.mw-res em{font-style:normal;font-weight:500;color:var(--ink)}
 .mw-rate{display:flex;align-items:center;gap:6px;font-size:12px}
 .mw-rate b{font-weight:500}
 .mw-stars{display:flex;gap:1px}
-.mw-stars svg,.dv-stars svg{width:12px;height:12px;fill:#f2b01e}
+.mw-stars svg{width:12px;height:12px;fill:var(--ink)}
+.dv-stars svg{width:12px;height:12px;fill:#f2b01e}
 .mw-acts{display:flex;gap:6px;margin-top:6px}
 .mw-acts span{padding:5px 10px;border-radius:999px;border:1px solid var(--line-ink);font-size:11px;color:var(--cobalt)}
-.mw-map{position:relative;overflow:hidden;background:#eef0f3}
-.mw-roads{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round}
-.mw-roads .mw-big{stroke-width:12}
-.mw-roads .mw-park{fill:#dfe9df;stroke:none}
-.mw-roads .mw-water{fill:#d6e0f0;stroke:none}
-.mw-pin{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#9aa0a8;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.mw-map{position:relative;overflow:hidden;background:#f6f7f9}
+.mw-svg{position:absolute;inset:0;width:100%;height:100%}
+.mw-blk{fill:#e8eaee}
+.mw-park{fill:#e1e6e1}
+.mw-river{fill:none;stroke:#dfe4ec;stroke-width:30;stroke-linecap:round}
+.mw-road{fill:none;stroke:#fff;stroke-width:11;stroke-linecap:round}
+.mw-label{font-size:9px;letter-spacing:.04em;fill:#a0a6b0}
+.mw-label-w{fill:#97a2b5;font-style:italic}
+.mw-zone{position:absolute;width:52%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:rgba(40,54,217,.06);border:1px solid rgba(40,54,217,.3)}
+.mw-pin{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#9aa0a8;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .mw-you{position:absolute;display:flex;align-items:center;gap:8px;transform:translate(-10px,-50%)}
 .mw-dot{width:20px;height:20px;border-radius:50%;background:var(--cobalt);border:3px solid #fff;box-shadow:0 0 0 6px rgba(40,54,217,.18),0 2px 6px rgba(0,0,0,.25)}
 .mw-tag{padding:5px 10px;border-radius:6px;background:var(--whiteout);font-size:12px;font-weight:500;box-shadow:0 2px 8px rgba(0,0,0,.12)}
