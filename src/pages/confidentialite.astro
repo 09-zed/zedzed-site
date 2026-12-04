@@ -1,18 +1,24 @@
 ---
-import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
-import EdgeBlur from '../components/EdgeBlur.astro';
-import Cursor from '../components/Cursor.astro';
+import Air from '../layouts/Air.astro';
+import Nav from '../components/air/Nav.astro';
+import Footer from '../components/air/Footer.astro';
 import { site } from '../data/site';
 const maj = '1er décembre 2026';
 ---
-<Base title="Politique de confidentialité — zedzed" description="Quelles données personnelles zedzed collecte, pourquoi, combien de temps, et comment exercer vos droits.">
+<Air title="Politique de confidentialité — zedzed" description="Quelles données personnelles zedzed collecte, pourquoi, combien de temps, et comment exercer vos droits.">
   <Nav />
-  <EdgeBlur />
-  <main class="legal grid-bg" id="contenu">
-    <div class="wrap legal-in">
-      <h1>Politique de confidentialité</h1>
+  <main id="contenu">
+    <header class="s-hero r-hero lg-head" id="top" data-theme="light">
+      <div class="a-wrap">
+        <h1 class="a-hero-h s-hero-h">
+          <span class="sr-only">Politique de confidentialité</span>
+          <span class="a-hl" aria-hidden="true" data-split>Politique de <em>confidentialité</em></span>
+        </h1>
+      </div>
+    </header>
+    <section class="a-section bl-body-sec" data-theme="light">
+      <div class="a-wrap bl-body lg-body">
+        <div class="bl-prose lg-prose">
       <p>Dernière mise à jour&#8239;: {maj}. Cette page explique, en langage clair, quelles données personnelles nous traitons, pourquoi, pendant combien de temps, et comment exercer vos droits.</p>
 
       <h2>Qui est responsable de vos données</h2>
@@ -44,20 +50,10 @@ const maj = '1er décembre 2026';
 
       <h2>Cookies</h2>
       <p>Le site zed-zed.com ne dépose aucun cookie de mesure d’audience ni de publicité, c’est pourquoi aucune bannière de consentement ne s’affiche. Seul le module de réservation Cal.com peut utiliser des cookies techniques, indispensables à la prise de rendez-vous.</p>
-    </div>
+        </div>
+      </div>
+    </section>
   </main>
   <Footer />
-  <Cursor />
-  <script src="../scripts/site.js"></script>
-</Base>
-<style>
-  .legal{padding:clamp(140px,16vw,200px) 0 clamp(80px,10vw,140px)}
-  .legal-in{max-width:760px}
-  .legal h1{margin:0 0 48px;font-weight:700;font-size:clamp(44px,6vw,96px);line-height:.95;letter-spacing:-.04em}
-  .legal h2{margin:40px 0 12px;font-size:22px;font-weight:700;letter-spacing:-.02em}
-  .legal p{margin:0 0 12px;font-size:17px;line-height:1.6;color:var(--encre-douce)}
-  .legal a{color:var(--cobalt)}
-  .legal ul{margin:0 0 12px;padding-left:1.2em;font-size:17px;line-height:1.6;color:var(--encre-douce)}
-  .legal li{margin-bottom:6px}
-  .legal b{color:var(--encre);font-weight:650}
-</style>
+  <script src="../scripts/air.js"></script>
+</Air>

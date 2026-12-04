@@ -677,6 +677,13 @@ html.menu-open .a-nav::before,html.menu-open .a-nav::after{display:none}
 .a-author.long{align-items:flex-start}
 .a-author.long img{width:56px;height:56px}
 @media (max-width:900px){.bl-prose table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}.bl-prose th,.bl-prose td{min-width:120px}.bl-feat,.bl-body.has-toc,.bl-two{grid-template-columns:minmax(0,1fr)}.bl-feat{gap:20px}.bl-toc{display:none}.bl-cta{flex-direction:column;align-items:flex-start}}
+/* Pages légales et 404 */
+.lg-prose h2{font-size:var(--t-sub);margin-top:1.8em}
+.lg-prose b{font-weight:500;color:var(--ink)}
+.s-hero.nf-head{min-height:70svh;display:flex;align-items:center}
+.nf-head .a-wrap{width:100%}
+.bl-body.lg-body{justify-content:start}
+.nf-code{margin:0 0 12px;font-size:var(--t-ui);color:var(--muted-ink);font-variant-numeric:tabular-nums}
 /* Tableau de bord (haut de page web app) */
 .dw-body{display:flex;flex-direction:column;gap:20px;padding:24px}
 .dw-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:620px}

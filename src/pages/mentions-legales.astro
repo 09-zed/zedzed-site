@@ -1,17 +1,23 @@
 ---
-import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
-import EdgeBlur from '../components/EdgeBlur.astro';
-import Cursor from '../components/Cursor.astro';
+import Air from '../layouts/Air.astro';
+import Nav from '../components/air/Nav.astro';
+import Footer from '../components/air/Footer.astro';
 import { site } from '../data/site';
 ---
-<Base title="Mentions légales — zedzed" description="Mentions légales du site zed-zed.com.">
+<Air title="Mentions légales — zedzed" description="Mentions légales du site zed-zed.com.">
   <Nav />
-  <EdgeBlur />
-  <main class="legal grid-bg" id="contenu">
-    <div class="wrap legal-in">
-      <h1>Mentions légales</h1>
+  <main id="contenu">
+    <header class="s-hero r-hero lg-head" id="top" data-theme="light">
+      <div class="a-wrap">
+        <h1 class="a-hero-h s-hero-h">
+          <span class="sr-only">Mentions légales</span>
+          <span class="a-hl" aria-hidden="true" data-split>Mentions <em>légales</em></span>
+        </h1>
+      </div>
+    </header>
+    <section class="a-section bl-body-sec" data-theme="light">
+      <div class="a-wrap bl-body lg-body">
+        <div class="bl-prose lg-prose">
 
       <h2>Éditeur du site</h2>
       <p>Eren ZEREN, entrepreneur individuel (EI), exerçant sous le nom commercial zedzed<br>
@@ -29,17 +35,10 @@ import { site } from '../data/site';
 
       <h2>Données personnelles</h2>
       <p>La façon dont vos données sont collectées et utilisées est détaillée dans la <a href="/confidentialite/">politique de confidentialité</a>.</p>
-    </div>
+        </div>
+      </div>
+    </section>
   </main>
   <Footer />
-  <Cursor />
-  <script src="../scripts/site.js"></script>
-</Base>
-<style>
-  .legal{padding:clamp(140px,16vw,200px) 0 clamp(80px,10vw,140px)}
-  .legal-in{max-width:760px}
-  .legal h1{margin:0 0 48px;font-weight:700;font-size:clamp(44px,6vw,96px);line-height:.95;letter-spacing:-.04em}
-  .legal h2{margin:40px 0 12px;font-size:22px;font-weight:700;letter-spacing:-.02em}
-  .legal p{margin:0 0 12px;font-size:17px;line-height:1.6;color:var(--encre-douce)}
-  .legal a{color:var(--cobalt)}
-</style>
+  <script src="../scripts/air.js"></script>
+</Air>
