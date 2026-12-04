@@ -6,7 +6,7 @@ import { site } from '../data/site';
 interface Props { title?: string; description?: string; noindex?: boolean; image?: string; article?: boolean; themeColor?: string }
 const { title = 'zedzed — Studio de design et de développement web', description = site.description, noindex = false, image, article = false, themeColor = '#2836D9' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
-const ogImage = new URL(image ?? '/og.jpg', site.url).href;
+const ogImage = new URL(image ?? '/og-zedzed.jpg', site.url).href;
 const noms = ['zed zed', 'zed-zed', 'zedzed studio', 'studio zedzed'];
 const jsonld = {
   '@context': 'https://schema.org',
@@ -56,7 +56,7 @@ const jsonld = {
   <meta property="og:description" content={description}>
   <meta property="og:url" content={canonical}>
   <meta property="og:image" content={ogImage}>
-  {image && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
+  <meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image">
   <script is:inline>document.documentElement.classList.add('js')</script>
   <Analytics />
