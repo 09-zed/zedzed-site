@@ -1,56 +1,54 @@
 ---
 import { getCollection } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import Nav from '../../components/Nav.astro';
-import EdgeBlur from '../../components/EdgeBlur.astro';
+import Air from '../../layouts/Air.astro';
+import Nav from '../../components/air/Nav.astro';
+import Footer from '../../components/air/Footer.astro';
 import Couverture from '../../components/Couverture.astro';
-import Contact from '../../components/Contact.astro';
-import Footer from '../../components/Footer.astro';
-import Cursor from '../../components/Cursor.astro';
 import { lecture, dateFr } from '../../scripts/articles';
 
-const articles = (await getCollection('articles', ({ data }) => !data.brouillon))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const articles = (await getCollection('articles', ({ data }) => !data.brouillon)).sort((a, b) => b.data.date - a.data.date);
 const [dernier, ...autres] = articles;
+const iso = (d) => d.toISOString().slice(0, 10);
 ---
-<Base title="Blog — conseils pour votre site et votre visibilité | zedzed" description="Prix, outils, référencement, refonte : des réponses claires aux questions que se posent les entreprises avant de lancer ou refaire leur site.">
+<Air title="Blog — conseils pour votre site et votre visibilité | zedzed" description="Prix, outils, référencement, refonte : des réponses claires aux questions que se posent les entreprises avant de lancer ou refaire leur site.">
   <Nav />
-  <EdgeBlur />
   <main id="contenu">
-    <section class="section grid-bg blog-list" data-reveal>
-      <div class="wrap">
-        <div class="blog-hero">
-          <h1><span class="mask"><span>Blog</span></span></h1>
-          <p data-up>Les questions qu’on nous pose avant de lancer ou refaire un site, avec des réponses franches. Prix, outils, référencement.</p>
+    <header class="s-hero r-hero" id="top" data-theme="light">
+      <div class="a-wrap">
+        <div class="s-hero-in">
+          <h1 class="a-hero-h s-hero-h">
+            <span class="sr-only">Le blog de zedzed</span>
+            <span class="a-hl" aria-hidden="true" data-split>Le <em>blog</em></span>
+          </h1>
+          <p class="s-hero-p" data-hero-up>Prix, outils, référencement, refonte : des réponses claires aux questions qu’on se pose avant de lancer ou de refaire son site.</p>
         </div>
+
         {dernier && (
-          <a class="post-feat" href={`/blog/${dernier.id}/`} data-up>
-            <div data-cursor="Lire"><Couverture a={dernier} grand eager /></div>
-            <div class="post-feat-txt">
-              <p class="post-meta"><span class="post-new">Dernier article</span>{dernier.data.categorie} · {lecture(dernier.body)}&nbsp;min de lecture</p>
-              <h2>{dernier.data.titre}</h2>
-              <p class="post-ext">{dernier.data.extrait}</p>
-              <p class="post-meta"><time datetime={dernier.data.date.toISOString().slice(0, 10)}>{dateFr(dernier.data.date)}</time></p>
-              <span class="btn on-light"><span class="t"><span>Lire l’article</span><span aria-hidden="true">Lire l’article</span></span></span>
-            </div>
+          <a class="bl-feat" href={`/blog/${dernier.id}/`} data-hero-up>
+            <span class="bl-feat-img"><Couverture a={dernier} grand eager /></span>
+            <span class="bl-feat-t">
+              <span class="a-post-m"><b>Dernier article</b> · {dernier.data.categorie} · <time datetime={iso(dernier.data.date)}>{dateFr(dernier.data.date)}</time> · {lecture(dernier.body)}&nbsp;min</span>
+              <span class="bl-feat-h">{dernier.data.titre}</span>
+              <span class="bl-feat-p">{dernier.data.extrait}</span>
+              <span class="a-link">Lire l’article</span>
+            </span>
           </a>
         )}
+
         {autres.length > 0 && (
-          <div class="post-grid">
-            {autres.map((a, i) => (
-              <a class="post-card" href={`/blog/${a.id}/`} data-up style={`--i:${i}`}>
-                <div data-cursor="Lire"><Couverture a={a} /></div>
-                <p class="post-meta"><span class="post-cat">{a.data.categorie}</span> · <time datetime={a.data.date.toISOString().slice(0, 10)}>{dateFr(a.data.date)}</time> · {lecture(a.body)}&nbsp;min</p>
+          <div class="a-posts bl-grid">
+            {autres.map((a) => (
+              <a class="a-post" href={`/blog/${a.id}/`} data-rise>
+                <Couverture a={a} />
+                <p class="a-post-m">{a.data.categorie} · <time datetime={iso(a.data.date)}>{dateFr(a.data.date)}</time> · {lecture(a.body)}&nbsp;min</p>
                 <h2>{a.data.titre}</h2>
               </a>
             ))}
           </div>
         )}
       </div>
-    </section>
-    <Contact />
+    </header>
   </main>
   <Footer />
-  <Cursor />
-  <script src="../../scripts/site.js"></script>
-</Base>
+  <script src="../../scripts/air.js"></script>
+</Air>

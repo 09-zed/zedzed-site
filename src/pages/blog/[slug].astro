@@ -1,12 +1,11 @@
 ---
 import { getCollection, render } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import Nav from '../../components/Nav.astro';
-import EdgeBlur from '../../components/EdgeBlur.astro';
+import Air from '../../layouts/Air.astro';
+import Nav from '../../components/air/Nav.astro';
+import Footer from '../../components/air/Footer.astro';
+import Faq from '../../components/air/Faq.astro';
+import Author from '../../components/air/Author.astro';
 import Couverture from '../../components/Couverture.astro';
-import Auteur from '../../components/Auteur.astro';
-import Footer from '../../components/Footer.astro';
-import Cursor from '../../components/Cursor.astro';
 import { site, auteur } from '../../data/site';
 import { lecture, dateFr } from '../../scripts/articles';
 
@@ -52,89 +51,76 @@ const jsonld = {
   ],
 };
 ---
-<Base title={`${a.data.seo ?? a.data.titre} | zedzed`} description={a.data.description} image={a.data.couverture ? `/og/${a.id}.jpg` : undefined} article>
+<Air title={`${a.data.seo ?? a.data.titre} | zedzed`} description={a.data.description} image={a.data.couverture ? `/og/${a.id}.jpg` : undefined} article>
   <Nav />
-  <EdgeBlur />
   <main id="contenu">
-    <article class="section grid-bg post" data-reveal>
-      <div class="wrap">
-        <nav class="crumbs" aria-label="Fil d’Ariane" data-up><a href="/blog/">Blog</a> · <span>{a.data.categorie}</span></nav>
-        <div class="post-head">
-          <h1><span class="mask"><span>{a.data.titre}</span></span></h1>
-          <dl class="post-infos" data-up style="--i:1">
-            <div><dt>Catégorie</dt><dd>{a.data.categorie}</dd></div>
-            <div><dt>Lecture</dt><dd>{lecture(a.body)}&nbsp;min</dd></div>
-            <div><dt>Date</dt><dd><time datetime={iso(a.data.date)}>{dateFr(a.data.date)}</time>{a.data.maj && <> · mis à jour le <time datetime={iso(a.data.maj)}>{dateFr(a.data.maj)}</time></>}</dd></div>
-          </dl>
+    <article class="bl-post">
+      <header class="s-hero r-hero bl-head" id="top" data-theme="light">
+        <div class="a-wrap">
+          <nav class="r-back" aria-label="Fil d’Ariane" data-hero-up><a href="/blog/">Blog</a><span aria-hidden="true">·</span><span>{a.data.categorie}</span></nav>
+          <h1 class="bl-h" data-hero-up>{fr(a.data.titre)}</h1>
+          <p class="bl-meta" data-hero-up>
+            <span>{lecture(a.body)}&nbsp;min de lecture</span>
+            <span><time datetime={iso(a.data.date)}>{dateFr(a.data.date)}</time>{a.data.maj && <> · mis à jour le <time datetime={iso(a.data.maj)}>{dateFr(a.data.maj)}</time></>}</span>
+          </p>
+          <div data-hero-up><Author /></div>
+          <figure class="bl-cover" data-hero-up><Couverture a={a} grand eager /></figure>
         </div>
-        <div class="post-by" data-up style="--i:1"><Auteur petit /></div>
-        <div class="post-cover" data-up style="--i:2"><Couverture a={a} grand eager /></div>
+      </header>
 
-        <div class:list={['post-body', { 'has-toc': sommaire.length > 2 }]}>
+      <section class="a-section bl-body-sec" data-theme="light">
+        <div class:list={['a-wrap bl-body', { 'has-toc': sommaire.length > 2 }]}>
           {sommaire.length > 2 && (
-            <nav class="toc" aria-label="Sommaire">
+            <nav class="bl-toc" aria-label="Sommaire">
               <p>Sommaire</p>
               <ol>{sommaire.map((h) => <li><a href={`#${h.slug}`}>{fr(h.text)}</a></li>)}</ol>
             </nav>
           )}
-          <div class="post-main">
-            <div class="prose"><Content /></div>
+          <div class="bl-main">
+            <div class="bl-prose"><Content /></div>
 
-            <aside class="post-cta" aria-label="Contact">
+            <aside class="bl-cta" aria-label="Contact" data-theme="ink">
               <div>
-                <p class="post-cta-k">Un projet de site ou d’outil&#8239;?</p>
+                <p class="bl-cta-h">Un projet de site ou d’outil&#8239;?</p>
                 <p>Un appel de 20&nbsp;minutes, sans engagement. Vous repartez avec un avis clair sur ce dont vous avez besoin.</p>
               </div>
-              <a class="btn" href="#reserver"><span class="t"><span>Réserver un appel</span><span aria-hidden="true">Réserver un appel</span></span></a>
+              <a class="a-btn a-btn-fill" href={`https://cal.com/${site.cal}`} data-book>Réserver un appel</a>
             </aside>
 
-            {a.data.faq?.length && (
-              <section class="post-faq" aria-labelledby="faq-titre">
-                <h2 id="faq-titre">Questions fréquentes</h2>
-                <div>
-                  {a.data.faq.map(({ q, r }) => (
-                    <details class="acc small" name="faq">
-                      <summary><span>{fr(q)}</span><i class="plus" aria-hidden="true"></i></summary>
-                      <div class="acc-body"><p>{fr(r)}</p></div>
-                    </details>
-                  ))}
-                </div>
-              </section>
-            )}
-
-            <div class="post-sign">
-              <Auteur />
-              <p>{auteur.role}. Je dessine et je code des sites et des outils pour des entreprises partout en France.</p>
-            </div>
+            <div class="bl-sign"><Author long /></div>
           </div>
         </div>
-      </div>
+      </section>
     </article>
 
     {similaires.length > 0 && (
-      <section class="section grid-bg post-more" data-reveal>
-        <div class="wrap">
-          <div class="sec-head"><h2><span class="mask"><span>À lire aussi</span></span></h2><a class="lp-link" href="/blog/">Tous les articles</a></div>
-          <div class="post-grid two">
-            {similaires.map((s, i) => (
-              <a class="post-card" href={`/blog/${s.id}/`} data-up style={`--i:${i}`}>
-                <div data-cursor="Lire"><Couverture a={s} /></div>
-                <p class="post-meta"><span class="post-cat">{s.data.categorie}</span> · <time datetime={iso(s.data.date)}>{dateFr(s.data.date)}</time> · {lecture(s.body)}&nbsp;min</p>
-                <h2>{s.data.titre}</h2>
+      <section class="a-section" aria-labelledby="more-t" data-theme="light">
+        <div class="a-wrap">
+          <div class="a-sec-head a-sec-row">
+            <div><h2 id="more-t" class="a-h2">À lire <em>aussi</em></h2></div>
+            <a class="a-link" href="/blog/">Tous les articles</a>
+          </div>
+          <div class="a-posts bl-two">
+            {similaires.map((x) => (
+              <a class="a-post" href={`/blog/${x.id}/`} data-rise>
+                <Couverture a={x} />
+                <p class="a-post-m">{x.data.categorie} · <time datetime={iso(x.data.date)}>{dateFr(x.data.date)}</time> · {lecture(x.body)}&nbsp;min</p>
+                <h3>{x.data.titre}</h3>
               </a>
             ))}
           </div>
         </div>
       </section>
     )}
+
+    {a.data.faq?.length && <Faq items={a.data.faq.map(({ q, r }) => ({ q: fr(q), r: fr(r) }))} />}
   </main>
   <Footer />
-  <Cursor />
   <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
-  <script src="../../scripts/site.js"></script>
+  <script src="../../scripts/air.js"></script>
   <script>
     // Sommaire : surligne la partie en cours de lecture.
-    const liens = [...document.querySelectorAll('.toc a')];
+    const liens = [...document.querySelectorAll('.bl-toc a')];
     if (liens.length) {
       const titres = liens.map((l) => document.getElementById(decodeURIComponent(l.hash.slice(1)))).filter(Boolean);
       const maj = () => {
@@ -145,4 +131,4 @@ const jsonld = {
       addEventListener('scroll', maj, { passive: true }); maj();
     }
   </script>
-</Base>
+</Air>
