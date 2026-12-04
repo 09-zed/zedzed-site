@@ -18,6 +18,9 @@ const { Content } = await render(p);
 const label = d.etiquette ?? (d.concept ? 'Projet concept' : null);
 const src = (img, w) => img.replace('.webp', `-${w}.webp`);
 const desc = (p.body ?? '').trim();
+// Description pour Google : 160 caractères au plus, coupée sur un mot.
+const cut = (t, n = 160) => (t.length <= n ? t : t.slice(0, t.lastIndexOf(' ', n - 1)) + '…');
+const meta = cut(`${d.nom} — ${d.type ?? 'projet'} par zedzed (${d.secteur.toLowerCase()}${label ? `, ${label.toLowerCase()}` : ''}). ${desc}`);
 
 const jsonld = {
   '@context': 'https://schema.org',
@@ -30,7 +33,7 @@ const jsonld = {
   creator: { '@id': `${site.url}/#zedzed` },
 };
 ---
-<Air title={`${d.nom} — ${d.type ?? d.secteur} | zedzed`} description={`${d.nom} (${d.secteur.toLowerCase()}) : ${desc}`.slice(0, 158)}>
+<Air title={`${d.nom} — ${d.type ?? d.secteur} | zedzed`} description={meta}>
   <Nav />
   <main id="contenu">
     <header class="s-hero r-hero" id="top" data-theme="light">

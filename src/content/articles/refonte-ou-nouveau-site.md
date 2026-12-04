@@ -1,7 +1,7 @@
 ---
 titre: "Refonte ou nouveau site : comment choisir ?"
 seo: "Refonte ou nouveau site internet : comment choisir ?"
-description: "Votre site ne vous ramène plus de clients ? Les signes qui ne trompent pas, quand une refonte suffit, quand repartir de zéro, et comment ne pas perdre votre référencement."
+description: "Votre site ne vous ramène plus de clients ? Les signes qui ne trompent pas, quand une refonte suffit, quand repartir de zéro, sans perdre votre référencement."
 extrait: "Votre site a quelques années et il ne vous ramène plus grand-chose. Faut-il le retoucher ou tout reprendre ? Les signes à regarder, et ce qui fait pencher d’un côté ou de l’autre."
 date: 2026-11-30T12:00:00
 categorie: Sites
