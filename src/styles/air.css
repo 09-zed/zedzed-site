@@ -657,6 +657,9 @@ html.menu-open .a-nav::before,html.menu-open .a-nav::after{display:none}
 .bl-prose ul,.bl-prose ol{padding-left:1.2em}
 .bl-prose li{margin-bottom:.45em}
 .bl-prose li::marker{color:var(--muted-ink)}
+.bl-prose figure{margin:2em 0}
+.bl-prose figure img{display:block;width:100%;height:auto;border-radius:var(--r-card);border:1px solid var(--line-ink)}
+.bl-prose figcaption{margin-top:10px;font-size:var(--t-ui);line-height:1.5;color:var(--muted-ink)}
 .bl-prose blockquote{margin:1.6em 0;padding-left:20px;border-left:2px solid var(--cobalt);color:var(--ink)}
 .bl-prose table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
 .bl-prose th,.bl-prose td{padding:12px 14px 12px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line-ink)}
