@@ -164,6 +164,17 @@ if (!reduce) {
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
+  // Accueil : l'abeille s'imprime, puis la page descend toute seule jusqu'au titre (personne n'a besoin de défiler)
+  const introBox = $('[data-intro]'), introPin = $('.a-intro-pin');
+  if (introBox && introPin && scrollY < 5) {
+    const end = () => Math.max(0, introBox.offsetHeight - introPin.offsetHeight);
+    const go = setTimeout(() => {
+      if (scrollY < 5) lenis.scrollTo(end(), { duration: 1.6, easing: (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2) });
+    }, 1700);
+    // si le visiteur défile ou touche l'écran avant, on le laisse faire
+    ['wheel', 'touchstart', 'keydown'].forEach((ev) => addEventListener(ev, () => clearTimeout(go), { once: true, passive: true }));
+  }
+
   $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
     const target = $(a.getAttribute('href'));
     if (!target) return;
