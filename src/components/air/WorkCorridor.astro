@@ -1,0 +1,36 @@
+---
+// Projets en couloir : la section reste épinglée et on avance dans un couloir en perspective.
+// Les projets sont accrochés aux murs, à gauche puis à droite ; leur nom s'affiche en bas quand on passe devant.
+import { getCollection } from 'astro:content';
+interface Props { id?: string }
+const { id = 'projets' } = Astro.props;
+const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
+const src = (img: string, w: number) => img.replace('.webp', `-${w}.webp`);
+const type = (p: (typeof projets)[number]) => `${p.data.etiquette ?? (p.data.concept ? 'Concept' : 'Client')} · ${p.data.secteur}`;
+---
+<section class="a-cor is-flat" id={id} aria-labelledby={`${id}-t`} data-corridor data-theme="ink">
+  <div class="a-cor-pin" data-cor-pin>
+    <div class="a-cor-head" data-cor-head>
+      <h2 id={`${id}-t`} class="a-h2"><slot /></h2>
+      <a class="a-link" href="/realisations/">Toutes les réalisations</a>
+    </div>
+    <div class="a-cor-world a-cor-rails" aria-hidden="true">
+      <span class="a-cor-line" data-cor-line="l-t"></span><span class="a-cor-line" data-cor-line="l-b"></span>
+      <span class="a-cor-line" data-cor-line="r-t"></span><span class="a-cor-line" data-cor-line="r-b"></span>
+    </div>
+    <div class="a-cor-world" data-cor-world>
+      {projets.map((p, i) => (
+        <article class="a-proj a-cor-card" style={`--d:-${(i * 1.7) % 10}s`} data-cor-card data-nom={p.data.nom} data-type={type(p)} data-href={`/realisations/${p.id}/`}>
+          <div class="a-proj-img">
+            <img src={src(p.data.image, 1000)} srcset={`${src(p.data.image, 640)} 640w, ${src(p.data.image, 1000)} 1000w, ${src(p.data.image, 1400)} 1400w`} sizes="(max-width: 820px) 70vw, 50vw" alt={p.data.alt} width={p.data.largeur} height={p.data.hauteur} loading="lazy" decoding="async" />
+          </div>
+          <div class="a-proj-meta">
+            <h3><a href={`/realisations/${p.id}/`}>{p.data.nom}</a></h3>
+            <span>{type(p)}</span>
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="a-cor-cap" data-cor-cap aria-hidden="true"><a href="#" tabindex="-1" data-cor-cap-a><b data-cor-cap-n></b><span data-cor-cap-t></span></a></p>
+  </div>
+</section>
