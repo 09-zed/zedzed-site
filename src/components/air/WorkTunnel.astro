@@ -1,0 +1,30 @@
+---
+// Projets en tunnel : la section reste épinglée et on avance dans la profondeur ; chaque projet arrive du fond,
+// s'arrête net au premier plan, puis passe derrière nous pour laisser venir le suivant.
+import { getCollection } from 'astro:content';
+interface Props { id?: string }
+const { id = 'projets' } = Astro.props;
+const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
+const src = (img: string, w: number) => img.replace('.webp', `-${w}.webp`);
+---
+<section class="a-tun is-flat" id={id} aria-labelledby={`${id}-t`} data-tunnel data-theme="ink">
+  <div class="a-tun-pin" data-tun-pin>
+    <div class="a-tun-head" data-tun-head>
+      <h2 id={`${id}-t`} class="a-h2"><slot /></h2>
+      <a class="a-link" href="/realisations/">Toutes les réalisations</a>
+    </div>
+    <div class="a-tun-stage">
+      {projets.map((p, i) => (
+        <article class="a-proj a-tun-card" style={`--d:-${(i * 1.7) % 10}s`} data-tun-card>
+          <div class="a-proj-img">
+            <img src={src(p.data.image, 1000)} srcset={`${src(p.data.image, 640)} 640w, ${src(p.data.image, 1000)} 1000w, ${src(p.data.image, 1400)} 1400w`} sizes="(max-width: 820px) 86vw, 60vw" alt={p.data.alt} width={p.data.largeur} height={p.data.hauteur} loading="lazy" decoding="async" />
+          </div>
+          <div class="a-proj-meta">
+            <h3><a href={`/realisations/${p.id}/`}>{p.data.nom}</a></h3>
+            <span>{p.data.etiquette ?? (p.data.concept ? 'Concept' : 'Client')} · {p.data.secteur}</span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

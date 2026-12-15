@@ -223,8 +223,36 @@ if (!reduce) {
       $$('[data-par]').forEach((img) => gsap.fromTo(img, { xPercent: -6 }, { xPercent: 6, ease: 'none', scrollTrigger: { trigger: img.closest('.a-proj'), containerAnimation: slide, start: 'left right', end: 'right left', scrub: true } }));
     });
     mm.add('(max-width: 820px)', () => {
-      $$('.a-proj').forEach((p) => gsap.from(p, { y: 48, autoAlpha: 0, duration: 1, ease: EASE, scrollTrigger: { trigger: p, start: 'top 88%' } }));
+      $$('.a-proj:not(.a-tun-card)').forEach((p) => gsap.from(p, { y: 48, autoAlpha: 0, duration: 1, ease: EASE, scrollTrigger: { trigger: p, start: 'top 88%' } }));
     });
+
+    /* 3 bis. Projets en tunnel (accueil) : on avance dans la profondeur, un projet après l'autre */
+    const tun = $('[data-tunnel]');
+    if (tun) {
+      tun.classList.remove('is-flat');
+      const cards = $$('[data-tun-card]', tun), head = $('[data-tun-head]', tun), N = cards.length;
+      const gap = () => Math.max(900, innerHeight * 1.1); // distance entre deux projets, en profondeur
+      const clamp = (v) => Math.min(1, Math.max(0, v));
+      const render = (p) => {
+        // la caméra ralentit devant chaque projet, le temps de le lire, puis repart
+        const x = p * (N - 1 + .9) - .9, dwell = x - .8 * Math.sin(2 * Math.PI * x) / (2 * Math.PI);
+        const d = gap(), cam = (dwell + .9) * d;
+        cards.forEach((c, i) => {
+          const z = cam - (i * d + d * .9); // 0 = au premier plan ; négatif = au fond ; positif = derrière nous
+          const last = i === N - 1;
+          const op = z < 0 ? clamp((z + 2.3 * d) / (.8 * d)) : last ? 1 : clamp(1 - z / (.32 * d));
+          c.style.transform = `translate3d(-50%, -50%, ${z.toFixed(1)}px)`;
+          c.style.opacity = op.toFixed(3);
+          c.style.visibility = op <= .001 ? 'hidden' : 'visible';
+          c.style.pointerEvents = Math.abs(z) < .3 * d ? 'auto' : 'none';
+        });
+        head.style.opacity = String(clamp(1 - p * N * 1.4));
+        head.style.transform = `translateY(${(-p * N * 60).toFixed(1)}px)`;
+      };
+      const st = { p: 0 };
+      gsap.to(st, { p: 1, ease: 'none', onUpdate: () => render(st.p), scrollTrigger: { trigger: tun, start: 'top top', end: () => '+=' + Math.round(innerHeight * N * .95), pin: '[data-tun-pin]', scrub: .6, invalidateOnRefresh: true, onRefresh: () => render(st.p) } });
+      render(0);
+    }
 
     /* 4. Affiche : le texte géant traverse l'écran, le ciel s'éclaircit derrière */
     if ($('[data-poster]')) gsap.fromTo('[data-poster-t]', { xPercent: 30 }, { xPercent: -55, ease: 'none', scrollTrigger: { trigger: '[data-poster]', start: 'top bottom', end: 'bottom top', scrub: true } });
