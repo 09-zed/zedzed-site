@@ -72,15 +72,15 @@ if (beeSpot && beeFly && navLogo && !reduce) {
   beeFly.classList.add('is-fixed');
   const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const lerp = (a, b, t) => a + (b - a) * t;
-  const introEl = $('[data-intro]'), pinEl = $('.a-intro-pin'), hint = $('[data-intro-hint]');
+  const hint = null;
   // Mesures prises une fois (et à chaque vrai changement de largeur), jamais pendant le défilement :
   // la hauteur de l'épinglage est en « svh », stable même quand la barre d'adresse de l'iPhone se replie.
   const M = { run: 1, ax: 0, ay: 0, aw: 1, bx: 0, by: 0, bw: 1, lastW: 0 };
   const measure = () => {
     M.lastW = innerWidth;
-    M.run = Math.max(1, (introEl ? introEl.offsetHeight : 0) - (pinEl ? pinEl.offsetHeight : innerHeight));
-    const pr = pinEl.getBoundingClientRect();
-    M.ax = pr.left + beeSpot.offsetLeft; M.ay = beeSpot.offsetTop; M.aw = beeSpot.offsetWidth; // repère : le haut de l'écran pendant l'intro
+    M.run = Math.max(1, innerHeight * .45); // l'abeille rejoint la barre sur un demi-écran de défilement
+    const sr = beeSpot.getBoundingClientRect();
+    M.ax = sr.left; M.ay = sr.top + scrollY; M.aw = sr.width; // sa place dans la page, au-dessus du titre
     const b = navLogo.querySelector('svg').getBoundingClientRect();
     M.bx = b.left; M.by = b.top; M.bw = b.width;
     beeFly.style.width = beeFly.style.height = `${M.aw}px`;
@@ -92,7 +92,7 @@ if (beeSpot && beeFly && navLogo && !reduce) {
     const p = progress(), e = ease(p);
     const size = lerp(M.aw, M.bw, e);
     // l'abeille ne remonte jamais au-dessus de la barre : elle s'y accroche et rétrécit jusqu'à devenir le logo
-    const top = Math.max(M.ay, M.by);
+    const top = Math.max(M.ay - scrollY, M.by); // elle suit la page, puis s'accroche à la barre
     beeFly.style.transform = `translate3d(${lerp(M.ax, M.bx, e).toFixed(1)}px, ${lerp(top, M.by, e).toFixed(1)}px, 0) scale(${(size / M.aw).toFixed(4)})`;
     const swap = Math.min(1, Math.max(0, (p - .82) / .18));
     beeFly.style.opacity = String(1 - swap);

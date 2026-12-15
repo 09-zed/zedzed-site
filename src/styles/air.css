@@ -419,7 +419,9 @@ em{font-style:normal}
 @keyframes bee-print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
 [data-nav-logo]{transition:opacity 200ms linear}
 @media (prefers-reduced-motion:reduce){.is-printing .a-bee-t{animation:none}}
-@media (prefers-reduced-motion:reduce){.a-intro{height:100svh}.a-hero-in{margin-top:0}}
+/* Accueil : l'abeille est posée au-dessus du titre, visible tout de suite avec lui */
+.a-hero-home{margin:0 auto;padding-top:clamp(92px,13vh,150px)}
+.a-bee-hero{width:clamp(84px,10vw,136px);margin-bottom:clamp(14px,2.4vh,26px)}
 
 /* Menu mobile : bouton à deux traits qui se croisent, panneau plein écran encre */
 .a-burger{display:none;position:relative;width:44px;height:44px;border:0;background:transparent;color:inherit;cursor:pointer;touch-action:manipulation}
