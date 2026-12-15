@@ -68,13 +68,11 @@ const beeSpot = $('[data-bee-spot]'), beeFly = $('[data-bee-fly]'), navLogo = $(
 if (beeSpot && beeFly && navLogo && !reduce) {
   beeFly.classList.add('is-printing');
   navLogo.style.opacity = '0';
-  document.body.appendChild(beeFly);
-  beeFly.classList.add('is-fixed');
   const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const lerp = (a, b, t) => a + (b - a) * t;
-  const hint = null;
-  // Mesures prises une fois (et à chaque vrai changement de largeur), jamais pendant le défilement :
-  // la hauteur de l'épinglage est en « svh », stable même quand la barre d'adresse de l'iPhone se replie.
+  // Sur téléphone, le défilement est géré par le système : une abeille déplacée en JavaScript traînerait derrière la page.
+  // Elle reste donc dans la page, défile avec le titre, et le logo de la barre apparaît quand elle passe dessous.
+  const touch = matchMedia('(hover: none), (pointer: coarse)').matches;
   const M = { run: 1, ax: 0, ay: 0, aw: 1, bx: 0, by: 0, bw: 1, lastW: 0 };
   const measure = () => {
     M.lastW = innerWidth;
@@ -83,23 +81,31 @@ if (beeSpot && beeFly && navLogo && !reduce) {
     M.ax = sr.left; M.ay = sr.top + scrollY; M.aw = sr.width; // sa place dans la page, au-dessus du titre
     const b = navLogo.querySelector('svg').getBoundingClientRect();
     M.bx = b.left; M.by = b.top; M.bw = b.width;
-    beeFly.style.width = beeFly.style.height = `${M.aw}px`;
+    if (!touch) beeFly.style.width = beeFly.style.height = `${M.aw}px`;
   };
-  const progress = () => Math.min(1, Math.max(0, scrollY / M.run));
+  let progress, place;
+  if (touch) {
+    // le logo s'allume pendant que l'abeille glisse sous la barre ; plus rien ne bouge en JavaScript pendant le geste
+    const under = () => M.ay + M.aw * .5 - (M.by + M.bw);
+    progress = () => Math.min(1, Math.max(0, scrollY / Math.max(1, under())));
+    place = () => { queued = false; navLogo.style.opacity = String(Math.min(1, Math.max(0, (scrollY - under()) / 40))); };
+  } else {
+    document.body.appendChild(beeFly);
+    beeFly.classList.add('is-fixed');
+    progress = () => Math.min(1, Math.max(0, scrollY / M.run));
+    place = () => {
+      queued = false;
+      const p = progress(), e = ease(p);
+      const size = lerp(M.aw, M.bw, e);
+      const top = Math.max(M.ay - scrollY, M.by); // elle suit la page, puis s'accroche à la barre
+      beeFly.style.transform = `translate3d(${lerp(M.ax, M.bx, e).toFixed(1)}px, ${lerp(top, M.by, e).toFixed(1)}px, 0) scale(${(size / M.aw).toFixed(4)})`;
+      const swap = Math.min(1, Math.max(0, (p - .82) / .18));
+      beeFly.style.opacity = String(1 - swap);
+      beeFly.style.visibility = swap >= 1 ? 'hidden' : 'visible';
+      navLogo.style.opacity = String(swap);
+    };
+  }
   let queued = false;
-  const place = () => {
-    queued = false;
-    const p = progress(), e = ease(p);
-    const size = lerp(M.aw, M.bw, e);
-    // l'abeille ne remonte jamais au-dessus de la barre : elle s'y accroche et rétrécit jusqu'à devenir le logo
-    const top = Math.max(M.ay - scrollY, M.by); // elle suit la page, puis s'accroche à la barre
-    beeFly.style.transform = `translate3d(${lerp(M.ax, M.bx, e).toFixed(1)}px, ${lerp(top, M.by, e).toFixed(1)}px, 0) scale(${(size / M.aw).toFixed(4)})`;
-    const swap = Math.min(1, Math.max(0, (p - .82) / .18));
-    beeFly.style.opacity = String(1 - swap);
-    beeFly.style.visibility = swap >= 1 ? 'hidden' : 'visible';
-    navLogo.style.opacity = String(swap);
-    if (hint) hint.style.opacity = String(Math.max(0, 1 - p * 5));
-  };
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(place); } };
   addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', () => { if (innerWidth !== M.lastW) { measure(); ask(); } });
@@ -112,11 +118,15 @@ if (beeSpot && beeFly && navLogo && !reduce) {
     const m = { x: 0, y: 0, tx: 0, ty: 0 };
     addEventListener('pointermove', (ev) => { m.tx = ev.clientX / innerWidth - .5; m.ty = ev.clientY / innerHeight - .5; }, { passive: true });
     const t0 = performance.now();
+    let moving = 0;
+    if (touch) addEventListener('scroll', () => { moving = performance.now(); }, { passive: true });
     const spin = (now) => {
       const p = progress();
-      if (p < 1 && !document.hidden) {
+      // sur téléphone, on ne redessine pas pendant le défilement (ni une fois l'abeille sortie de l'écran)
+      const idle = !touch || (now - moving > 180 && p < 1);
+      if (p < 1 && !document.hidden && idle) {
         // au repos : un léger balancement qui suit la souris ; au défilement : un tour complet, pour arriver de face
-        const t = (now - t0) / 1000, e = ease(p), k = 1 - e;
+        const t = (now - t0) / 1000, e = touch ? 0 : ease(p), k = 1 - e;
         m.x += (m.tx - m.x) * .06; m.y += (m.ty - m.y) * .06;
         tir.draw(Math.PI * 2 * e + (.45 * Math.sin(t * .55) + m.x * .6) * k, (-.18 + .08 * Math.sin(t * .4) + m.y * .3) * k);
       }
