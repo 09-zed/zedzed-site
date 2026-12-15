@@ -898,23 +898,24 @@ html.menu-open .a-nav::before,html.menu-open .a-nav::after{display:none}
   .s-step-v{margin-top:20px}
 }
 
-/* Projets en couloir (accueil) : la section est épinglée, les projets sont accrochés aux murs */
-.a-cor{position:relative}
-.a-cor-pin{position:relative;height:100svh;overflow:hidden;perspective:var(--cor-p,800px);perspective-origin:50% 50%}
-.a-cor-pin::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 22% 30% at 50% 50%,var(--void) 0%,rgba(0,0,0,.6) 45%,transparent 100%)}
+/* Projets en couloir (accueil) : la section est épinglée, les visuels tapissent murs, plafond et sol */
+.a-cor{position:relative;background:var(--void)}
+.a-cor-pin{position:relative;height:100svh;overflow:hidden;perspective:var(--cor-p,700px);perspective-origin:50% 50%}
 .a-cor-head{position:absolute;z-index:3;left:0;right:0;top:clamp(88px,13vh,140px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;max-width:calc(var(--maxw) + 2*var(--pad));margin:0 auto;padding:0 var(--pad)}
+.a-cor-list{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .a-cor-world{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
-.a-cor-card{position:absolute;left:0;top:0;width:var(--cor-w,640px);backface-visibility:hidden}
-.a-cor-card .a-proj-img img{transform:none}
-.a-cor-line{position:absolute;left:0;top:0;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.22),rgba(255,255,255,.08) 70%,transparent)}
-.a-cor-cap{position:absolute;z-index:3;left:0;right:0;bottom:clamp(28px,6vh,56px);margin:0;text-align:center;opacity:0;transition:opacity 300ms var(--ease)}
-.a-cor-cap.is-on{opacity:1}
-.a-cor-cap a{text-shadow:0 1px 14px rgba(0,0,0,.7);display:inline-flex;flex-direction:column;gap:6px;align-items:center;text-decoration:none;color:var(--whiteout)}
+.a-cor-pin::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 16% 18% at 50% 50%,var(--void) 30%,rgba(0,0,0,.55) 65%,transparent 100%)}
+.a-cor.is-flat .a-cor-pin::after{display:none}
+.a-cor-pan{position:absolute;left:0;top:0;transform-origin:0 0;display:block;overflow:hidden;background:#111;backface-visibility:hidden}
+.a-cor-pan img{width:100%;height:100%;object-fit:cover;display:block}
+.a-cor-cap{position:absolute;z-index:3;left:50%;top:50%;margin:0;transform:translate(-50%,-50%);display:grid;pointer-events:none}
+.a-cor-cap a{grid-area:1/1;text-shadow:0 1px 16px #000;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;text-decoration:none;color:var(--whiteout);opacity:0;transform:translateY(8px);transition:opacity 300ms var(--ease),transform 300ms var(--ease);white-space:nowrap}
+.a-cor-cap a.is-on{opacity:1;transform:none;pointer-events:auto}
 .a-cor-cap b{font-size:var(--t-sub);font-weight:500;letter-spacing:-.02em}
 .a-cor-cap span{font-size:var(--t-cap);color:var(--muted)}
-/* Sans animation : les projets s'empilent simplement */
-.a-cor.is-flat .a-cor-pin{height:auto;perspective:none;overflow:visible;padding:clamp(80px,10vw,120px) 0}
-.a-cor.is-flat .a-cor-pin::after,.a-cor.is-flat .a-cor-rails,.a-cor.is-flat .a-cor-cap{display:none}
-.a-cor.is-flat .a-cor-head{position:static;margin-bottom:48px}
-.a-cor.is-flat .a-cor-world{position:static;width:auto;height:auto;display:grid;gap:24px;justify-items:center;padding:0 var(--pad)}
-.a-cor.is-flat .a-cor-card{position:relative;width:min(100%,720px);transform:none}
+/* Sans animation : les visuels s'alignent en grille, avec la liste des projets */
+.a-cor.is-flat .a-cor-pin{height:auto;perspective:none;overflow:visible;padding:clamp(80px,10vw,120px) var(--pad)}
+.a-cor.is-flat .a-cor-head{position:static;padding:0;margin:0 auto 32px}
+.a-cor.is-flat .a-cor-list{position:static;width:auto;height:auto;clip-path:none;white-space:normal;max-width:var(--maxw);margin:0 auto 32px;padding:0;list-style:none;display:grid;gap:10px}
+.a-cor.is-flat .a-cor-list span{color:var(--muted);font-size:var(--t-cap)}
+.a-cor.is-flat .a-cor-world,.a-cor.is-flat .a-cor-cap{display:none}

@@ -226,67 +226,61 @@ if (!reduce) {
       $$('.a-proj:not(.a-cor-card)').forEach((p) => gsap.from(p, { y: 48, autoAlpha: 0, duration: 1, ease: EASE, scrollTrigger: { trigger: p, start: 'top 88%' } }));
     });
 
-    /* 3 bis. Projets en couloir (accueil) : on avance entre deux murs où les projets sont accrochés */
+    /* 3 bis. Projets en couloir (accueil) : on avance dans un couloir tapissé des visuels, projet après projet */
     const cor = $('[data-corridor]');
     if (cor) {
       cor.classList.remove('is-flat');
       const pin = $('[data-cor-pin]', cor), world = $('[data-cor-world]', cor), head = $('[data-cor-head]', cor);
-      const cards = $$('[data-cor-card]', cor), lines = $$('[data-cor-line]', cor), N = cards.length;
-      const cap = $('[data-cor-cap]', cor), capA = $('[data-cor-cap-a]', cor), capN = $('[data-cor-cap-n]', cor), capT = $('[data-cor-cap-t]', cor);
+      const pans = $$('.a-cor-pan', cor), caps = $$('[data-cap]', cor);
+      const K = 1 + Math.max(...pans.map((p) => +p.dataset.k)); // nombre de tranches
+      const SLOTS = K / caps.length;
       const clamp = (v) => Math.min(1, Math.max(0, v));
       const G = {};
       const layout = () => {
         const vw = innerWidth, vh = innerHeight, small = vw < 821;
-        G.P = small ? 520 : 820;                                // perspective
-        G.h = small ? vh * .3 : Math.min(vh * .46, vw * .3);    // hauteur d'une carte
-        G.w = G.h * 1.5;                                        // largeur (elle part dans la profondeur)
-        G.x = small ? vw * .44 : Math.min(vw * .36, 620);       // distance du centre aux murs
-        G.a = small ? 58 : 74;                                  // les projets sont tournés vers nous, moins de biais sur téléphone
-        G.S = G.w * .8;                                         // écart entre deux projets
-        G.z0 = G.P * .9;                                        // le premier projet commence un peu devant nous
-        G.end = G.z0 + (N - 1) * G.S + G.w * 1.1;               // trajet total de la caméra
-        pin.style.setProperty('--cor-p', `${G.P}px`); pin.style.setProperty('--cor-w', `${G.w}px`);
-        cards.forEach((c, i) => {
-          const left = i % 2 === 0, z = -(G.z0 + i * G.S + G.w / 2);
-          c._z = z;
-          c.style.transform = `translate3d(${left ? -G.x : G.x}px, 0, ${z}px) rotateY(${left ? G.a : -G.a}deg) translate(-50%, -50%)`;
-        });
-        // les arêtes du couloir : fixes, elles partent de juste devant nous vers le fond
-        const len = G.P * 5, ly = G.h * .8;
-        lines.forEach((l) => {
-          const [side, pos] = l.dataset.corLine.split('-'), left = side === 'l';
-          l.style.width = `${len}px`;
-          l.style.transform = `translate3d(${left ? -G.x * 1.15 : G.x * 1.15}px, ${pos === 't' ? -ly : ly}px, -40px) rotateY(${left ? 90 : -90}deg)`;
-          l.style.transformOrigin = left ? '0 0' : '100% 0';
-          if (!left) l.style.left = `${-len}px`;
+        G.P = small ? 460 : 700;                       // perspective
+        G.X = small ? vw * .44 : Math.min(vw * .3, 560); // demi-largeur du couloir
+        G.Y = small ? vh * .3 : vh * .33;              // demi-hauteur
+        const hs = G.Y * 2 * .78;                      // hauteur d'un visuel sur les murs
+        G.L = small ? hs * .95 : hs * 1.35;            // longueur d'une tranche
+        const gap = 8, wc = G.X * 2 * .72;             // largeur d'un visuel au plafond et au sol
+        G.z0 = G.P * .55;
+        G.end = G.z0 + (K - .5) * G.L;                 // trajet de la caméra : jusqu'à la dernière tranche
+        pin.style.setProperty('--cor-p', `${G.P}px`);
+        pans.forEach((p) => {
+          const k = +p.dataset.k, w = p.dataset.w, z = -(G.z0 + k * G.L + G.L / 2);
+          p._z = z;
+          const side = w === 'l' || w === 'r';
+          p.style.width = `${side ? G.L - gap : wc}px`;
+          p.style.height = `${side ? hs : G.L - gap}px`;
+          const t = w === 'l' ? `translate3d(${-G.X}px,0,${z}px) rotateY(90deg)`
+            : w === 'r' ? `translate3d(${G.X}px,0,${z}px) rotateY(-90deg)`
+            : w === 't' ? `translate3d(0,${-G.Y}px,${z}px) rotateX(-90deg)`
+            : `translate3d(0,${G.Y}px,${z}px) rotateX(90deg)`;
+          p.style.transform = `${t} translate(-50%,-50%)`;
         });
       };
-      let active = -1;
+      let room = -2;
       const render = (p) => {
         const cam = p * G.end;
-        world.style.transform = `translate3d(0, 0, ${cam.toFixed(1)}px)`;
-        let best = -1, bd = 1e9;
-        cards.forEach((c, i) => {
-          const z = c._z + cam; // position par rapport à nous (0 = à notre hauteur)
-          const far = clamp((z + G.P * 4.2) / (G.P * 1.2)); // brouillard au fond
-          const gone = z - G.w / 2 > G.P * .6;              // déjà derrière nous
-          c.style.opacity = far.toFixed(3);
-          c.style.visibility = gone || far <= 0 ? 'hidden' : 'visible';
-          // le nom affiché est celui du projet le plus proche encore devant nous
-          const dz = -(z - G.w * .25);
-          if (!gone && far > .5 && dz > 0 && dz < bd) { bd = dz; best = i; }
+        world.style.transform = `translate3d(0,0,${cam.toFixed(1)}px)`;
+        pans.forEach((el) => {
+          const z = el._z + cam;                             // 0 = à notre hauteur
+          const far = clamp((z + G.P * 4.2) / (G.P * 1.6));    // le fond se perd dans le noir
+          const gone = z - G.L / 2 > G.P * .35;              // déjà derrière nous
+          el.style.opacity = far.toFixed(3);
+          el.style.visibility = gone || far <= 0 ? 'hidden' : 'visible';
         });
-        if (best !== active) {
-          active = best;
-          cap.classList.toggle('is-on', best >= 0);
-          if (best >= 0) { const c = cards[best]; capN.textContent = c.dataset.nom; capT.textContent = c.dataset.type; capA.href = c.dataset.href; }
-        }
-        head.style.opacity = String(clamp(1 - p * N * 1.6));
-        head.style.transform = `translateY(${(-p * N * 60).toFixed(1)}px)`;
+        // la salle qu'on traverse : celle de la tranche juste devant nous
+        const k = Math.min(K - 1, Math.max(0, Math.floor((cam - G.z0 + G.L * .5) / G.L)));
+        const r = p < .02 ? -1 : Math.floor(k / SLOTS);
+        if (r !== room) { room = r; caps.forEach((c, i) => c.classList.toggle('is-on', i === r)); }
+        head.style.opacity = String(clamp(1 - p * caps.length * 1.6));
+        head.style.transform = `translateY(${(-p * caps.length * 60).toFixed(1)}px)`;
       };
       const st = { p: 0 };
       layout();
-      gsap.to(st, { p: 1, ease: 'none', onUpdate: () => render(st.p), scrollTrigger: { trigger: cor, start: 'top top', end: () => '+=' + Math.round(innerHeight * N * 1.1), pin, scrub: .6, invalidateOnRefresh: true, onRefresh: () => { layout(); render(st.p); } } });
+      gsap.to(st, { p: 1, ease: 'none', onUpdate: () => render(st.p), scrollTrigger: { trigger: cor, start: 'top top', end: () => '+=' + Math.round(innerHeight * caps.length * 1.15), pin, scrub: .6, invalidateOnRefresh: true, onRefresh: () => { layout(); render(st.p); } } });
       render(0);
     }
 
