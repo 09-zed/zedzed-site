@@ -606,7 +606,12 @@ html.menu-open .a-nav::before,html.menu-open .a-nav::after{display:none}
 .r-gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .r-gal figure{margin:0;border-radius:var(--r-card);overflow:hidden;border:1px solid var(--line-ink)}
 .r-gal figure.is-large{grid-column:1/-1}
-.r-gal img{display:block;width:100%;height:auto}
+.r-gal img,.r-gal video{display:block;width:100%;height:auto}
+.r-gal figure{position:relative}
+.r-vid-btn{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.85);color:#111;cursor:pointer}
+.r-vid-btn .v-pause,.r-vid-btn.is-on .v-play{display:none}
+.r-vid-btn.is-on .v-pause{display:block}
+.r-vid-btn:focus-visible{outline:2px solid #111;outline-offset:2px}
 .r-next{display:flex;align-items:center;justify-content:space-between;gap:24px;color:var(--whiteout);text-decoration:none}
 .r-next-t{display:flex;flex-direction:column;gap:8px}
 .r-next small{font-size:var(--t-ui);color:var(--muted)}
