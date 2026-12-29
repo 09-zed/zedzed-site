@@ -12,12 +12,36 @@ travail:
   - Direction artistique
   - Design de la boutique
   - Illustration animée
-eparpille: true
 galerie:
-  - { src: /img/projets/alvea-navigation.webp, video: /video/alvea-navigation.mp4, alt: "Le défilement de la boutique Alvéa, de l’accueil au pied de page : produits, conseils d’utilisation, histoire de la marque et questions", largeur: 1080, hauteur: 1080 }
-  - { src: /img/projets/alvea-iphone.webp, alt: "L’accueil d’Alvéa sur un iPhone tenu en main, dans une lumière chaude", largeur: 1200, hauteur: 1200 }
-  - { src: /img/projets/alvea-ipad.webp, alt: "La boutique Alvéa sur une tablette posée au bord d’une piscine : illustration à l’aquarelle, photos produit et histoire de la marque", largeur: 1200, hauteur: 1200 }
-  - { src: /img/projets/alvea-illustration.webp, video: /video/alvea-illustration.mp4, alt: "Illustration animée à l’aquarelle : le flacon Alvéa posé sur une pierre face à la mer, entre aloe vera et camomille", largeur: 1280, hauteur: 720 }
-  - { src: /img/projets/alvea-pages.webp, alt: "La page d’accueil Alvéa en deux colonnes : les produits et les trois gestes à gauche, l’histoire, les questions et le pied de page à l’aquarelle à droite", largeur: 1600, hauteur: 1200 }
+  - src: /img/projets/alvea-iphone.webp
+    alt: "L’accueil d’Alvéa sur un iPhone tenu en main, dans une lumière chaude"
+    largeur: 1254
+    hauteur: 1254
+    bloc: droite
+    texte: "Alvéa vend une brume après-soleil et sa recharge. Avec si peu à montrer, le produit peut prendre tout l’écran : une main, un geste, un bouton."
+  - src: /img/projets/alvea-navigation.webp
+    video: /video/alvea-navigation.mp4
+    alt: "Le défilement de la boutique Alvéa, de l’accueil au pied de page : produits, conseils d’utilisation, histoire de la marque et questions"
+    largeur: 1080
+    hauteur: 1080
+    bloc: gauche
+  - src: /img/projets/alvea-ipad.webp
+    alt: "La boutique Alvéa sur une tablette posée au bord d’une piscine : illustration à l’aquarelle, photos produit et histoire de la marque"
+    largeur: 1254
+    hauteur: 1254
+    bloc: decale
+    texte: "Les prix d’abord, puis les gestes du soir, l’histoire et les questions."
+  - src: /img/projets/alvea-illustration.webp
+    video: /video/alvea-illustration.mp4
+    alt: "Illustration animée à l’aquarelle : le flacon Alvéa posé sur une pierre face à la mer, entre aloe vera et camomille"
+    largeur: 1280
+    hauteur: 720
+    bloc: plein
+  - src: /img/projets/alvea-pages.webp
+    alt: "La page d’accueil Alvéa en deux colonnes : les produits et les trois gestes à gauche, l’histoire, les questions et le pied de page à l’aquarelle à droite"
+    largeur: 1600
+    hauteur: 1200
+    bloc: inverse
+    texte: "La photo montre le produit. L’aquarelle raconte la plage."
 ---
 Projet concept : une marque de brume après-soleil. Boutique en ligne, direction artistique et illustration animée.

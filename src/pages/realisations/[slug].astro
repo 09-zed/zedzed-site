@@ -15,6 +15,7 @@ export async function getStaticPaths() {
 const { p, next } = Astro.props;
 const d = p.data;
 const { Content } = await render(p);
+const recit = d.galerie?.some((g) => g.bloc);
 const label = d.etiquette ?? (d.concept ? 'Projet concept' : null);
 const src = (img, w) => img.replace('.webp', `-${w}.webp`);
 const desc = (p.body ?? '').trim();
@@ -71,9 +72,9 @@ const jsonld = {
 
     {d.galerie && (
       <section class="a-section r-gal-sec" aria-label={`Visuels du projet ${d.nom}`} data-theme="light">
-        <div class:list={['a-wrap', 'r-gal', d.eparpille && 'r-epar']}>
+        <div class={recit ? 'r-recit' : 'a-wrap r-gal'}>
           {d.galerie.map((g) => (
-            <figure class={g.large ? 'is-large' : ''} data-rise>
+            <figure class={g.bloc ? `is-${g.bloc}` : g.large ? 'is-large' : ''} data-rise>
               <div class="r-tile">
                 {g.video ? (
                   <>
@@ -81,9 +82,10 @@ const jsonld = {
                     <button class="r-vid-btn" type="button" aria-label="Lire la vidéo" data-gal-toggle><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="v-play" d="M5 3l8 5-8 5z" fill="currentColor"/><path class="v-pause" d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor"/></svg></button>
                   </>
                 ) : (
-                  <img src={g.src} srcset={`${src(g.src, 800)} 800w, ${g.src} ${g.largeur}w`} sizes={d.eparpille ? '(max-width: 820px) 80vw, 450px' : g.large ? '(max-width: 1150px) 92vw, 1054px' : '(max-width: 820px) 92vw, 517px'} width={g.largeur} height={g.hauteur} alt={g.alt} loading="lazy" decoding="async" />
+                  <img src={g.src} srcset={`${src(g.src, 800)} 800w, ${g.src} ${g.largeur}w`} sizes={recit ? '(max-width: 820px) 100vw, 60vw' : g.large ? '(max-width: 1150px) 92vw, 1054px' : '(max-width: 820px) 92vw, 517px'} width={g.largeur} height={g.hauteur} alt={g.alt} loading="lazy" decoding="async" />
                 )}
               </div>
+              {g.texte && <figcaption>{g.texte}</figcaption>}
             </figure>
           ))}
         </div>

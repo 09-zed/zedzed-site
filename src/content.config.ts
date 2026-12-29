@@ -23,10 +23,13 @@ const projets = defineCollection({
     travail: z.array(z.string()).optional(),  // ce qu'on a fait, une ligne par point
     contexte: z.string().optional(),          // le point de départ du client, en quelques lignes
     resultat: z.string().optional(),          // ce que ça a changé (seulement si c'est vérifié)
-    eparpille: z.boolean().optional(),        // galerie éparpillée : prévue pour 5 visuels (carré, carré, carré, 16:9, 4:3), positions dans air.css
     galerie: z.array(z.object({               // visuels du projet, dans public/img/projets/ (versions 1600 et -800.webp)
       src: z.string(), alt: z.string(), largeur: z.number(), hauteur: z.number(),
       video: z.string().optional(),           // vidéo muette en boucle (/video/….mp4) ; src sert alors d'image d'attente
+      // mise en page « récit » : dès qu'un visuel a un bloc, la galerie passe en grands visuels décalés avec textes
+      // droite / inverse = grand visuel qui sort de l'écran, texte à côté ; gauche + decale = une paire ; plein = bord à bord
+      bloc: z.enum(['droite', 'inverse', 'gauche', 'decale', 'plein']).optional(),
+      texte: z.string().optional(),           // court texte posé à côté du visuel (récit)
       large: z.boolean().optional(),          // sur toute la largeur (sinon deux par ligne)
     })).optional(),
   }),
