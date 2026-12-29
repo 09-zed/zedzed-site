@@ -13,8 +13,10 @@ travail:
   - Design de la boutique
   - Illustration animée
 galerie:
-  - { src: /img/projets/alvea-navigation.webp, video: /video/alvea-navigation.mp4, alt: "Le défilement de la boutique Alvéa, de l’accueil au pied de page : produits, conseils d’utilisation, histoire de la marque et questions", largeur: 1440, hauteur: 1200, large: true }
-  - { src: /img/projets/alvea-pages.webp, alt: "La page d’accueil Alvéa en deux colonnes : les produits et les trois gestes à gauche, l’histoire, les questions et le pied de page à l’aquarelle à droite", largeur: 1600, hauteur: 1200, large: true }
-  - { src: /img/projets/alvea-illustration.webp, video: /video/alvea-illustration.mp4, alt: "Illustration animée à l’aquarelle : le flacon Alvéa posé sur une pierre face à la mer, entre aloe vera et camomille", largeur: 1280, hauteur: 720, large: true }
+  - { src: /img/projets/alvea-navigation.webp, video: /video/alvea-navigation.mp4, alt: "Le défilement de la boutique Alvéa, de l’accueil au pied de page : produits, conseils d’utilisation, histoire de la marque et questions", largeur: 1080, hauteur: 1080, taille: grand }
+  - { src: /img/projets/alvea-iphone.webp, alt: "L’accueil d’Alvéa sur un iPhone tenu en main, dans une lumière chaude", largeur: 1200, hauteur: 1200, taille: petit }
+  - { src: /img/projets/alvea-ipad.webp, alt: "La boutique Alvéa sur une tablette posée au bord d’une piscine : illustration à l’aquarelle, photos produit et histoire de la marque", largeur: 1200, hauteur: 1200, taille: petit }
+  - { src: /img/projets/alvea-illustration.webp, video: /video/alvea-illustration.mp4, alt: "Illustration animée à l’aquarelle : le flacon Alvéa posé sur une pierre face à la mer, entre aloe vera et camomille", largeur: 1280, hauteur: 720, taille: large }
+  - { src: /img/projets/alvea-pages.webp, alt: "La page d’accueil Alvéa en deux colonnes : les produits et les trois gestes à gauche, l’histoire, les questions et le pied de page à l’aquarelle à droite", largeur: 1600, hauteur: 1200, taille: petit, pleineMobile: true }
 ---
 Projet concept : une marque de brume après-soleil. Boutique en ligne, direction artistique et illustration animée.

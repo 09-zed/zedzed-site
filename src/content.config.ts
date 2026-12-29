@@ -26,6 +26,8 @@ const projets = defineCollection({
     galerie: z.array(z.object({               // visuels du projet, dans public/img/projets/ (versions 1600 et -800.webp)
       src: z.string(), alt: z.string(), largeur: z.number(), hauteur: z.number(),
       video: z.string().optional(),           // vidéo muette en boucle (/video/….mp4) ; src sert alors d'image d'attente
+      taille: z.enum(['grand', 'large', 'petit']).optional(), // galerie en mosaïque (3 colonnes) : grand = 2×2, large = 2×1, petit = 1×1
+      pleineMobile: z.boolean().optional(),   // mosaïque : toute la largeur sur téléphone
       large: z.boolean().optional(),          // sur toute la largeur (sinon deux par ligne)
     })).optional(),
   }),
