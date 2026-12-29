@@ -17,7 +17,7 @@ const projets = defineCollection({
     concept: z.boolean().optional(),
     etiquette: z.string().optional(),  // remplace « Concept » / « Secteur » devant le secteur, ex. « Projet perso »   // projet concept (marque fictive) : affiché « Concept » au lieu de « Secteur »
     accueil: z.boolean().optional(),   // affiché sur la page d'accueil (2 projets max) ; tous sont sur /realisations/
-    ordre: z.number(),
+    ordre: z.number(),         // 1 = tout en haut ; le dernier projet passe en 1 et les autres descendent
     // Page du projet (/realisations/<nom du fichier>/)
     type: z.string().optional(),              // ce qu'on a livré, ex. « Site vitrine », « App mobile »
     travail: z.array(z.string()).optional(),  // ce qu'on a fait, une ligne par point

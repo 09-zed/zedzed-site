@@ -7,7 +7,7 @@ largeur: 2000
 hauteur: 1250
 vignetteHero: /img/proj-courbe-tile.webp
 concept: true
-ordre: 4
+ordre: 6
 type: Site vitrine
 travail:
   - Direction artistique

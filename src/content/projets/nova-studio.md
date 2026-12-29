@@ -8,7 +8,7 @@ hauteur: 960
 lien: https://nova-studio-six-rosy.vercel.app/
 concept: true
 accueil: true
-ordre: 3
+ordre: 5
 type: Landing page
 travail:
   - Direction artistique

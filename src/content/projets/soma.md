@@ -6,7 +6,7 @@ alt: "Le site Sōma sur un écran incliné, sur fond noir : le titre « Architec
 largeur: 2000
 hauteur: 1250
 concept: true
-ordre: 5
+ordre: 2
 type: Site vitrine
 travail:
   - Direction artistique

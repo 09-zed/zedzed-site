@@ -8,7 +8,7 @@ hauteur: 1252
 lien: https://coverlys.fr
 vignetteHero: /img/proj-coverlys-tile.webp
 accueil: true
-ordre: 1
+ordre: 3
 type: Site vitrine
 travail:
   - Site vitrine
