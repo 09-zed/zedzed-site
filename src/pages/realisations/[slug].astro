@@ -15,6 +15,7 @@ export async function getStaticPaths() {
 const { p, next } = Astro.props;
 const d = p.data;
 const { Content } = await render(p);
+const theme = d.sombre ? 'ink' : 'light';
 const recit = d.galerie?.some((g) => g.bloc);
 const label = d.etiquette ?? (d.concept ? 'Projet concept' : null);
 const src = (img, w) => img.replace('.webp', `-${w}.webp`);
@@ -34,10 +35,10 @@ const jsonld = {
   creator: { '@id': `${site.url}/#zedzed` },
 };
 ---
-<Air title={`${d.nom} — ${d.type ?? d.secteur} | zedzed`} description={meta}>
+<Air title={`${d.nom} — ${d.type ?? d.secteur} | zedzed`} description={meta} sombre={d.sombre}>
   <Nav />
-  <main id="contenu">
-    <header class="s-hero r-hero" id="top" data-theme="light">
+  <main id="contenu" class={d.sombre ? 'is-sombre' : undefined}>
+    <header class="s-hero r-hero" id="top" data-theme={theme}>
       <div class="a-wrap">
         <a class="r-back" href="/realisations/" data-hero-up><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Réalisations</a>
         <div class="s-hero-in">
@@ -57,7 +58,7 @@ const jsonld = {
       </div>
     </header>
 
-    <section class="a-section" aria-labelledby="fait-t" data-theme="light">
+    <section class="a-section" aria-labelledby="fait-t" data-theme={theme}>
       <div class="a-wrap r-about">
         <div>
           <h2 id="fait-t" class="a-h2">Ce qu’on a <em>fait</em></h2>
@@ -71,7 +72,7 @@ const jsonld = {
     </section>
 
     {d.galerie && (
-      <section class:list={['a-section', 'r-gal-sec', d.galerieSombre && 'is-sombre']} aria-label={`Visuels du projet ${d.nom}`} data-theme={d.galerieSombre ? 'ink' : 'light'}>
+      <section class="a-section r-gal-sec" aria-label={`Visuels du projet ${d.nom}`} data-theme={theme}>
         <div class={recit ? 'r-recit' : 'a-wrap r-gal'}>
           {d.galerie.map((g) => (
             <figure class={g.bloc ? `is-${g.bloc}` : g.large ? 'is-large' : ''} data-rise>

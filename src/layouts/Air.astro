@@ -2,12 +2,12 @@
 // Mise en page de la refonte (style « Air » : aplats de couleur par section, GSAP + ScrollTrigger).
 import '../styles/air.css';
 import Seo from '../components/Seo.astro';
-const props = Astro.props;
+const { sombre, ...props } = Astro.props; // sombre : page entière sur fond noir
 ---
 <!DOCTYPE html>
-<html lang="fr" class="air">
+<html lang="fr" class:list={['air', sombre && 'air-sombre']}>
 <head>
-  <Seo {...props} themeColor="#f5f5f5" />
+  <Seo {...props} themeColor={sombre ? '#090a0b' : '#f5f5f5'} />
     <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>

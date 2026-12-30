@@ -12,7 +12,7 @@ travail:
   - Direction artistique
   - Maquette de chaque page, ordinateur et mobile
   - Site vitrine
-galerieSombre: true
+sombre: true
 galerie:
   - src: /img/projets/soma-bureau.webp
     alt: "Le site Sōma ouvert sur un ordinateur portable posé sur un muret en béton, dans un rai de lumière"
