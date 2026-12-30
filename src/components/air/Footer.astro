@@ -1,6 +1,8 @@
 ---
 import PixelBee from './PixelBee.astro';
 import { site } from '../../data/site';
+const en = Astro.url.pathname.startsWith('/en/');
+const t = (fr: string, e: string) => (en ? e : fr);
 ---
 <footer class="a-foot" id="reserver">
   <div class="f-scene" data-scene data-theme="ink">
@@ -11,34 +13,36 @@ import { site } from '../../data/site';
   <div class="f-bottom" data-theme="ink">
   <div class="a-wrap f-cta" data-foot-cta>
     <div>
-      <h2 class="a-h2">Parlons de votre <em>projet</em></h2>
+      {en ? <h2 class="a-h2">Let’s talk about your <em>project</em></h2> : <h2 class="a-h2">Parlons de votre <em>projet</em></h2>}
     </div>
     <div class="f-cta-r">
-      <p>Un appel de 20&nbsp;minutes, sans engagement. Vous repartez avec un avis clair, même si ce n’est pas nous.</p>
+      <p>{t('Un appel de 20\u00a0minutes, sans engagement. Vous repartez avec un avis clair, même si ce n’est pas nous.', 'A 20-minute call, no strings attached. You leave with a clear opinion, even if you don’t end up working with us.')}</p>
       <div class="a-acts">
-        <a class="a-btn a-btn-fill" href={`https://cal.com/${site.cal}`} data-book>Réserver un appel de 20&nbsp;min</a>
-        <a class="a-btn a-btn-ghost" href={`mailto:${site.email}`}>Écrire un email</a>
+        <a class="a-btn a-btn-fill" href={`https://cal.com/${site.cal}`} data-book>{t('Réserver un appel de 20\u00a0min', 'Book a 20-min call')}</a>
+        <a class="a-btn a-btn-ghost" href={`mailto:${site.email}`}>{t('Écrire un email', 'Send an email')}</a>
       </div>
     </div>
   </div>
   <div class="a-wrap f-main">
     <div class="f-brand">
-      <a class="f-logo" href="/" aria-label="zedzed, accueil"><PixelBee size={22} /><span>zedzed</span></a>
+      <a class="f-logo" href={t('/', '/en/')} aria-label={t('zedzed, accueil', 'zedzed, home')}><PixelBee size={22} /><span>zedzed</span></a>
       <a class="f-mail" href={`mailto:${site.email}`}>{site.email}</a>
     </div>
     <nav class="f-col" aria-label="Navigation">
       <p>Navigation</p>
-      <a href="/realisations/">Projets</a><a href="/#studio">Services</a><a href="/blog/">Blog</a><a href="/#questions">Questions</a>
+      {en
+        ? <Fragment><a href="/en/#work">Work</a><a href="/en/#studio">Services</a><a href="/en/#process">Process</a><a href="/en/#questions">Questions</a></Fragment>
+        : <Fragment><a href="/realisations/">Projets</a><a href="/#studio">Services</a><a href="/blog/">Blog</a><a href="/#questions">Questions</a></Fragment>}
     </nav>
-    <nav class="f-col" aria-label="Services">
+    {!en && <nav class="f-col" aria-label="Services">
       <p>Services</p>
       <a href="/creation-site-vitrine/">Sites vitrines</a><a href="/developpement-web-app/">Web apps</a><a href="/referencement-local/">Référencement local</a>
-    </nav>
+    </nav>}
     <div class="f-col">
-      <p>Informations</p>
-      <a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a><a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a><a href={site.x} target="_blank" rel="noopener">X</a>
+      <p>{t('Informations', 'Information')}</p>
+      <a href="/mentions-legales/" hreflang="fr">{t('Mentions légales', 'Legal notice (French)')}</a><a href="/confidentialite/" hreflang="fr">{t('Confidentialité', 'Privacy (French)')}</a><a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a><a href={site.x} target="_blank" rel="noopener">X</a>
     </div>
   </div>
-  <div class="a-wrap f-bar"><p>© {new Date().getFullYear()} zedzed</p><p><a href="#top">Haut de page</a></p></div>
+  <div class="a-wrap f-bar"><p>© {new Date().getFullYear()} zedzed</p><p><a href="#top">{t('Haut de page', 'Back to top')}</a></p></div>
   </div>
 </footer>

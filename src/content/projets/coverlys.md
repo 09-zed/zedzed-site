@@ -12,5 +12,12 @@ ordre: 3
 type: Site vitrine
 travail:
   - Site vitrine
+en:
+  secteur: "Construction"
+  alt: "The Coverlys website on a desktop screen: a headline above a building clad in metal"
+  description: "Cladding, roofing and waterproofing across north-eastern France. Website."
+  type: "Website"
+  travail:
+    - "Website"
 ---
 Bardage, couverture et étanchéité dans tout le Grand Est. Site vitrine.

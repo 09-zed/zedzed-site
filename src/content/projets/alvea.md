@@ -43,5 +43,23 @@ galerie:
     hauteur: 1200
     bloc: inverse
     texte: "La photo montre le produit. L’aquarelle raconte la plage."
+en:
+  secteur: "Cosmetics"
+  alt: "The Alvéa store homepage: a hand presses a bottle of after-sun mist, with a “Discover the mist” button"
+  description: "Concept project: an after-sun mist brand. Online store, art direction and animated illustration."
+  type: "Online store"
+  travail:
+    - "Art direction"
+    - "Store design"
+    - "Animated illustration"
+  galerie:
+    - alt: "The Alvéa homepage on an iPhone held in hand, in warm light"
+      texte: "Alvéa sells one after-sun mist and its refill. With so little to show, the product can take the whole screen: one hand, one gesture, one button."
+    - alt: "Scrolling through the Alvéa store from top to bottom: products, how to use them, brand story and questions"
+    - alt: "The Alvéa store on a tablet by a pool: watercolour illustration, product photos and brand story"
+      texte: "Prices first, then the evening routine, the story and the questions."
+    - alt: "Animated watercolour illustration: the Alvéa bottle on a rock facing the sea, between aloe vera and chamomile"
+    - alt: "The Alvéa homepage in two columns: products and the three steps on the left, story, questions and watercolour footer on the right"
+      texte: "Photography shows the product. Watercolour tells the beach."
 ---
 Projet concept : une marque de brume après-soleil. Boutique en ligne, direction artistique et illustration animée.

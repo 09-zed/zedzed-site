@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectPage from '../../../components/air/ProjectPage.astro';
+// Page d'un projet en anglais : /en/work/<nom du fichier .md>/ (si le champ « en » est rempli)
+export async function getStaticPaths() {
+  const projets = (await getCollection('projets', ({ data }) => !!data.en)).sort((a, b) => a.data.ordre - b.data.ordre);
+  return projets.map((p, i) => ({ params: { slug: p.id }, props: { p, next: projets[(i + 1) % projets.length] } }));
+}
+---
+<ProjectPage {...Astro.props} />

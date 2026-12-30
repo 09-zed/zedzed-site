@@ -1,31 +1,36 @@
 ---
 import PixelBee from './PixelBee.astro';
+// alt : la même page dans l'autre langue ; sans elle, le bouton de langue mène à l'accueil.
+interface Props { alt?: string }
+const en = Astro.url.pathname.startsWith('/en/');
+const t = (fr: string, e: string) => (en ? e : fr);
+const { alt = en ? '/' : '/en/' } = Astro.props;
+const home = t('/', '/en/');
+const links = en
+  ? [['Work', '/en/#work'], ['Services', '/en/#studio'], ['Process', '/en/#process'], ['Questions', '/en/#questions']]
+  : [['Projets', '/realisations/'], ['Studio', '/#studio'], ['Blog', '/blog/'], ['Questions', '/#questions']];
 ---
-<a class="skip" href="#contenu">Aller au contenu</a>
+<a class="skip" href="#contenu">{t('Aller au contenu', 'Skip to content')}</a>
 <header class="a-nav" data-nav>
   <div class="a-nav-in">
-    <nav class="a-links" aria-label="Navigation principale">
-      <a href="/realisations/">Projets</a>
-      <a href="/#studio">Studio</a>
-      <a href="/blog/">Blog</a>
-      <a href="/#questions">Questions</a>
+    <nav class="a-links" aria-label={t('Navigation principale', 'Main navigation')}>
+      {links.map(([n, h]) => <a href={h}>{n}</a>)}
     </nav>
-    <a class="a-brand" href="/" aria-label="zedzed, accueil" data-nav-logo><PixelBee size={30} /></a>
+    <a class="a-brand" href={home} aria-label={t('zedzed, accueil', 'zedzed, home')} data-nav-logo><PixelBee size={30} /></a>
     <div class="a-nav-end">
-      <a class="a-btn a-btn-ghost a-nav-cta" href="https://cal.com/zedzed/20min" data-book>Réserver un appel</a>
-      <button class="a-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu" data-burger><i></i><i></i></button>
+      <a class="a-lang" href={alt} hreflang={t('en', 'fr')} lang={t('en', 'fr')} aria-label={t('View in English', 'Voir en français')}>{t('EN', 'FR')}</a>
+      <a class="a-btn a-btn-ghost a-nav-cta" href="https://cal.com/zedzed/20min" data-book>{t('Réserver un appel', 'Book a call')}</a>
+      <button class="a-burger" type="button" aria-label={t('Ouvrir le menu', 'Open menu')} aria-expanded="false" aria-controls="menu" data-burger><i></i><i></i></button>
     </div>
   </div>
 </header>
 <div class="a-menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" data-menu hidden data-lenis-prevent>
-  <nav class="a-menu-in" aria-label="Menu principal">
-    <a href="/realisations/">Projets</a>
-    <a href="/#studio">Studio</a>
-    <a href="/blog/">Blog</a>
-    <a href="/#questions">Questions</a>
+  <nav class="a-menu-in" aria-label={t('Menu principal', 'Main menu')}>
+    {links.map(([n, h]) => <a href={h}>{n}</a>)}
   </nav>
   <div class="a-menu-foot">
-    <a class="a-btn a-btn-fill a-btn-full" href="https://cal.com/zedzed/20min" data-book>Réserver un appel de 20&nbsp;min</a>
+    <a class="a-btn a-btn-fill a-btn-full" href="https://cal.com/zedzed/20min" data-book>{t('Réserver un appel de 20\u00a0min', 'Book a 20-min call')}</a>
     <a class="a-menu-mail" href="mailto:contact@zed-zed.com">contact@zed-zed.com</a>
+    <a class="a-menu-mail" href={alt} hreflang={t('en', 'fr')} lang={t('en', 'fr')}>{t('English', 'Français')}</a>
   </div>
 </div>

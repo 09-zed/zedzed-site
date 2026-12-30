@@ -3,31 +3,33 @@
 // Partagée par la home et les pages services, pour que chaque service garde la même
 // carte partout. L'animation se lance quand la carte arrive à l'écran (air.js, [data-bento]).
 import SiteMock from './SiteMock.astro';
-import { services } from '../../data/services';
+import { services, servicesEn } from '../../data/services';
 interface Props { i: 0 | 1 | 2 | 3; size: string; d?: string }
 const { i, size, d = '0s' } = Astro.props;
+const en = Astro.url.pathname.startsWith('/en/');
+const sv = en ? servicesEn : services;
 ---
 <article class={`b-card ${size}`} data-rise style={`--d:${d}`}>
   {i === 0 && <Fragment>
-            <h3><a href={services[0].href}>{services[0].titre}</a></h3>
-            <p>{services[0].texte}</p>
+            <h3>{en ? sv[0].titre : <a href={services[0].href}>{services[0].titre}</a>}</h3>
+            <p>{sv[0].texte}</p>
             <div class="b-vis b-site" aria-hidden="true">
               <SiteMock />
-              <ul class="b-ui b-check">{services[0].points.map((pt, i) => <li><b style={`--i:${i}`}></b>{pt}</li>)}</ul>
+              <ul class="b-ui b-check">{sv[0].points.map((pt, i) => <li><b style={`--i:${i}`}></b>{pt}</li>)}</ul>
             </div>
   </Fragment>}
   {i === 1 && <Fragment>
-            <h3><a href={services[1].href}>{services[1].titre}</a></h3>
-            <p>{services[1].texte}</p>
+            <h3>{en ? sv[1].titre : <a href={services[1].href}>{services[1].titre}</a>}</h3>
+            <p>{sv[1].texte}</p>
             <div class="b-vis b-kanban" aria-hidden="true">
-              <div class="b-col">À faire</div>
-              <div class="b-col">En cours</div>
-              <div class="b-col">Fait</div>
+              <div class="b-col">{en ? 'To do' : 'À faire'}</div>
+              <div class="b-col">{en ? 'In progress' : 'En cours'}</div>
+              <div class="b-col">{en ? 'Done' : 'Fait'}</div>
               <div class="k-slot"></div>
-              <div class="b-ui k-card k-maint">{services[1].points[3]}</div>
-              <div class="b-ui k-card k-done k-dev">Développement</div>
-              <div class="b-ui k-card k-done k-d1">{services[1].points[0]}</div>
-              <div class="b-ui k-card k-done k-d2">{services[1].points[1]}</div>
+              <div class="b-ui k-card k-maint">{en ? 'Upkeep' : sv[1].points[3]}</div>
+              <div class="b-ui k-card k-done k-dev">{en ? 'Build' : 'Développement'}</div>
+              <div class="b-ui k-card k-done k-d1">{sv[1].points[0]}</div>
+              <div class="b-ui k-card k-done k-d2">{sv[1].points[1]}</div>
             </div>
   </Fragment>}
   {i === 2 && <Fragment>

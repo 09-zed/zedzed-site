@@ -24,6 +24,12 @@ const projets = defineCollection({
     contexte: z.string().optional(),          // le point de départ du client, en quelques lignes
     resultat: z.string().optional(),          // ce que ça a changé (seulement si c'est vérifié)
     couverture: z.object({ src: z.string(), largeur: z.number(), hauteur: z.number() }).optional(), // image d'ouverture bord à bord (versions -800 et -1600), à la place de l'image encadrée
+    // traduction anglaise : la page /en/work/<nom>/ n'existe que si ce champ est rempli ; galerie dans le même ordre
+    en: z.object({
+      secteur: z.string(), alt: z.string(), description: z.string(), type: z.string().optional(), etiquette: z.string().optional(),
+      travail: z.array(z.string()).optional(), contexte: z.string().optional(), resultat: z.string().optional(),
+      galerie: z.array(z.object({ alt: z.string(), texte: z.string().optional() })).optional(),
+    }).optional(),
     sombre: z.boolean().optional(),           // toute la page projet sur fond noir, pour les projets aux visuels sombres
     galerie: z.array(z.object({               // visuels du projet, dans public/img/projets/ (versions 1600 et -800.webp)
       src: z.string(), alt: z.string(), largeur: z.number(), hauteur: z.number(),

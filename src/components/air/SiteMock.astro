@@ -1,13 +1,15 @@
 ---
 // Maquette d'une page de site d'artisan, qui se compose élément par élément (classes .m-in, voir air.css).
+const en = Astro.url.pathname.startsWith('/en/');
+const t = (fr: string, e: string) => (en ? e : fr);
 ---
 <div class="b-mock">
-  <div class="m-bar"><i></i><i></i><i></i><span>votre-site.fr</span></div>
+  <div class="m-bar"><i></i><i></i><i></i><span>{t('votre-site.fr', 'your-site.com')}</span></div>
   <div class="m-page">
-    <div class="m-nav m-in" style="--i:0"><strong>Votre marque</strong><span>Savoir-faire</span><span>Réalisations</span><span>Contact</span></div>
-    <p class="m-kick m-in" style="--i:1">Rénovation de façades · Grand Est</p>
-    <h4 class="m-in" style="--i:2">Des façades qui <em>durent</em>.</h4>
-    <div class="m-acts m-in" style="--i:3"><span class="m-btn">Demander un devis</span><span class="m-btn m-ghost">Nos réalisations</span></div>
+    <div class="m-nav m-in" style="--i:0"><strong>{t('Votre marque', 'Your brand')}</strong><span>{t('Savoir-faire', 'Expertise')}</span><span>{t('Réalisations', 'Work')}</span><span>Contact</span></div>
+    <p class="m-kick m-in" style="--i:1">{t('Rénovation de façades · Grand Est', 'Facade renovation')}</p>
+    <h4 class="m-in" style="--i:2">{t('Des façades qui', 'Facades that')} <em>{t('durent', 'last')}</em>.</h4>
+    <div class="m-acts m-in" style="--i:3"><span class="m-btn">{t('Demander un devis', 'Get a quote')}</span><span class="m-btn m-ghost">{t('Nos réalisations', 'Our work')}</span></div>
     <img class="m-img m-in" style="--i:4" src="/img/blog/refonte-ou-nouveau-site-640.webp" alt="" width="640" height="400" loading="lazy" />
   </div>
 </div>

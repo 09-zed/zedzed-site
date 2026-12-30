@@ -43,5 +43,23 @@ galerie:
     hauteur: 1500
     bloc: inverse
     texte: "Une seule couleur dans l’interface : l’ambre du contact, gardé pour la fin."
+en:
+  secteur: "Architecture"
+  alt: "The Sōma website on a tilted screen over black: a headline above a concrete house in the desert at sunset"
+  description: "Concept project: an architecture studio. Website, art direction and page designs, all made by hand."
+  type: "Website"
+  travail:
+    - "Art direction"
+    - "Every page designed, desktop and mobile"
+    - "Website"
+  galerie:
+    - alt: "The Sōma website open on a laptop sitting on a concrete ledge, in a ray of light"
+      texte: "An architecture studio is judged by its images. The site stays almost black and lets the light in the photos do the work."
+    - alt: "The Sōma website on an iPhone resting on raw earth, with a photo of a passage between two rammed-earth walls"
+    - alt: "The project sheet for the Maison de l’Olivier on a phone: photo, programme, surface area, materials and status"
+      texte: "Every project gets its own sheet: place, surface area, materials."
+    - alt: "The Sōma pages laid out in perspective: projects, process, studio, contact"
+    - alt: "Three full pages of the site: homepage and projects, studio and process, project list and contact"
+      texte: "A single colour in the interface: the amber of the contact section, saved for last."
 ---
 Projet concept : studio d’architecture. Site vitrine, direction artistique et maquettes faites main.

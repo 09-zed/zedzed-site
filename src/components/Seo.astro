@@ -3,10 +3,12 @@
 import Analytics from '@vercel/analytics/astro';
 import { site } from '../data/site';
 // image : image de partage propre à la page (chemin absolu, 1200 × 630) ; article : page d'article de blog.
-interface Props { title?: string; description?: string; noindex?: boolean; image?: string; article?: boolean; themeColor?: string }
-const { title = 'zedzed — Studio de design et de développement web', description = site.description, noindex = false, image, article = false, themeColor = '#2836D9' } = Astro.props;
+interface Props { title?: string; description?: string; noindex?: boolean; image?: string; article?: boolean; themeColor?: string; alt?: string }
+const { title = 'zedzed — Studio de design et de développement web', description = site.description, noindex = false, image, article = false, themeColor = '#2836D9', alt } = Astro.props;
+// alt : adresse de la même page dans l'autre langue
+const en = Astro.url.pathname.startsWith('/en/');
 const canonical = new URL(Astro.url.pathname, site.url).href;
-const ogImage = new URL(image ?? '/og-zedzed.jpg', site.url).href;
+const ogImage = new URL(image ?? (en ? '/og-zedzed-en.jpg' : '/og-zedzed.jpg'), site.url).href;
 const noms = ['zed zed', 'zed-zed', 'zedzed studio', 'studio zedzed'];
 const jsonld = {
   '@context': 'https://schema.org',
@@ -30,7 +32,7 @@ const jsonld = {
       name: 'zedzed',
       alternateName: noms,
       url: `${site.url}/`,
-      inLanguage: 'fr-FR',
+      inLanguage: ['fr-FR', 'en'],
       publisher: { '@id': `${site.url}/#zedzed` },
     },
   ],
@@ -41,6 +43,9 @@ const jsonld = {
   <title>{title}</title>
   <meta name="description" content={description}>
   <link rel="canonical" href={canonical}>
+  {alt && <link rel="alternate" hreflang="fr" href={en ? new URL(alt, site.url).href : canonical} />}
+  {alt && <link rel="alternate" hreflang="en" href={en ? canonical : new URL(alt, site.url).href} />}
+  {alt && <link rel="alternate" hreflang="x-default" href={en ? new URL(alt, site.url).href : canonical} />}
   {noindex && <meta name="robots" content="noindex">}
   <meta name="theme-color" content={themeColor}>
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -48,7 +53,7 @@ const jsonld = {
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta property="og:type" content={article ? 'article' : 'website'}>
-  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale" content={en ? 'en_US' : 'fr_FR'}>
   <meta property="og:site_name" content="zedzed">
   <meta name="application-name" content="zedzed">
   <meta name="apple-mobile-web-app-title" content="zedzed">

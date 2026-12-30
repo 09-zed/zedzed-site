@@ -2,15 +2,35 @@
 // Mise en page de la refonte (style « Air » : aplats de couleur par section, GSAP + ScrollTrigger).
 import '../styles/air.css';
 import Seo from '../components/Seo.astro';
-const { sombre, ...props } = Astro.props; // sombre : page entière sur fond noir
+const { sombre, ...props } = Astro.props;
+const en = Astro.url.pathname.startsWith('/en/'); // tout ce qui est sous /en/ est en anglais
+// // sombre : page entière sur fond noir
 ---
 <!DOCTYPE html>
-<html lang="fr" class:list={['air', sombre && 'air-sombre']}>
+<html lang={en ? 'en' : 'fr'} class:list={['air', sombre && 'air-sombre']}>
 <head>
   <Seo {...props} themeColor={sombre ? '#000000' : '#f5f5f5'} />
     <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
   <slot />
+  {!en && props.alt && (
+    <div class="a-note" lang="en" role="region" aria-label="Language" data-lang-note hidden>
+      <p>This site is also available in English.</p>
+      <a href={props.alt} hreflang="en">View in English</a>
+      <button type="button" aria-label="Close" data-lang-close><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+  )}
+  <script>
+    // Proposé seulement aux navigateurs qui ne sont pas en français ; jamais de redirection automatique
+    const note = document.querySelector<HTMLElement>('[data-lang-note]');
+    if (note && !/^fr/i.test(navigator.language || 'fr')) {
+      let seen = false; try { seen = localStorage.getItem('zz-lang') === '1'; } catch {}
+      const done = () => { note.hidden = true; try { localStorage.setItem('zz-lang', '1'); } catch {} };
+      if (!seen) note.hidden = false;
+      note.querySelector('[data-lang-close]')!.addEventListener('click', done);
+      note.querySelector('a')!.addEventListener('click', done);
+    }
+  </script>
 </body>
 </html>

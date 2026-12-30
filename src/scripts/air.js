@@ -131,7 +131,7 @@ const burger = $('[data-burger]'), menu = $('[data-menu]');
 if (burger && menu) {
   const setMenu = (open) => {
     burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    burger.setAttribute('aria-label', document.documentElement.lang === 'en' ? (open ? 'Close menu' : 'Open menu') : (open ? 'Fermer le menu' : 'Ouvrir le menu'));
     document.documentElement.classList.toggle('menu-open', open);
     if (open) {
       menu.hidden = false; requestAnimationFrame(() => menu.classList.add('is-open'));

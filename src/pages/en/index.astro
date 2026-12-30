@@ -1,0 +1,113 @@
+---
+// Accueil en anglais, sur une seule page : pour les visiteurs étrangers. Le blog et le référencement local restent en français.
+import Air from '../../layouts/Air.astro';
+import Nav from '../../components/air/Nav.astro';
+import Footer from '../../components/air/Footer.astro';
+import Faq from '../../components/air/Faq.astro';
+import Work from '../../components/air/Work.astro';
+import BeeTirage from '../../components/air/BeeTirage.astro';
+import BentoService from '../../components/air/BentoService.astro';
+
+const steps = [
+  ['A 20-minute call', 'You tell us what you need. We tell you honestly whether we can help, and how.'],
+  ['A fixed quote', 'A detailed price and a precise schedule, with no obligation.'],
+  ['The design', 'You see every page before it exists, and approve it before we build anything.'],
+  ['The build', 'We turn the approved design into a fast site that works on every screen.'],
+  ['The launch', 'We put it online and show you how to update it. One hour of training is included.'],
+];
+const faq = [
+  { q: 'How much does a website cost?', r: 'Every project is priced individually, based on the number of pages and the features you need. After the 20-minute call, you get a detailed, fixed quote with no obligation.' },
+  { q: 'How long does it take?', r: 'It depends on the size of the project, and mostly on how quickly your texts and photos come together. You get a precise schedule with the quote, step by step, and we stick to it.' },
+  { q: 'Can I update the site myself?', r: 'Yes. Sites are built on Framer: you change a text, a photo or your opening hours as easily as in a text document. One hour of training is included.' },
+  { q: 'Do you work with clients outside France?', r: 'Yes. We are based in France and everything happens remotely: video calls, designs shared online, approvals along the way.' },
+];
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(({ q, r }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })) };
+---
+<Air title="zedzed — Web design and development studio" description="A design and development studio based in France. Custom websites and web apps, designed first, then built. See the work and book a 20-minute call." alt="/">
+  <Nav alt="/" />
+
+  <header class="a-hero" id="top" data-hero data-theme="light">
+    <div class="a-intro" data-intro>
+      <div class="a-intro-pin">
+        <div class="a-bee-spot" data-bee-spot><div class="a-bee-fly" data-bee-fly><BeeTirage cls="a-bee-t" /></div></div>
+        <p class="a-intro-hint" aria-hidden="true" data-intro-hint>Scroll</p>
+      </div>
+    </div>
+    <div class="a-hero-in" data-hero-in>
+      <h1 class="a-hero-h">
+        <span class="sr-only">zedzed, a studio designing and building websites and web apps. We design, we code. You launch</span>
+        <span class="a-hl" aria-hidden="true" data-split>We <span class="a-nw"><span class="a-hl-c">design</span>,</span> we code.</span>
+        <span class="a-hl" aria-hidden="true" data-split>You <em>launch</em></span>
+      </h1>
+    </div>
+    <div class="a-fan" aria-hidden="true" data-fan>
+      <img class="a-fan-c" src="/img/proj-coverlys-mockup-1000.webp" srcset="/img/proj-coverlys-mockup-640.webp 640w, /img/proj-coverlys-mockup-1000.webp 1000w" sizes="(max-width: 820px) 62vw, 440px" alt="" width="1000" height="625" fetchpriority="high" />
+      <img class="a-fan-c" src="/img/proj-voylo-1000.webp" srcset="/img/proj-voylo-640.webp 640w, /img/proj-voylo-1000.webp 1000w" sizes="(max-width: 820px) 62vw, 440px" alt="" width="1000" height="625" />
+      <img class="a-fan-c" src="/img/proj-courbe-v2-1000.webp" srcset="/img/proj-courbe-v2-640.webp 640w, /img/proj-courbe-v2-1000.webp 1000w" sizes="(max-width: 820px) 62vw, 440px" alt="" width="1000" height="625" />
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="a-statement" aria-label="How we work" data-theme="ink">
+      <p class="a-big" data-words>Every site exists twice. First as a <span class="a-nw"><em>design</em>,</span> so we all agree. Then as code, so it <span class="a-nw"><em>works</em>.</span></p>
+    </section>
+
+    <Work id="work">Projects, each <em>designed</em> from scratch</Work>
+
+    <section class="a-poster" aria-hidden="true" data-poster data-theme="cobalt">
+      <p class="a-poster-t" data-poster-t>Designed. Then coded</p>
+    </section>
+
+    <section class="a-section" id="studio" aria-labelledby="studio-t" data-theme="ink">
+      <div class="a-wrap">
+        <div class="a-sec-head a-studio-head">
+          <div><h2 id="studio-t" class="a-h2">What we <em>do</em> for you</h2></div>
+          <p class="a-studio-p">One point of contact, from the first design to the launch and beyond.</p>
+        </div>
+        <div class="a-bento" data-bento>
+          <BentoService i={0} size="b-7" d="0s" />
+          <BentoService i={1} size="b-5" d="-1.6s" />
+          <article class="b-card b-4" data-rise style="--d:-2.2s">
+            <h3>You stay in control</h3>
+            <p>A text, a photo, your opening hours: you change them yourself. One hour of training is included.</p>
+            <div class="b-vis s-edit" aria-hidden="true">
+              <small>Opening hours</small>
+              <div class="e-row"><div class="b-ui e-field"><span class="e-old">Mon–Fri · 8am–6pm</span><span class="e-new">Mon–Sat · 8am–7pm</span></div><span class="e-toast">Live</span></div>
+            </div>
+          </article>
+          <article class="b-card b-4" data-rise style="--d:-.8s">
+            <h3>Wherever you are</h3>
+            <p>Video calls, designs shared online, approvals along the way.</p>
+            <div class="b-vis s-call" aria-hidden="true">
+              <div class="b-ui c-tile" style="--i:0"><b>E</b>Eren</div>
+              <div class="b-ui c-tile" style="--i:1"><b>Y</b>You</div>
+            </div>
+          </article>
+          <article class="b-card b-4" data-rise style="--d:-3.8s">
+            <h3>A fixed quote</h3>
+            <p>After the 20-minute call, a detailed quote and a precise schedule, with no obligation.</p>
+            <div class="b-vis s-quote" aria-hidden="true">
+              <div class="b-ui q-sheet"><ul><li><span>Design</span><span>included</span></li><li><span>Build</span><span>included</span></li><li><span>Launch</span><span>included</span></li><li><span>Price</span><span>fixed</span></li></ul><span class="q-stamp">Signed</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="a-section" id="process" aria-labelledby="process-t" data-theme="light">
+      <div class="a-wrap r-about">
+        <div><h2 id="process-t" class="a-h2">How it <em>works</em></h2></div>
+        <ol class="e-steps">
+          {steps.map(([h, p]) => <li data-rise><h3>{h}</h3><p>{p}</p></li>)}
+        </ol>
+      </div>
+    </section>
+
+    <Faq items={faq} />
+  </main>
+
+  <Footer />
+
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <script src="../../scripts/air.js"></script>
+</Air>

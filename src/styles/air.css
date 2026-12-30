@@ -92,6 +92,7 @@ em{font-style:normal}
 .a-hl{display:block;padding:0 .04em}
 .a-hl .w{display:inline-block;vertical-align:baseline}
 /* Le masque de l'animation coupe au bord du mot : on lui donne de la marge pour les lettres manuscrites qui débordent (le « z » de lancez) */
+.a-hl .w-mask{padding-bottom:.2em;margin-bottom:-.2em}
 .a-hl em .w-mask{padding:0 .3em .12em 0;margin:0 -.3em -.12em 0}
 .a-hl-c{color:var(--cobalt)}
 .a-nw{white-space:nowrap}
@@ -442,6 +443,7 @@ em{font-style:normal}
 html.menu-open .a-nav{color:var(--whiteout)}
 html.menu-open .a-nav .a-btn-ghost{border-color:var(--whiteout);color:var(--whiteout)}
 html.menu-open .a-nav::before,html.menu-open .a-nav::after{display:none}
+html.menu-open .a-bee-fly.is-fixed{z-index:40}
 @media (max-width:820px){.a-burger{display:block}.a-nav-end{gap:4px;margin-right:-10px}}
 @media (min-width:821px){.a-menu{display:none!important}}
 @media (prefers-reduced-motion:reduce){.a-menu,.a-menu-in a,.a-burger i{transition:none}}
@@ -938,3 +940,18 @@ html.air-sombre{background:var(--void);color-scheme:dark}
   .s-step-t h3{font-size:var(--t-sub)}
   .s-step-v{margin-top:20px}
 }
+
+/* Bouton de langue et proposition de la version anglaise */
+.a-lang{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:inherit;font-size:var(--t-ui);text-decoration:none;opacity:.8;transition:opacity 200ms var(--ease)}
+@media (hover:hover) and (pointer:fine){.a-lang:hover{opacity:1}}
+@media (max-width:820px){.a-lang{display:none}}
+.a-note{position:fixed;z-index:60;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 32px);padding:6px 6px 6px 18px;border-radius:12px;background:#1b1b1b;color:#fff;font-size:var(--t-ui);border:1px solid rgba(255,255,255,.16)}
+.a-note[hidden]{display:none}
+.a-note p{margin:0}
+.a-note a{color:#fff;font-weight:500;text-underline-offset:4px;white-space:nowrap;padding:10px 0}
+.a-note button{display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;background:transparent;color:inherit;cursor:pointer}
+/* Étapes de travail (page anglaise) */
+.e-steps{margin:0;padding:0;list-style:none;border-top:1px solid var(--line-ink)}
+.e-steps li{padding:22px 0;border-bottom:1px solid var(--line-ink)}
+.e-steps h3{margin:0 0 6px;font-size:var(--t-sub);font-weight:500;letter-spacing:-.02em}
+.e-steps p{margin:0;max-width:56ch;color:var(--muted-ink);line-height:1.5}
