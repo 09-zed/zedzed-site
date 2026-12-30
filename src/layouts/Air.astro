@@ -7,7 +7,7 @@ const { sombre, ...props } = Astro.props; // sombre : page entière sur fond noi
 <!DOCTYPE html>
 <html lang="fr" class:list={['air', sombre && 'air-sombre']}>
 <head>
-  <Seo {...props} themeColor={sombre ? '#090a0b' : '#f5f5f5'} />
+  <Seo {...props} themeColor={sombre ? '#000000' : '#f5f5f5'} />
     <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
