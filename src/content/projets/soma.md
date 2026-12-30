@@ -25,22 +25,22 @@ galerie:
     largeur: 720
     hauteur: 732
     bloc: gauche
-  - src: /img/projets/soma-telephone.webp
+  - src: /img/projets/soma-carte-hd.webp
     alt: "La fiche de la Maison de l’Olivier sur téléphone : photo, programme, surface, matériaux et statut"
-    largeur: 426
-    hauteur: 776
+    largeur: 864
+    hauteur: 1564
     bloc: decale
     texte: "Chaque projet a sa fiche : le lieu, la surface, les matériaux."
-  - src: /img/projets/soma-isometrie.webp
+  - src: /img/projets/soma-perspective-hd.webp
     alt: "Les pages du site Sōma disposées en perspective : projets, méthode, studio, contact"
-    largeur: 1600
-    hauteur: 1500
+    largeur: 2800
+    hauteur: 2625
     bloc: plein
-  - src: /img/projets/soma-pages.webp
+  - src: /img/projets/soma-pages-hd.webp
     alt: "Trois pages complètes du site : l’accueil et les projets, le studio et la méthode, la liste des projets et le contact"
-    largeur: 1600
-    hauteur: 1000
+    largeur: 2400
+    hauteur: 1500
     bloc: inverse
-    texte: "Une seule couleur dans l’interface : l’ambre, de la fiche projet jusqu’au contact."
+    texte: "Une seule couleur dans l’interface : l’ambre du contact, gardé pour la fin."
 ---
 Projet concept : studio d’architecture. Site vitrine, direction artistique et maquettes faites main.
