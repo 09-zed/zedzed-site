@@ -637,7 +637,7 @@ html.menu-open .a-nav::before,html.menu-open .a-nav::after{display:none}
 .r-recit .is-decale .r-tile{grid-column:1/-1;grid-row:2}
 .r-recit .is-decale figcaption{grid-column:1/-1;grid-row:1}
 .r-recit .is-plein .r-tile{grid-column:1/-1;border-radius:0}
-.r-recit .is-plein img{max-height:100svh;object-fit:cover}
+.is-sombre .r-recit .is-plein .r-tile{-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
 .r-gal-sec.is-sombre{background:linear-gradient(#090a0b calc(100% - 85px),var(--void));color:var(--whiteout);padding-block:clamp(90px,11vw,160px)}
 .is-sombre .r-recit .is-gauche .r-tile{border:0}
 @media (min-width:1840px){.r-recit .is-droite .r-tile{grid-column:7/14;border-radius:var(--r-card)}.r-recit .is-inverse .r-tile{grid-column:2/10;border-radius:var(--r-card)}}
