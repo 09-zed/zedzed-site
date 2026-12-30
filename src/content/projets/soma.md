@@ -12,6 +12,7 @@ travail:
   - Direction artistique
   - Maquette de chaque page, ordinateur et mobile
   - Site vitrine
+couverture: { src: /img/projets/soma-couverture.webp, largeur: 2800, hauteur: 1418 }
 sombre: true
 galerie:
   - src: /img/projets/soma-bureau.webp

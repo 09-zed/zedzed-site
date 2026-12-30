@@ -23,6 +23,7 @@ const projets = defineCollection({
     travail: z.array(z.string()).optional(),  // ce qu'on a fait, une ligne par point
     contexte: z.string().optional(),          // le point de départ du client, en quelques lignes
     resultat: z.string().optional(),          // ce que ça a changé (seulement si c'est vérifié)
+    couverture: z.object({ src: z.string(), largeur: z.number(), hauteur: z.number() }).optional(), // image d'ouverture bord à bord (versions -800 et -1600), à la place de l'image encadrée
     sombre: z.boolean().optional(),           // toute la page projet sur fond noir, pour les projets aux visuels sombres
     galerie: z.array(z.object({               // visuels du projet, dans public/img/projets/ (versions 1600 et -800.webp)
       src: z.string(), alt: z.string(), largeur: z.number(), hauteur: z.number(),

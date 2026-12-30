@@ -52,10 +52,17 @@ const jsonld = {
           <div class="s-hero-p r-desc" data-hero-up><Content /></div>
           {d.lien && <div class="a-acts" data-hero-up><a class="a-btn a-btn-line" href={d.lien} target="_blank" rel="noopener">Voir le site en ligne</a></div>}
         </div>
+        {!d.couverture && (
         <figure class="r-cover" data-hero-up>
           <img src={src(d.image, 1400)} srcset={`${src(d.image, 640)} 640w, ${src(d.image, 1000)} 1000w, ${src(d.image, 1400)} 1400w, ${d.image} ${d.largeur}w`} sizes="(max-width: 1150px) 92vw, 1054px" width={d.largeur} height={d.hauteur} alt={d.alt} fetchpriority="high" decoding="async" />
         </figure>
+        )}
       </div>
+      {d.couverture && (
+        <figure class="r-cover r-cover-full" data-hero-up>
+          <img src={src(d.couverture.src, 1600)} srcset={`${src(d.couverture.src, 800)} 800w, ${src(d.couverture.src, 1600)} 1600w, ${d.couverture.src} ${d.couverture.largeur}w`} sizes="100vw" width={d.couverture.largeur} height={d.couverture.hauteur} alt={d.alt} fetchpriority="high" decoding="async" />
+        </figure>
+      )}
     </header>
 
     <section class="a-section" aria-labelledby="fait-t" data-theme={theme}>

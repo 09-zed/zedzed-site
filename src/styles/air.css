@@ -596,6 +596,7 @@ html.menu-open .a-nav::before,html.menu-open .a-nav::after{display:none}
 .r-desc p{margin:0}
 .r-cover{margin:clamp(40px,5vw,64px) 0 0;border-radius:var(--r-card);overflow:hidden;border:1px solid var(--line-ink)}
 .r-cover img{display:block;width:100%;height:auto}
+.r-cover-full{border:0;border-radius:0;margin-top:clamp(20px,2.5vw,36px)}
 .r-about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
 .r-about-b{display:flex;flex-direction:column;gap:32px}
 .r-work{margin:0;padding:0;list-style:none;border-top:1px solid var(--line-ink)}
