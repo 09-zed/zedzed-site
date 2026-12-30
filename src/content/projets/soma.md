@@ -20,10 +20,10 @@ galerie:
     hauteur: 1600
     bloc: droite
     texte: "Un studio d’architecture se juge à ses images. Le site reste presque noir, et c’est la lumière des photos qui fait le travail."
-  - src: /img/projets/soma-olivier.webp
-    alt: "La photo de la Maison de l’Olivier : un olivier centenaire dans un patio, devant un bassin"
-    largeur: 720
-    hauteur: 732
+  - src: /img/projets/soma-iphone.webp
+    alt: "Le site Sōma sur un iPhone posé sur un bloc de terre crue : le titre « Le terrain décide de la forme. » et la photo d’un passage entre deux murs en pisé"
+    largeur: 1254
+    hauteur: 1254
     bloc: gauche
   - src: /img/projets/soma-carte-hd.webp
     alt: "La fiche de la Maison de l’Olivier sur téléphone : photo, programme, surface, matériaux et statut"
