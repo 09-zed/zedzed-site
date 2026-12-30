@@ -71,7 +71,7 @@ const jsonld = {
     </section>
 
     {d.galerie && (
-      <section class="a-section r-gal-sec" aria-label={`Visuels du projet ${d.nom}`} data-theme="light">
+      <section class:list={['a-section', 'r-gal-sec', d.galerieSombre && 'is-sombre']} aria-label={`Visuels du projet ${d.nom}`} data-theme={d.galerieSombre ? 'ink' : 'light'}>
         <div class={recit ? 'r-recit' : 'a-wrap r-gal'}>
           {d.galerie.map((g) => (
             <figure class={g.bloc ? `is-${g.bloc}` : g.large ? 'is-large' : ''} data-rise>

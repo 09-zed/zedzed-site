@@ -18,7 +18,7 @@ galerie:
     largeur: 1254
     hauteur: 1254
     bloc: droite
-    texte: "Alvéa vend une brume après-soleil et sa recharge. Avec si peu à montrer, le produit peut prendre tout l’écran : une main, un geste, un bouton."
+    texte: "Alvéa vend une brume après-soleil et sa recharge. Avec si peu à montrer, le produit peut prendre tout l’écran : une main, un geste, un bouton."
   - src: /img/projets/alvea-navigation.webp
     video: /video/alvea-navigation.mp4
     alt: "Le défilement de la boutique Alvéa, de l’accueil au pied de page : produits, conseils d’utilisation, histoire de la marque et questions"
